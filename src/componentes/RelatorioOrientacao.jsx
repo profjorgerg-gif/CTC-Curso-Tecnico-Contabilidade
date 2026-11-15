@@ -90,7 +90,7 @@ export function RelatorioDoAluno({ rel, turma, aoVoltar, sessao, aoDevolver, bru
       </div>
       {msg && <div className="aviso pequeno" role="status">{msg}</div>}
       {registro && <RegistroProcesso sessao={sessao} turma={turma} aluno={rel.aluno} bruto={bruto} listas={listas || []} />}
-      {devolvendo && <DevolverTarefa sessao={sessao} turmaId={turma.id} aluno={rel.aluno} aoCancelar={() => setDevolvendo(false)} aoConcluir={aoDevolver} />}
+      {devolvendo && <DevolverTarefa sessao={sessao} turmaId={turma.id} disciplina={turma.disciplina} aluno={rel.aluno} aoCancelar={() => setDevolvendo(false)} aoConcluir={aoDevolver} />}
       <p style={{ margin: 0 }}>Em dia: <strong>{rel.emDia}</strong> de <strong>{rel.total}</strong> · com o aluno: <strong>{rel.comAluno}</strong> · com o professor: <strong>{rel.comProfessor}</strong></p>
 
       <h4 style={{ margin: "4px 0 0" }}>Situação por item</h4>

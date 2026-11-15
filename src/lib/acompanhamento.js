@@ -33,7 +33,7 @@ function situacaoNoRoteiro(fatos, achar, lancamentos, ctx) {
 }
 
 export async function acompanharAluno(turma, aluno, listas, plano, gabaritos = {}) {
-  const empresa = await lerEmpresa(turma.id, aluno.matricula).catch(() => null);
+  const empresa = await lerEmpresa(turma, aluno.matricula).catch(() => null);
   const base = { aluno, empresa };
   if (!empresa) return { ...base, semEmpresa: true };
   const esc = await lerEscrituracao(empresa.id);
@@ -45,7 +45,7 @@ export async function acompanharAluno(turma, aluno, listas, plano, gabaritos = {
     (f) => lanc.find((l) => l.fatoOrientado === f.n), lanc, ctx,
   );
   const temRecuperacao = listas.some((l) => finalidadeDe(l) === "recuperacao");
-  const boletim = temRecuperacao ? await lerBoletim(turma.id, aluno.matricula).catch(() => null) : null;
+  const boletim = temRecuperacao ? await lerBoletim(turma, aluno.matricula).catch(() => null) : null;
   const porLista = {};
   const respostas = {}; // guardadas para o Relatório de orientação (sem ler de novo)
   for (const lista of listas) {

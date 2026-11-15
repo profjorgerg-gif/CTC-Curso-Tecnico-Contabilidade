@@ -1,11 +1,12 @@
 // Turmas, listas de alunos e matrículas
 import {
   arrayRemove, arrayUnion, collection, doc, getDoc, getDocs,
-  orderBy, query, serverTimestamp, where, writeBatch,
+  orderBy, query, serverTimestamp, updateDoc, where, writeBatch,
 } from "./firestoreProtegido";
 import { db } from "../firebase";
 import { auditar } from "./auditoria";
 import { guardarNaLixeiraDaTurma } from "./lixeira";
+import { MODOS, ordenarDisciplinas, principalDe, responsavelDe } from "./disciplinasDaTurma";
 
 // Lê a lista colada pelo professor: uma linha por aluno, "Nome completo, matrícula"
 // Aceita vírgula, ponto e vírgula ou tabulação (colado do Excel)
@@ -28,11 +29,17 @@ export function lerListaDeAlunos(texto) {
 }
 
 // Turmas visíveis ao professor (as próprias) ou ao administrador (todas)
-export async function turmasDoProfessor(uid, souAdmin) {
+export async function turmasDoProfessor(uid, souAdmin, email = "") {
   const ref = collection(db, "turmas");
-  const q = souAdmin ? query(ref, orderBy("criadaEm", "desc")) : query(ref, where("professorUid", "==", uid));
-  const snap = await getDocs(q);
-  return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  if (souAdmin) return (await getDocs(query(ref, orderBy("criadaEm", "desc")))).docs.map((d) => ({ id: d.id, ...d.data() }));
+  // as que criou e as em que responde por alguma disciplina
+  const [minhas, comigo] = await Promise.all([
+    getDocs(query(ref, where("professorUid", "==", uid))),
+    email ? getDocs(query(ref, where("professoresEmails", "array-contains", email.toLowerCase()))).catch(() => null) : null,
+  ]);
+  const mapa = new Map();
+  [minhas, comigo].forEach((s) => s?.docs.forEach((d) => mapa.set(d.id, { id: d.id, ...d.data() })));
+  return [...mapa.values()].sort((a, b) => (b.criadaEm?.toMillis?.() || 0) - (a.criadaEm?.toMillis?.() || 0));
 }
 
 // Turmas do aluno, a partir da matrícula vinculada
@@ -62,12 +69,18 @@ export async function alunosDaTurma(turmaId) {
   return alunos.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
 }
 
-// Cria a turma e inclui a lista de alunos numa única gravação
-export async function criarTurma({ nome, disciplina, semestre, alunos, professor }) {
+// Cria a turma e inclui a lista de alunos numa única gravação.
+// modo: "curso" ou "avulsas"; disciplinas: ["cb", …]; professores: { cb: { uid, nome, email } }
+export async function criarTurma({ nome, modo = "avulsas", disciplinas, semestre, alunos, professor, professores = {} }) {
+  const discs = ordenarDisciplinas(disciplinas);
+  if (!discs.length) throw new Error("Escolha ao menos uma disciplina.");
+  const resp = Object.fromEntries(discs.map((d) => [d, limparProf(professores[d]?.email ? professores[d] : professor)]));
   const ref = doc(collection(db, "turmas"));
   const lote = writeBatch(db);
   lote.set(ref, {
-    nome, disciplina, semestre,
+    nome, semestre, modo: modo === "curso" ? "curso" : "avulsas",
+    disciplina: discs[0], disciplinas: discs,
+    professores: resp, professoresEmails: [...new Set(Object.values(resp).map((p) => p.email))],
     professorUid: professor.uid,
     professorNome: professor.nome,
     professorEmail: professor.email,
@@ -75,8 +88,31 @@ export async function criarTurma({ nome, disciplina, semestre, alunos, professor
   });
   incluirNoLote(lote, ref.id, alunos);
   await lote.commit();
-  auditar("Criou turma", `${nome} (${disciplina}, ${semestre}) com ${alunos.length} aluno(s)`);
+  auditar("Criou turma", `${nome} (${MODOS[modo] || ""}: ${discs.join(", ")}; ${semestre}) com ${alunos.length} aluno(s)`);
   return ref.id;
+}
+
+const limparProf = (p) => ({ email: String(p?.email || "").toLowerCase(), nome: p?.nome || "", ...(p?.uid ? { uid: p.uid } : {}) });
+
+// professores e administradores cadastrados (para escolher o responsável por disciplina)
+export async function lerProfessores() {
+  const s = await getDocs(collection(db, "autorizados"));
+  return s.docs.map((d) => ({ email: d.id, nome: d.data().nome || d.id, papel: d.data().papel }))
+    .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+}
+
+// coordenador ou administrador: muda as disciplinas da turma e o professor de cada uma
+// (a disciplina principal, a 1ª, não muda: é nela que estão os registros antigos da turma)
+export async function salvarDisciplinasDaTurma(turma, { disciplinas, professores, modo }) {
+  const real = turma.turmaReal || turma;
+  const principal = principalDe(real);
+  const discs = [principal, ...ordenarDisciplinas(disciplinas).filter((d) => d !== principal)];
+  const resp = Object.fromEntries(discs.map((d) => [d, limparProf(professores[d]?.email ? professores[d] : responsavelDe(real, d))]));
+  await updateDoc(doc(db, "turmas", real.id), {
+    disciplinas: discs, professores: resp, professoresEmails: [...new Set(Object.values(resp).map((p) => p.email))],
+    ...(modo ? { modo: modo === "curso" ? "curso" : "avulsas" } : {}),
+  });
+  auditar("Alterou as disciplinas da turma", `${real.nome}: ${discs.map((d) => `${d} (${resp[d].nome || ""})`).join(", ")}`);
 }
 
 export async function incluirAlunos(turmaId, alunos) {
@@ -115,11 +151,14 @@ export async function desvincularMatricula(matricula) {
 
 export async function excluirTurma(turmaId) {
   const alunos = await getDocs(collection(db, "turmas", turmaId, "alunos"));
+  const t = await getDoc(doc(db, "turmas", turmaId));
+  const discsExtras = t.exists() ? (t.data().disciplinas || []).slice(1) : [];
   const lote = writeBatch(db);
   alunos.docs.forEach((a) => {
     lote.delete(a.ref);
     lote.update(doc(db, "matriculas", a.id), { turmas: arrayRemove(turmaId) });
     lote.delete(doc(db, "empresas", `${turmaId}_${a.id}`)); // empresa do aluno nesta turma
+    discsExtras.forEach((d) => lote.delete(doc(db, "empresas", `${turmaId}_${a.id}_${d}`))); // e nas outras disciplinas
   });
   // listas de exercícios, notas e boletins da turma
   for (const sub of ["listas", "avaliacoes", "boletim", "planos", "gabaritos", "respostas"]) {

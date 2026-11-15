@@ -19,7 +19,7 @@ export default function Parametrizacao({ sessao, ir }) {
   const [empresa, setEmpresa] = useState(null);
   const [lancamentos, setLancamentos] = useState(0);
   const [msg, setMsg] = useState("");
-  const turma = turmas.find((t) => t.id === turmaId) || turmas[0];
+  const turma = turmas.find((t) => t.chave === turmaId) || turmas[0];
   const aluno = { nome: sessao.perfil?.nome || sessao.usuario.displayName || "Aluno", matricula: sessao.perfil?.matricula };
 
   const carregar = async () => {
@@ -30,7 +30,7 @@ export default function Parametrizacao({ sessao, ir }) {
       setEmpresa(e); setLancamentos(d.lancamentos.length);
     } catch (err) { setMsg(traduzirErro(err)); }
   };
-  useEffect(() => { setEmpresa(null); setMsg(""); carregar(); }, [turma?.id]);
+  useEffect(() => { setEmpresa(null); setMsg(""); carregar(); }, [turma?.chave]);
 
   return (
     <>
@@ -47,8 +47,8 @@ export default function Parametrizacao({ sessao, ir }) {
       {turmas.length > 1 && (
         <div className="campo" style={{ maxWidth: 520, flex: "none" }}>
           <label htmlFor="par-turma">Turma</label>
-          <select id="par-turma" value={turma?.id || ""} onChange={(e) => setTurmaId(e.target.value)}>
-            {turmas.map((t) => <option key={t.id} value={t.id}>{t.nome} · {disciplinaPorId(t.disciplina)?.sigla} · {t.semestre}</option>)}
+          <select id="par-turma" value={turma?.chave || ""} onChange={(e) => setTurmaId(e.target.value)}>
+            {turmas.map((t) => <option key={t.chave} value={t.chave}>{t.nome} · {disciplinaPorId(t.disciplina)?.sigla} · {t.semestre}</option>)}
           </select>
         </div>
       )}

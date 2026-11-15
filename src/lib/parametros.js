@@ -6,6 +6,7 @@ import { doc, serverTimestamp, setDoc } from "./firestoreProtegido";
 import { db } from "../firebase";
 import { auditar } from "./auditoria";
 import { ATIVIDADES, REGIMES } from "./empresas";
+import { dadosDaDisciplina } from "./disciplinasDaTurma";
 
 const opcoes = (...pares) => pares.map(([valor, rotulo]) => ({ valor, rotulo }));
 
@@ -149,13 +150,13 @@ export async function destravarParametros(empresa) {
 
 // professor: fixa (ou libera) parâmetros para a turma inteira
 export async function salvarParametrosDaTurma(turma, fixos) {
-  await setDoc(doc(db, "turmas", turma.id), { parametrosFixos: fixos }, { merge: true });
+  await setDoc(doc(db, "turmas", turma.id), dadosDaDisciplina(turma, "parametrosFixos", fixos), { merge: true });
   auditar("Fixou parâmetros da turma", `${turma.nome}: ${Object.keys(fixos).length} parâmetro(s)`);
 }
 
 // professor: nível de ajuda nos lançamentos e tributos nas operações (turmas/{id}.configLancamentos)
 export async function salvarConfigLancamentos(turma, config) {
-  await setDoc(doc(db, "turmas", turma.id), { configLancamentos: config }, { merge: true });
+  await setDoc(doc(db, "turmas", turma.id), dadosDaDisciplina(turma, "configLancamentos", config), { merge: true });
   auditar("Configurou os lançamentos da turma", `${turma.nome}: ajuda ${config.ajuda}, tributos ${config.tributos}`);
 }
 

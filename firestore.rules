@@ -1,7 +1,10 @@
 rules_version = '2';
 
 // ============================================================================
-// CTC — Regras de segurança do Firestore (Fase 1 + Backup + Suporte + Auditoria + Empresas + Confirmação de acesso + Escrituração + Parametrização + Listas de exercícios + Modo de teste, 06/10/2026)
+// CTC — Regras de segurança do Firestore — versão de 15/11/2026
+// (Fase 1 + Backup + Suporte numerado + Auditoria + Empresas + Confirmação de acesso + Escrituração +
+//  Parametrização + Listas + Conta de teste + Lixeira + Devolução de tarefa + Turma com várias
+//  disciplinas e professor responsável por disciplina)
 // Cole este arquivo inteiro em: Console Firebase > Firestore > Regras > Publicar
 //
 // Quem é quem:
@@ -45,9 +48,18 @@ service cloud.firestore {
     function minhaMatricula() {
       return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.get('matricula', '');
     }
+    function dadosDaTurma(turmaId) {
+      return get(/databases/$(database)/documents/turmas/$(turmaId)).data;
+    }
+    // professor da turma: quem a criou (coordenação) ou o responsável por alguma disciplina dela
     function souProfessorDaTurma(turmaId) {
-      return souAdmin() || (souProfessor() &&
-        get(/databases/$(database)/documents/turmas/$(turmaId)).data.professorUid == request.auth.uid);
+      return souAdmin() || (souProfessor() && (
+        dadosDaTurma(turmaId).professorUid == request.auth.uid ||
+        meuEmail() in dadosDaTurma(turmaId).get('professoresEmails', [])));
+    }
+    // coordenação da turma: quem a criou (alunos, disciplinas, professores, exclusão)
+    function souCoordenadorDaTurma(turmaId) {
+      return souAdmin() || (souProfessor() && dadosDaTurma(turmaId).professorUid == request.auth.uid);
     }
     function souAlunoDaTurma(turmaId) {
       let m = minhaMatricula();
@@ -70,8 +82,9 @@ service cloud.firestore {
 
     // ---------- professores e administradores autorizados ----------
     match /autorizados/{email} {
-      // cada pessoa pode ver o próprio registro; o administrador vê todos
-      allow read: if logado() && (email == meuEmail() || souAdmin());
+      // cada pessoa pode ver o próprio registro; professores e administradores veem a lista
+      // (para escolher o professor responsável por uma disciplina da turma)
+      allow read: if logado() && (email == meuEmail() || souProfessor());
       // só o administrador inclui ou remove (o primeiro é criado pelo Console)
       allow write: if souAdmin();
     }
@@ -110,7 +123,10 @@ service cloud.firestore {
       allow read: if souProfessor() || souAlunoDaTurma(turmaId);
       // professor cria a própria turma; o administrador também recria turmas ao restaurar um backup
       allow create: if souAdmin() || (souProfessor() && request.resource.data.professorUid == request.auth.uid);
-      allow update, delete: if souProfessorDaTurma(turmaId);
+      // a coordenação altera tudo; o responsável por uma disciplina, só os parâmetros e a avaliação
+      allow update: if souCoordenadorDaTurma(turmaId) || (souProfessorDaTurma(turmaId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['porDisciplina', 'parametrosFixos', 'configLancamentos', 'avaliacao']));
+      allow delete: if souCoordenadorDaTurma(turmaId);
 
       match /alunos/{matricula} {
         allow read: if souProfessorDaTurma(turmaId) ||
@@ -150,11 +166,14 @@ service cloud.firestore {
         allow create, update: if souProfessorDaTurma(turmaId) &&
           request.resource.data.matricula.matches('TESTE-[A-Z0-9]+') &&
           respostaId == request.resource.data.listaId + '_' + request.resource.data.matricula;
+        // o aluno responde enquanto a lista não foi fechada, ou enquanto vale a devolução feita para ele
         allow create, update: if souAlunoDaTurma(turmaId) &&
           request.resource.data.matricula == minhaMatricula() &&
           respostaId == request.resource.data.listaId + '_' + minhaMatricula() &&
           exists(/databases/$(database)/documents/turmas/$(turmaId)/listas/$(request.resource.data.listaId)) &&
-          get(/databases/$(database)/documents/turmas/$(turmaId)/listas/$(request.resource.data.listaId)).data.get('fechada', false) == false;
+          (get(/databases/$(database)/documents/turmas/$(turmaId)/listas/$(request.resource.data.listaId)).data.get('fechada', false) == false ||
+           (exists(/databases/$(database)/documents/turmas/$(turmaId)/devolucoes/$(respostaId)) &&
+            get(/databases/$(database)/documents/turmas/$(turmaId)/devolucoes/$(respostaId)).data.ate > request.time));
         allow delete: if souProfessorDaTurma(turmaId);
       }
 
@@ -163,11 +182,23 @@ service cloud.firestore {
         allow read, write: if souProfessorDaTurma(turmaId);
       }
 
-      // boletim publicado: o aluno lê só o próprio; só o professor grava
-      match /boletim/{matricula} {
+      // boletim publicado: o aluno lê só o próprio ({matrícula} ou {matrícula}_{disciplina}); só o professor grava
+      match /boletim/{idBoletim} {
         allow read: if souProfessorDaTurma(turmaId) ||
-          (souAlunoDaTurma(turmaId) && matricula == minhaMatricula());
+          (souAlunoDaTurma(turmaId) && idBoletim.split('_')[0] == minhaMatricula());
         allow write: if souProfessorDaTurma(turmaId);
+      }
+
+      // devolução de tarefa: lista reaberta só para um aluno até a data "ate" ({lista}_{matrícula})
+      match /devolucoes/{idDev} {
+        allow read: if souProfessorDaTurma(turmaId) ||
+          (souAlunoDaTurma(turmaId) && (resource == null || resource.data.matricula == minhaMatricula()));
+        allow write: if souProfessorDaTurma(turmaId);
+      }
+
+      // lixeira da turma: lista excluída, aluno retirado, respostas apagadas (só o professor)
+      match /lixeira/{item} {
+        allow read, write: if souProfessorDaTurma(turmaId);
       }
     }
 
@@ -191,8 +222,9 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // ---------- empresa individual do aluno (uma por turma) ----------
-    // o código do documento é {turmaId}_{matricula}
+    // ---------- empresa individual do aluno (uma por turma e disciplina) ----------
+    // o código do documento é {turmaId}_{matricula} (disciplina principal da turma)
+    // ou {turmaId}_{matricula}_{disciplina} (as outras disciplinas)
     match /empresas/{id} {
       function turmaDaEmpresa() { return id.split('_')[0]; }
       function matriculaDaEmpresa() { return id.split('_')[1]; }
@@ -217,18 +249,39 @@ service cloud.firestore {
         allow read, write: if livro in ['saldos', 'diario'] &&
           (souProfessorDaTurma(turmaDaEmpresa()) || minhaEmpresa());
       }
+
+      // lixeira da empresa: o aluno só guarda (antes de apagar ou corrigir); o professor lê, restaura e apaga
+      match /lixeira/{item} {
+        allow read, update, delete: if souProfessorDaTurma(turmaDaEmpresa());
+        allow create: if souProfessorDaTurma(turmaDaEmpresa()) || minhaEmpresa();
+      }
     }
 
-    // ---------- suporte por chamados ----------
+    // ---------- suporte por chamados (numerados) ----------
+    // participantes: quem abriu (autorUid), o aluno para quem o professor abriu (paraUid) e o
+    // professor da turma a quem o chamado foi dirigido (professorUid ou professorEmail)
+    function participoDoChamado(d) {
+      return d.autorUid == request.auth.uid || d.get('paraUid', '') == request.auth.uid ||
+        (souProfessor() && (d.get('professorUid', '') == request.auth.uid || d.get('professorEmail', '') == meuEmail()));
+    }
     match /chamados/{id} {
-      // quem abriu vê os próprios chamados; o administrador vê todos
-      allow read: if souAdmin() || (confirmado() && resource.data.autorUid == request.auth.uid);
+      allow read: if souAdmin() || (confirmado() && participoDoChamado(resource.data));
+      // o aluno abre chamado "aberto"; o professor também abre para o aluno (tarefa devolvida) já "respondido"
       allow create: if souAdmin() || (confirmado() && request.resource.data.autorUid == request.auth.uid &&
-        request.resource.data.status == 'aberto');
-      // o administrador responde; quem abriu responde de volta, encerra ou reabre
-      allow update: if souAdmin() || (confirmado() && resource.data.autorUid == request.auth.uid &&
+        (request.resource.data.status == 'aberto' || (souProfessor() && request.resource.data.status == 'respondido')));
+      // os participantes respondem, encerram ou reabrem; só o professor marca "respondido"
+      allow update: if souAdmin() || (confirmado() && participoDoChamado(resource.data) &&
         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['respostas', 'status', 'atualizadoEm']) &&
-        request.resource.data.status in ['aberto', 'encerrado']);
+        (request.resource.data.status in ['aberto', 'encerrado'] || (souProfessor() && request.resource.data.status == 'respondido')));
+      allow delete: if souAdmin();
+    }
+
+    // numeração dos chamados: contadores/suporte { ultimo } — cada novo chamado soma 1
+    match /contadores/{nome} {
+      allow get: if confirmado();
+      allow list: if souAdmin();
+      allow create: if souAdmin() || (confirmado() && request.resource.data.ultimo == 1);
+      allow update: if souAdmin() || (confirmado() && request.resource.data.ultimo == resource.data.ultimo + 1);
       allow delete: if souAdmin();
     }
 

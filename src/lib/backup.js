@@ -132,6 +132,12 @@ export async function backupDaTurma(sessao, turma) {
     const e = await getDoc(doc(db, "empresas", `${turma.id}_${a.id}`)).catch(() => null);
     a.empresa = e?.exists() ? paraJson(e.data()) : null;
     if (a.empresa) a.livros = await lerColecao("empresas", `${turma.id}_${a.id}`, "livros").catch(() => []);
+    // empresas do aluno nas outras disciplinas da turma (15/11/2026)
+    for (const d of (turma.disciplinas || []).slice(1)) {
+      const eid = `${turma.id}_${a.id}_${d}`;
+      const ed = await getDoc(doc(db, "empresas", eid)).catch(() => null);
+      if (ed?.exists()) (a.outrasDisciplinas ||= {})[d] = { empresa: paraJson(ed.data()), livros: await lerColecao("empresas", eid, "livros").catch(() => []) };
+    }
   }));
   const [listas, avaliacoes, boletim, planos, gabaritos, todasRespostas] = await Promise.all(["listas", "avaliacoes", "boletim", "planos", "gabaritos", "respostas"].map((c) => lerColecao("turmas", turma.id, c).catch(() => [])));
   const respostas = todasRespostas.filter((r) => !ehEmpresaTeste(r.id)); // sem as do modo de teste

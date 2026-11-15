@@ -23,10 +23,10 @@ export function NotasDaTurma({ turma, alunos, aoSalvarTurma }) {
   const cfg = turma.avaliacao || {};
   const [aulas, setAulas] = useState(cfg.aulasSemanais || "");
 
-  const carregar = () => lerNotasDaTurma(turma.id)
+  const carregar = () => lerNotasDaTurma(turma)
     .then((r) => { setAvaliacoes(r.avaliacoes); setFrequencias(r.frequencias); setAlterado(false); })
     .catch((e) => setMsg({ tipo: "erro", texto: traduzirErro(e) }));
-  useEffect(() => { carregar(); }, [turma.id]);
+  useEffect(() => { carregar(); }, [turma.chave || turma.id]);
 
   const mudarNota = (avId, m, campo, v) => {
     setAvaliacoes((lista) => lista.map((av) => (av.id !== avId ? av : { ...av, notas: { ...av.notas, [m]: { ...av.notas?.[m], [campo]: v === "" ? null : v } } })));
@@ -226,7 +226,7 @@ export default function MinhasNotas({ sessao }) {
       </div>
       {erro && <div className="aviso erro">{erro}</div>}
       {!carregando && turmas.length === 0 && <div className="aviso atencao">Você ainda não está em nenhuma turma.</div>}
-      {turmas.map((t) => <BoletimDaTurma key={t.id} turma={t} matricula={matricula} />)}
+      {turmas.map((t) => <BoletimDaTurma key={t.chave} turma={t} matricula={matricula} />)}
       <p className="pequeno suave">Fonte das regras: {FONTE_PPC}</p>
     </>
   );
@@ -235,7 +235,7 @@ export default function MinhasNotas({ sessao }) {
 function BoletimDaTurma({ turma, matricula }) {
   const [b, setB] = useState(undefined);
   const [erro, setErro] = useState("");
-  useEffect(() => { lerBoletim(turma.id, matricula).then(setB).catch((e) => setErro(traduzirErro(e))); }, [turma.id, matricula]);
+  useEffect(() => { lerBoletim(turma, matricula).then(setB).catch((e) => setErro(traduzirErro(e))); }, [turma.id, matricula]);
   const sit = useMemo(() => (b?.itens ? situacao(b.media, b.frequencia, b.encerrado) : null), [b]);
   return (
     <section className="cartao sem-padding">

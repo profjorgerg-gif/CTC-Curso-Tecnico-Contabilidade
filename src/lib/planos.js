@@ -10,6 +10,7 @@ import { auditar } from "./auditoria";
 import { EMENTAS } from "../dados/ementas";
 import { disciplinaPorId } from "../dados/disciplinas";
 import { dataBR } from "./contabil";
+import { daDisciplina, idDaTurma, sufixo } from "./disciplinasDaTurma";
 
 // cabeçalho da escola (como nos modelos)
 export const ESCOLA = {
@@ -111,15 +112,22 @@ export function planoMensalPadrao(turma, professor, semestral, listas, mes) {
 }
 
 // ---------- gravação ----------
-export async function lerPlanos(turmaId) {
-  const s = await getDocs(collection(db, "turmas", turmaId, "planos"));
+// por disciplina (15/11/2026): o Plano Semestral da principal é "semestral" e o das outras,
+// "semestral_{disciplina}"; as sequências didáticas levam a disciplina
+export async function lerPlanos(turma) {
+  const s = await getDocs(collection(db, "turmas", idDaTurma(turma), "planos"));
   const todos = s.docs.map((d) => ({ id: d.id, ...d.data() }));
-  return { semestral: todos.find((p) => p.id === "semestral") || null, mensais: todos.filter((p) => p.tipo === "mensal").sort((a, b) => a.mes.localeCompare(b.mes)) };
+  return {
+    semestral: todos.find((p) => p.id === `semestral${sufixo(turma)}`) || null,
+    mensais: todos.filter((p) => p.tipo === "mensal" && daDisciplina(turma, p)).sort((a, b) => a.mes.localeCompare(b.mes)),
+  };
 }
 
 export async function salvarPlano(turma, id, dados) {
   const { id: _id, modeloAntigo: _antigo, ...resto } = dados;
-  await setDoc(doc(db, "turmas", turma.id, "planos", id), { ...resto, atualizadoEm: serverTimestamp() });
+  const suf = sufixo(turma);
+  const idReal = suf && !id.endsWith(suf) ? `${id}${suf}` : id;
+  await setDoc(doc(db, "turmas", turma.id, "planos", idReal), { ...resto, disciplina: turma.disciplina || null, atualizadoEm: serverTimestamp() });
   auditar("Salvou plano", `${dados.tipo === "semestral" ? "Plano Semestral" : `Sequência didática ${nomeDoMes(dados.mes)}`} — ${turma.nome}`);
 }
 

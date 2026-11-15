@@ -22,6 +22,9 @@ import ModoTeste from "./telas/ModoTeste";
 import { lerModoTeste, matriculaDeTeste, NOME_ALUNO_TESTE, sairModoTeste } from "./lib/modoTeste";
 import { definirProgressoVisto, lerVisualizacao, sairVisualizacao } from "./lib/visualizacao";
 import { lerEmpresa } from "./lib/empresas";
+import { disciplinasDe, naDisciplina } from "./lib/disciplinasDaTurma";
+import { doc, getDoc } from "firebase/firestore";
+import { db } from "./firebase";
 import { MSG_SOMENTE_LEITURA } from "./lib/firestoreProtegido";
 import { definirSessaoAuditoria, registrarAcesso } from "./lib/auditoria";
 import { confirmadoNesteNavegador, useSaidaPorInatividade } from "./lib/seguranca";
@@ -78,7 +81,13 @@ export default function App() {
   useEffect(() => {
     if (!chaveVer) { definirProgressoVisto(null); setProgressoPronto(""); return; }
     const [t, m] = chaveVer.split("|");
-    lerEmpresa(t, m).then((e) => definirProgressoVisto(e?.progresso)).catch(() => definirProgressoVisto(null))
+    // a empresa do aluno em cada disciplina da turma
+    getDoc(doc(db, "turmas", t)).then(async (s) => {
+      const real = s.exists() ? { id: s.id, ...s.data() } : { id: t };
+      const empresas = await Promise.all(disciplinasDe(real).map((d) => lerEmpresa(naDisciplina(real, d), m).catch(() => null)));
+      if (!disciplinasDe(real).length) empresas.push(await lerEmpresa(t, m).catch(() => null));
+      definirProgressoVisto(Object.fromEntries(empresas.filter(Boolean).map((e) => [e.id, e.progresso || {}])));
+    }).catch(() => definirProgressoVisto(null))
       .finally(() => setProgressoPronto(chaveVer));
   }, [chaveVer]);
 

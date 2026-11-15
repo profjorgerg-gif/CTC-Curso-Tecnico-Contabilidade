@@ -35,8 +35,8 @@ export function ExerciciosDaTurma({ turma, alunos = [], aoMudarNotas }) {
   const [editando, setEditando] = useState(null); // lista em edição (nova ou rascunho)
   const [msg, setMsg] = useState({});
   const [ocupado, setOcupado] = useState("");
-  const carregar = () => listasDaTurma(turma.id, false).then(setListas).catch((e) => setMsg({ tipo: "erro", texto: traduzirErro(e) }));
-  useEffect(() => { carregar(); }, [turma.id]);
+  const carregar = () => listasDaTurma(turma, false).then(setListas).catch((e) => setMsg({ tipo: "erro", texto: traduzirErro(e) }));
+  useEffect(() => { carregar(); }, [turma.chave || turma.id]);
 
   const ano = String(turma.semestre || "").slice(0, 4) || String(new Date().getFullYear());
   const nova = () => setEditando({

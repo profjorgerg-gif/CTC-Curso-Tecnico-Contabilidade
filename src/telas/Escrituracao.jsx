@@ -12,6 +12,8 @@ import { useTurmas } from "../lib/useTurmas";
 import { traduzirErro } from "../lib/sessao";
 import { disciplinaPorId } from "../dados/disciplinas";
 import { garantirEmpresa, lerEmpresa } from "../lib/empresas";
+import { disciplinasDe, naDisciplina, principalDe } from "../lib/disciplinasDaTurma";
+import { origemDosSaldos } from "../lib/saldosDaDisciplina";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "../firebase";
 import { AREAS, areaConfirmada, fimDePeriodoValido, parametrosEfetivos } from "../lib/parametros";
@@ -36,7 +38,7 @@ const ABAS = [["saldos", "Saldos iniciais"], ["lancamentos", "Lançamentos"], ["
 export default function Escrituracao({ sessao, papel, ir, rota }) {
   return papel === "aluno"
     ? <EscrituracaoDoAluno sessao={sessao} ir={ir} abaInicial={rota?.[0]} />
-    : <EscrituracaoPeloProfessor sessao={sessao} ir={ir} turmaId={rota[0]} matricula={rota[1]} />;
+    : <EscrituracaoPeloProfessor sessao={sessao} ir={ir} turmaId={rota[0]} matricula={rota[1]} disciplina={rota[2]} />;
 }
 
 // ---------------- aluno ----------------
@@ -45,14 +47,14 @@ function EscrituracaoDoAluno({ sessao, ir, abaInicial }) {
   const [turmaId, setTurmaId] = useState("");
   const [empresa, setEmpresa] = useState(null);
   const [msg, setMsg] = useState("");
-  const turma = turmas.find((t) => t.id === turmaId) || turmas[0];
+  const turma = turmas.find((t) => t.chave === turmaId) || turmas[0];
   const aluno = { nome: sessao.perfil?.nome || sessao.usuario.displayName || "Aluno", matricula: sessao.perfil?.matricula };
 
   useEffect(() => {
     if (!turma) return;
     setEmpresa(null); setMsg("");
     garantirEmpresa(turma, aluno).then(setEmpresa).catch((e) => setMsg(traduzirErro(e)));
-  }, [turma?.id]);
+  }, [turma?.chave]);
 
   return (
     <>
@@ -67,8 +69,8 @@ function EscrituracaoDoAluno({ sessao, ir, abaInicial }) {
       {turmas.length > 1 && (
         <div className="campo" style={{ maxWidth: 520, flex: "none" }}>
           <label htmlFor="esc-turma">Turma</label>
-          <select id="esc-turma" value={turma?.id || ""} onChange={(e) => setTurmaId(e.target.value)}>
-            {turmas.map((t) => <option key={t.id} value={t.id}>{t.nome} · {disciplinaPorId(t.disciplina)?.sigla} · {t.semestre}</option>)}
+          <select id="esc-turma" value={turma?.chave || ""} onChange={(e) => setTurmaId(e.target.value)}>
+            {turmas.map((t) => <option key={t.chave} value={t.chave}>{t.nome} · {disciplinaPorId(t.disciplina)?.sigla} · {t.semestre}</option>)}
           </select>
         </div>
       )}
@@ -92,20 +94,25 @@ function EscrituracaoDoAluno({ sessao, ir, abaInicial }) {
 }
 
 // ---------------- professor: escrituração de um aluno ----------------
-function EscrituracaoPeloProfessor({ sessao, ir, turmaId, matricula }) {
+function EscrituracaoPeloProfessor({ sessao, ir, turmaId, matricula, disciplina }) {
   const [empresa, setEmpresa] = useState(undefined);
   const [turma, setTurma] = useState(null);
   const [msg, setMsg] = useState("");
   useEffect(() => {
     if (!turmaId || !matricula) return;
-    lerEmpresa(turmaId, matricula).then(setEmpresa).catch((e) => setMsg(traduzirErro(e)));
-    getDoc(doc(db, "turmas", turmaId)).then((t) => setTurma(t.exists() ? { id: t.id, ...t.data() } : null)).catch(() => {});
-  }, [turmaId, matricula]);
+    getDoc(doc(db, "turmas", turmaId)).then((t) => {
+      if (!t.exists()) { setTurma(null); setEmpresa(null); return; }
+      const real = { id: t.id, ...t.data() };
+      const td = naDisciplina(real, disciplinasDe(real).includes(disciplina) ? disciplina : principalDe(real));
+      setTurma(td);
+      lerEmpresa(td, matricula).then(setEmpresa).catch((e) => setMsg(traduzirErro(e)));
+    }).catch((e) => setMsg(traduzirErro(e)));
+  }, [turmaId, matricula, disciplina]);
   return (
     <>
-      <button className="botao secundario pequeno" style={{ alignSelf: "flex-start" }} onClick={() => ir("turmas", turmaId || "")}>← Voltar à turma</button>
+      <button className="botao secundario pequeno" style={{ alignSelf: "flex-start" }} onClick={() => ir("turmas", turmaId || "", "empresas", turma?.disciplina || "")}>← Voltar à turma</button>
       <div>
-        <h1>Escrituração {empresa ? `— ${empresa.alunoNome}` : ""}</h1>
+        <h1>Escrituração {empresa ? `— ${empresa.alunoNome}` : ""}{turma && disciplinasDe(turma).length > 1 ? ` · ${disciplinaPorId(turma.disciplina)?.sigla}` : ""}</h1>
         <p className="suave">Você vê e pode corrigir o trabalho do aluno. Toda correção sua fica registrada na Auditoria.</p>
       </div>
       {(!turmaId || !matricula) && <div className="aviso atencao">Abra a escrituração a partir da turma (quadro "Empresas dos alunos").</div>}
@@ -133,10 +140,10 @@ function Livros({ sessao, empresa, turma, donoAluno, abaInicial }) {
   useEffect(() => {
     if (!turma?.id) return;
     // o aluno vê as listas enviadas; as de recuperação, só se o professor o incluiu nelas
-    Promise.all([listasDaTurma(turma.id, true), donoAluno ? lerBoletim(turma.id, empresa.matricula).catch(() => null) : null])
+    Promise.all([listasDaTurma(turma, true), donoAluno ? lerBoletim(turma, empresa.matricula).catch(() => null) : null])
       .then(([ls, boletim]) => setListas(ls.filter((l) => !ehQuestoes(l)).filter((l) => !donoAluno || finalidadeDe(l) !== "recuperacao" || boletim?.recuperacoes?.includes(l.id))))
       .catch(() => setListas([]));
-  }, [turma?.id]);
+  }, [turma?.chave]);
   useEffect(() => { if (dados && !dados.saldosGravados) setAba("saldos"); }, [!!dados]);
   // tarefas devolvidas pelo professor (listas reabertas só para este aluno)
   const [devolucoes, setDevolucoes] = useState({});
@@ -224,7 +231,7 @@ function CampoConta({ id, rotulo, valor, aoMudar, plano }) {
 }
 
 // ---------------- saldos iniciais (lançamento de abertura) ----------------
-function SaldosIniciais({ sessao, empresa, plano, dados, recarregar }) {
+function SaldosIniciais({ sessao, empresa, turma, plano, dados, recarregar }) {
   const inicial = () => (dados.saldosGravados ? dados.saldos : { "3.1.01": { devedor: 0, credor: Number(empresa.capitalSocial) || 0 } });
   const [rascunho, setRascunho] = useState(inicial);
   const base = useMemo(inicial, [dados]);
@@ -270,6 +277,7 @@ function SaldosIniciais({ sessao, empresa, plano, dados, recarregar }) {
       </div>
       <div style={{ padding: "12px 18px 0", display: "flex", flexDirection: "column", gap: 8 }}>
         <AvisoRascunho r={rasc} oque="os saldos iniciais" />
+        <TrazerSaldos turma={turma} empresa={empresa} plano={plano} aoTrazer={(contas) => { setRascunho(contas); setMsg({ texto: "Saldos trazidos para a tela. Confira e clique em Salvar." }); }} />
         <p className="pequeno suave">
           Credite o <strong>Capital Subscrito</strong> pelo capital social da empresa ({dinheiro(empresa.capitalSocial)}) e distribua o mesmo
           valor a débito em contas do Ativo (Caixa, Bancos, Imobilizado). O total devedor precisa ser igual ao total credor.
@@ -561,7 +569,7 @@ function Lancamentos({ sessao, empresa, turma, plano, dados, recarregar, donoAlu
           <div className="campo" style={{ flex: "0 1 260px" }}>
             <label htmlFor="l-tipo">Tipo de operação</label>
             <select id="l-tipo" value={form.tipo} onChange={(e) => mudarTipo(e.target.value)}>
-              {TIPOS_OPERACAO.map((t) => <option key={t.id} value={t.id}>{t.nome}</option>)}
+              {TIPOS_OPERACAO.map((t) => <option key={t.chave} value={t.chave}>{t.nome}</option>)}
             </select>
           </div>
           <div className="campo" style={{ flex: "3 1 320px" }}>
@@ -1411,5 +1419,48 @@ function Balanco({ empresa, plano, dados, params, donoAluno }) {
       <Assinaturas empresa={empresa} params={params} />
       {Math.abs(b.pendente) >= 0.005 && <p className="pequeno suave">O exercício ainda não foi encerrado: o resultado aparece separado no PL. Depois do Encerramento (ARE), ele passa para a conta {CONTA_LUCROS} {plano.porCodigo[CONTA_LUCROS]?.nome}.</p>}
     </section>
+  );
+}
+
+// curso completo: os saldos iniciais desta disciplina vêm do Balanço final da disciplina anterior
+function TrazerSaldos({ turma, empresa, plano, aoTrazer }) {
+  const [origem, setOrigem] = useState(null);
+  const [ver, setVer] = useState(false);
+  useEffect(() => {
+    let vivo = true;
+    origemDosSaldos(turma, empresa.matricula, plano).then((o) => vivo && setOrigem(o)).catch(() => vivo && setOrigem(null));
+    return () => { vivo = false; };
+  }, [turma?.chave, empresa.id]);
+  if (!origem) return null;
+  const sigla = (d) => disciplinaPorId(d)?.sigla || d;
+  if (origem.semOrigem) {
+    return <div className="aviso atencao pequeno">Curso completo: os saldos iniciais de {sigla(turma.disciplina)} vêm do Balanço final da disciplina anterior da sua empresa. Nenhuma disciplina anterior foi encerrada ainda (Encerramento/ARE); até lá, você pode lançar os saldos à mão.</div>;
+  }
+  const linhas = Object.entries(origem.contas);
+  const nome = (c) => plano.lancaveis.find((x) => x.codigo === c)?.nome || c;
+  return (
+    <div className="aviso atencao" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", justifyContent: "space-between" }}>
+        <span>Os saldos iniciais de {sigla(turma.disciplina)} vêm do <strong>Balanço Patrimonial final de {sigla(origem.disciplina)}</strong> da sua empresa ({linhas.length} conta(s)). Confira antes de trazer.</span>
+        <span style={{ display: "flex", gap: 8 }}>
+          <button type="button" className="botao secundario pequeno" onClick={() => setVer(!ver)}>{ver ? "Ocultar prévia" : "Ver prévia"}</button>
+          <button type="button" className="botao pequeno" onClick={() => aoTrazer(origem.contas)}>Trazer os saldos de {sigla(origem.disciplina)}</button>
+        </span>
+      </div>
+      {ver && (
+        <div className="tabela-caixa" style={{ maxHeight: 280, overflowY: "auto" }}>
+          <table>
+            <thead><tr><th>Conta</th><th style={{ textAlign: "right" }}>Devedor</th><th style={{ textAlign: "right" }}>Credor</th></tr></thead>
+            <tbody>
+              {linhas.map(([c, v]) => (
+                <tr key={c}><td><span className="mono">{c}</span> {nome(c)}</td>
+                  <td className="mono" style={{ textAlign: "right" }}>{v.devedor ? dinheiro(v.devedor) : ""}</td>
+                  <td className="mono" style={{ textAlign: "right" }}>{v.credor ? dinheiro(v.credor) : ""}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
   );
 }

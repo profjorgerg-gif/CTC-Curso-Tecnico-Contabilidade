@@ -57,7 +57,7 @@ const moduloDasQuestoes = (lista) => {
 
 // situação do aluno em todos os módulos da disciplina, na primeira turma dela
 export async function situacaoDoAluno(turma, matricula, plano, disciplina, totalModulos) {
-  const empresa = await lerEmpresa(turma.id, matricula).catch(() => null);
+  const empresa = await lerEmpresa(turma, matricula).catch(() => null);
   const esc = empresa ? await lerEscrituracao(empresa.id).catch(() => null) : null;
   const x = {
     empresaId: empresa?.id,
@@ -65,7 +65,7 @@ export async function situacaoDoAluno(turma, matricula, plano, disciplina, total
     balanceteFecha: !!(esc && plano && (esc.saldosGravados || esc.lancamentos.length) && balancete(plano, esc.lancamentos, esc.saldos).fecha),
     encerrado: !!(esc && jaEncerrado(esc.lancamentos)),
   };
-  const [listas, boletim] = await Promise.all([listasDaTurma(turma.id, true).catch(() => []), lerBoletim(turma.id, matricula).catch(() => null)]);
+  const [listas, boletim] = await Promise.all([listasDaTurma(turma, true).catch(() => []), lerBoletim(turma, matricula).catch(() => null)]);
   const questionarios = listas.filter((l) => ehQuestoes(l) && (finalidadeDe(l) !== "recuperacao" || boletim?.recuperacoes?.includes(l.id)));
   const respostas = {};
   for (const l of questionarios) respostas[l.id] = await lerResposta(turma.id, l.id, matricula).catch(() => null);

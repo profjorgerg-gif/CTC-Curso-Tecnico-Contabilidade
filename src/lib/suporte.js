@@ -53,11 +53,12 @@ async function criarNumerado(dados) {
 // aluno, professor ou administrador abre um chamado
 export async function abrirChamado(sessao, { categoria, assunto, mensagem, destino, turma, relacionado }) {
   const p = eu(sessao);
-  const paraProfessor = destino === "professor" && turma?.professorUid;
+  const paraProfessor = destino === "professor" && (turma?.professorUid || turma?.professorEmail);
   const r = await criarNumerado({
     categoria, assunto: assunto.trim(), mensagem: mensagem.trim(), status: "aberto",
     destino: paraProfessor ? "professor" : "admin",
-    turmaId: turma?.id || "", turmaNome: turma?.nome || "", professorUid: paraProfessor ? turma.professorUid : "",
+    turmaId: turma?.id || "", turmaNome: turma?.nome || "", disciplina: turma?.disciplina || "",
+    professorUid: paraProfessor ? turma.professorUid || "" : "", professorEmail: paraProfessor ? (turma.professorEmail || "").toLowerCase() : "",
     relacionado: (relacionado || "").trim(),
     autorUid: p.uid, autorNome: p.nome, autorPapel: p.papel,
     autorEmail: (sessao.usuario.email || "").toLowerCase(),
@@ -74,7 +75,8 @@ export async function abrirChamadoParaAluno(sessao, { turma, aluno, paraUid, ass
   const p = eu(sessao);
   const r = await criarNumerado({
     categoria, assunto: assunto.trim(), mensagem: mensagem.trim(), status: "respondido",
-    destino: "professor", turmaId: turma.id, turmaNome: turma.nome || "", professorUid: turma.professorUid || p.uid,
+    destino: "professor", turmaId: turma.id, turmaNome: turma.nome || "", disciplina: turma.disciplina || "",
+    professorUid: p.uid, professorEmail: (sessao.usuario.email || "").toLowerCase(),
     relacionado: devolucao?.resumo || "", paraUid: paraUid || "", paraNome: aluno.nome || "", paraMatricula: aluno.matricula,
     autorUid: p.uid, autorNome: p.nome, autorPapel: p.papel, autorEmail: (sessao.usuario.email || "").toLowerCase(), autorMatricula: "",
     iniciadoPor: p.papel, devolucao: devolucao || null,
@@ -92,7 +94,10 @@ export async function listarChamados(sessao) {
     itens = (await getDocs(query(ref, orderBy("atualizadoEm", "desc")))).docs.map((d) => ({ id: d.id, ...d.data() }));
   } else {
     const consultas = [where("autorUid", "==", uid), where("paraUid", "==", uid)];
-    if (sessao.papel !== "aluno") consultas.push(where("professorUid", "==", uid));
+    if (sessao.papel !== "aluno") {
+      consultas.push(where("professorUid", "==", uid));
+      if (sessao.usuario.email) consultas.push(where("professorEmail", "==", sessao.usuario.email.toLowerCase()));
+    }
     const res = await Promise.all(consultas.map((w) => getDocs(query(ref, w)).catch(() => null)));
     const mapa = new Map();
     res.forEach((s) => s?.docs.forEach((d) => mapa.set(d.id, { id: d.id, ...d.data() })));
@@ -105,7 +110,8 @@ export async function listarChamados(sessao) {
 }
 
 // quem atende o chamado: o administrador, ou o professor da turma quando é para ele
-export const atende = (sessao, c) => (sessao.papel === "admin" && !sessao.teste) || (sessao.papel !== "aluno" && c.professorUid === sessao.usuario.uid);
+export const atende = (sessao, c) => (sessao.papel === "admin" && !sessao.teste) || (sessao.papel !== "aluno" &&
+  ((!!c.professorUid && c.professorUid === sessao.usuario.uid) || (!!c.professorEmail && c.professorEmail === (sessao.usuario.email || "").toLowerCase())));
 
 // chamados aguardando resposta de quem está logado (para o número no menu)
 export function aguardandoMim(sessao, chamados) {

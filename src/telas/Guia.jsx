@@ -44,7 +44,7 @@ export default function Guia({ sessao, rota, ir }) {
 function Planos({ sessao, tipo }) {
   const { turmas, carregando, erro } = useTurmas(sessao);
   const [turmaId, setTurmaId] = useState("");
-  const turma = turmas.find((t) => t.id === turmaId) || turmas[0];
+  const turma = turmas.find((t) => t.chave === turmaId) || turmas[0];
   return (
     <>
       {erro && <div className="aviso erro">{erro}</div>}
@@ -52,12 +52,12 @@ function Planos({ sessao, tipo }) {
       {turmas.length > 0 && (
         <div className="campo" style={{ maxWidth: 520, flex: "none" }}>
           <label htmlFor="pl-turma">Turma</label>
-          <select id="pl-turma" value={turma?.id || ""} onChange={(e) => setTurmaId(e.target.value)}>
-            {turmas.map((t) => <option key={t.id} value={t.id}>{t.nome} · {disciplinaPorId(t.disciplina)?.sigla} · {t.semestre}</option>)}
+          <select id="pl-turma" value={turma?.chave || ""} onChange={(e) => setTurmaId(e.target.value)}>
+            {turmas.map((t) => <option key={t.chave} value={t.chave}>{t.nome} · {disciplinaPorId(t.disciplina)?.sigla} · {t.semestre}</option>)}
           </select>
         </div>
       )}
-      {turma && <PlanosDaTurma key={`${turma.id}-${tipo}`} sessao={sessao} turma={turma} tipo={tipo} />}
+      {turma && <PlanosDaTurma key={`${turma.chave}-${tipo}`} sessao={sessao} turma={turma} tipo={tipo} />}
     </>
   );
 }
@@ -72,13 +72,13 @@ function PlanosDaTurma({ sessao, turma, tipo }) {
 
   const carregar = async () => {
     try {
-      const [p, l] = await Promise.all([lerPlanos(turma.id), listasDaTurma(turma.id, false)]);
+      const [p, l] = await Promise.all([lerPlanos(turma), listasDaTurma(turma, false)]);
       setDados(p); setListas(l);
       // planos salvos antes do modelo do CEDUP recebem os campos novos com os textos-padrão
       if (tipo === "semestral") setEditando({ id: "semestral", plano: noModeloAtual(p.semestral, planoSemestralPadrao(turma, professor, l)), novo: !p.semestral });
     } catch (e) { setMsg({ tipo: "erro", texto: traduzirErro(e) }); }
   };
-  useEffect(() => { carregar(); }, [turma.id]);
+  useEffect(() => { carregar(); }, [turma.chave || turma.id]);
 
   const salvar = async (id, plano) => {
     try { await salvarPlano(turma, id, plano); setMsg({ texto: "Plano salvo." }); await carregar(); if (tipo === "mensal") setEditando(null); }

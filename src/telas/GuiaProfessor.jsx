@@ -76,7 +76,7 @@ const lerFeitos = (chave) => { try { return JSON.parse(localStorage.getItem(chav
 export default function GuiaProfessor({ sessao, ir }) {
   const { turmas, carregando } = useTurmas(sessao);
   const [turmaId, setTurmaId] = useState("");
-  const turma = turmas.find((t) => t.id === turmaId) || turmas[0];
+  const turma = turmas.find((t) => t.chave === turmaId) || turmas[0];
   const [aba, setAba] = useState("fluxo");
   const chave = `ctc-guia-feito-${turma?.id || "sem-turma"}`;
   const [feitos, setFeitos] = useState(() => lerFeitos(chave));
@@ -85,7 +85,7 @@ export default function GuiaProfessor({ sessao, ir }) {
 
   const abrir = (destino) => {
     if (!destino) return;
-    if (destino.startsWith("sec:")) return turma ? ir("turmas", turma.id, destino.slice(4)) : ir("turmas");
+    if (destino.startsWith("sec:")) return turma ? ir("turmas", turma.id, destino.slice(4), turma.disciplina) : ir("turmas");
     ir(...destino.split("/"));
   };
   const BotaoAbrir = ({ destino, rotulo = "Abrir" }) => (destino ? <button type="button" className="botao pequeno" onClick={() => abrir(destino)}>{rotulo}</button> : null);
@@ -97,8 +97,8 @@ export default function GuiaProfessor({ sessao, ir }) {
       {turmas.length > 1 && (
         <div className="campo" style={{ maxWidth: 520, flex: "none" }}>
           <label htmlFor="gp-turma">Turma (os botões "Abrir" vão para ela)</label>
-          <select id="gp-turma" value={turma?.id || ""} onChange={(e) => setTurmaId(e.target.value)}>
-            {turmas.map((t) => <option key={t.id} value={t.id}>{t.nome} · {disciplinaPorId(t.disciplina)?.sigla} · {t.semestre}</option>)}
+          <select id="gp-turma" value={turma?.chave || ""} onChange={(e) => setTurmaId(e.target.value)}>
+            {turmas.map((t) => <option key={t.chave} value={t.chave}>{t.nome} · {disciplinaPorId(t.disciplina)?.sigla} · {t.semestre}</option>)}
           </select>
         </div>
       )}

@@ -5,6 +5,7 @@
 import { collection, deleteDoc, doc, getDoc, getDocs, query, where } from "./firestoreProtegido";
 import { db } from "../firebase";
 import { idEmpresa } from "./empresas";
+import { disciplinasDe, naDisciplina } from "./disciplinasDaTurma";
 import { auditar } from "./auditoria";
 
 const CHAVE = "ctc-modo-teste";
@@ -48,16 +49,19 @@ export async function turmaDoTeste(turmaId) {
 // de estudo guardado neste navegador
 export async function zerarDadosTeste(uid, turma) {
   const m = matriculaDeTeste(uid);
-  const eid = idEmpresa(turma.id, m);
-  for (const livro of ["saldos", "diario"]) await deleteDoc(doc(db, "empresas", eid, "livros", livro)).catch(() => {});
-  const lx = await getDocs(collection(db, "empresas", eid, "lixeira")).catch(() => null);
-  for (const d of lx?.docs || []) await deleteDoc(d.ref).catch(() => {});
-  await deleteDoc(doc(db, "empresas", eid)).catch(() => {});
+  const real = turma.turmaReal || turma;
+  const eids = disciplinasDe(real).map((d) => idEmpresa(naDisciplina(real, d), m)); // a empresa de cada disciplina
+  for (const eid of eids) {
+    for (const livro of ["saldos", "diario"]) await deleteDoc(doc(db, "empresas", eid, "livros", livro)).catch(() => {});
+    const lx = await getDocs(collection(db, "empresas", eid, "lixeira")).catch(() => null);
+    for (const d of lx?.docs || []) await deleteDoc(d.ref).catch(() => {});
+    await deleteDoc(doc(db, "empresas", eid)).catch(() => {});
+  }
   const rs = await getDocs(query(collection(db, "turmas", turma.id, "respostas"), where("matricula", "==", m))).catch(() => null);
   for (const r of rs?.docs || []) await deleteDoc(r.ref).catch(() => {});
   try {
     Object.keys(localStorage)
-      .filter((k) => /^ctc-(estudado|pratica)-/.test(k) || k.endsWith(`-${eid}`))
+      .filter((k) => /^ctc-(estudado|pratica)-/.test(k) || eids.some((eid) => k.endsWith(`-${eid}`)))
       .forEach((k) => localStorage.removeItem(k));
   } catch { /* sem armazenamento */ }
   auditar("Zerou os dados de teste", turma.nome);

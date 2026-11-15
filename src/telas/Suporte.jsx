@@ -104,7 +104,7 @@ function NovoChamado({ sessao, papel, aoCriar }) {
   const [enviando, setEnviando] = useState(false);
   const naoSalvo = !!(form.assunto.trim() || form.mensagem.trim());
   const rasc = useRascunho({ chave: "suporte-novo", valor: form, sujo: naoSalvo, aoRestaurar: setForm });
-  const turma = turmas.find((t) => t.id === form.turmaId) || turmas[0];
+  const turma = turmas.find((t) => t.chave === form.turmaId) || turmas[0];
   // no modo de teste, o chamado vai só para o professor (você mesmo); o professor escreve ao administrador
   const destinos = sessao.teste ? ["professor"] : papel === "aluno" ? ["professor", "admin"] : ["admin"];
 
@@ -144,8 +144,8 @@ function NovoChamado({ sessao, papel, aoCriar }) {
         {form.destino === "professor" && turmas.length > 1 && (
           <div className="campo" style={{ flex: "0 1 300px" }}>
             <label htmlFor="ch-turma">Turma</label>
-            <select id="ch-turma" value={turma?.id || ""} onChange={(e) => setForm({ ...form, turmaId: e.target.value })}>
-              {turmas.map((t) => <option key={t.id} value={t.id}>{t.nome} · {disciplinaPorId(t.disciplina)?.sigla}</option>)}
+            <select id="ch-turma" value={turma?.chave || ""} onChange={(e) => setForm({ ...form, turmaId: e.target.value })}>
+              {turmas.map((t) => <option key={t.chave} value={t.chave}>{t.nome} · {disciplinaPorId(t.disciplina)?.sigla}</option>)}
             </select>
           </div>
         )}
@@ -219,7 +219,7 @@ function Chamado({ sessao, c, voltar, aoMudar }) {
           {souAtendente && sessao.papel !== "aluno" && alunoDoChamado && c.turmaId && <button type="button" className="botao secundario pequeno" onClick={() => setDevolvendo(!devolvendo)}>↩ Devolver tarefa</button>}
         </div>
       </div>
-      {devolvendo && alunoDoChamado && <DevolverTarefa sessao={sessao} turmaId={c.turmaId} aluno={alunoDoChamado} aoCancelar={() => setDevolvendo(false)} aoConcluir={() => aoMudar()} />}
+      {devolvendo && alunoDoChamado && <DevolverTarefa sessao={sessao} turmaId={c.turmaId} disciplina={c.disciplina} aluno={alunoDoChamado} aoCancelar={() => setDevolvendo(false)} aoConcluir={() => aoMudar()} />}
       <section className="cartao">
         <Mensagem nome={c.autorNome} papel={c.autorPapel} em={c.criadoEm} texto={c.mensagem} destaque={c.autorPapel !== "aluno"} />
         {(c.respostas || []).map((r, i) => <Mensagem key={i} nome={r.porNome} papel={r.porPapel} em={r.em} texto={r.texto} destaque={r.porPapel !== "aluno"} />)}

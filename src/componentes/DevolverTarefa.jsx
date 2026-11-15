@@ -7,6 +7,7 @@ import { traduzirErro } from "../lib/sessao";
 import { ehQuestoes, finalidadeDe, FINALIDADES, listasDaTurma, valeNota } from "../lib/exercicios";
 import { lerEscrituracao } from "../lib/escrituracao";
 import { idEmpresa } from "../lib/empresas";
+import { disciplinasDe, naDisciplina, principalDe } from "../lib/disciplinasDaTurma";
 import { jaEncerrado } from "../lib/demonstracoes";
 import { dataBR } from "../lib/contabil";
 import { devolverTarefa, MODELO_ORIENTACAO } from "../lib/devolucao";
@@ -14,7 +15,7 @@ import { devolverTarefa, MODELO_ORIENTACAO } from "../lib/devolucao";
 const daquiA = (dias) => new Date(Date.now() + dias * 86400000).toLocaleDateString("sv-SE");
 const hoje = () => new Date().toLocaleDateString("sv-SE");
 
-export default function DevolverTarefa({ sessao, turmaId, aluno, aoConcluir, aoCancelar }) {
+export default function DevolverTarefa({ sessao, turmaId, disciplina, aluno, aoConcluir, aoCancelar }) {
   const [turma, setTurma] = useState(null);
   const [listas, setListas] = useState(null);
   const [encerrado, setEncerrado] = useState(false);
@@ -28,13 +29,16 @@ export default function DevolverTarefa({ sessao, turmaId, aluno, aoConcluir, aoC
     (async () => {
       try {
         const t = await getDoc(doc(db, "turmas", turmaId));
-        setTurma(t.exists() ? { id: t.id, ...t.data() } : null);
-        setListas((await listasDaTurma(turmaId, false)).filter((l) => l.enviada));
-        const esc = await lerEscrituracao(idEmpresa(turmaId, aluno.matricula)).catch(() => null);
+        if (!t.exists()) { setTurma(null); setListas([]); return; }
+        const real = { id: t.id, ...t.data() };
+        const td = naDisciplina(real, disciplinasDe(real).includes(disciplina) ? disciplina : principalDe(real)); // a disciplina da tarefa
+        setTurma(td);
+        setListas((await listasDaTurma(td, false)).filter((l) => l.enviada));
+        const esc = await lerEscrituracao(idEmpresa(td, aluno.matricula)).catch(() => null);
         setEncerrado(!!esc && jaEncerrado(esc.lancamentos));
       } catch (e) { setMsg({ tipo: "erro", texto: traduzirErro(e) }); }
     })();
-  }, [turmaId, aluno.matricula]);
+  }, [turmaId, disciplina, aluno.matricula]);
 
   const marca = (k) => setMarcados({ ...marcados, [k]: !marcados[k] });
   const escolhidos = () => [

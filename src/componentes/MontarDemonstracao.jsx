@@ -16,8 +16,8 @@ function gravarProgresso(k, p) { if (somenteLeitura()) return; try { localStorag
 
 export function montagemConcluida(chave, assinatura) {
   // visualização do aluno: vale a marca gravada na empresa (montou-dre, montou-dlpa, montou-bp)
-  const vista = String(chave).match(/^ctc-montar-(dre|dlpa|bp)-/);
-  if (vista && somenteLeitura()) return marcaDoAluno(`montou-${vista[1]}`);
+  const vista = String(chave).match(/^ctc-montar-(dre|dlpa|bp)-(.+)$/);
+  if (vista && somenteLeitura()) return marcaDoAluno(`montou-${vista[1]}`, vista[2]);
   const p = lerProgresso(chave);
   return !!p && p.concluido && (assinatura === undefined || p.assinatura === assinatura);
 }

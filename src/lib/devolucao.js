@@ -47,7 +47,7 @@ export async function devolverTarefa(sessao, { turma, aluno, itens, orientacao, 
         }
       }
     } else if (it.tipo === "encerramento") {
-      await desfazerEncerramento(sessao, idEmpresa(turma.id, aluno.matricula), "devolução ao aluno");
+      await desfazerEncerramento(sessao, idEmpresa(turma, aluno.matricula), "devolução ao aluno");
       feitos.push("encerramento do exercício desfeito (cópia na lixeira da empresa)");
     } else if (it.tipo === "orientacao") {
       feitos.push(`orientação sobre ${it.rotulo}`);

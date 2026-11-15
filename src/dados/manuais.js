@@ -10,7 +10,10 @@ export const MANUAL_PROFESSOR = [
     "Depois de 30 minutos sem uso, o CTC sai sozinho. Esqueceu a senha? Peça ao administrador para redefinir.",
   ] },
   { id: "turmas", titulo: "Turmas e matrículas", passos: [
-    "Menu \"Turmas e matrículas\" → informe nome, disciplina e semestre e cole a lista de alunos (uma linha por aluno: Nome completo, matrícula).",
+    "Menu \"Turmas e matrículas\" → informe nome e semestre, escolha como a turma vai usar o CTC e cole a lista de alunos (uma linha por aluno: Nome completo, matrícula).",
+    "Curso completo: todas as disciplinas, e cada aluno tem uma empresa do início ao fim (o Balanço final de uma disciplina vira o saldo inicial da seguinte). Disciplinas avulsas: uma ou mais disciplinas, e em cada uma o aluno abre uma empresa nova.",
+    "Marque as disciplinas e escolha o professor responsável por cada uma (ele precisa estar em Professores e administradores). Cada professor lança listas, notas e parâmetros só das disciplinas dele; as outras ele só vê. As disciplinas podem acontecer no mesmo semestre.",
+    "Na página da turma, a barra \"Disciplina em foco\" troca a disciplina das seções (acompanhamento, parâmetros, exercícios, notas e empresas). Quem criou a turma altera as disciplinas e os professores em \"Disciplinas e professores da turma\"; a primeira disciplina (a principal) não sai.",
     "Só entra quem está na lista. No primeiro acesso, o aluno digita a matrícula e ela fica ligada à conta Google dele.",
     "Na página da turma você inclui ou retira alunos e libera uma matrícula para outra conta (\"Desvincular conta\").",
   ], dica: "Excluir a turma apaga também as empresas, listas, notas e planos dela. Faça um backup antes." },
@@ -112,6 +115,7 @@ export const MANUAL_ALUNO = [
   ], dica: "Entrou com a conta errada? Peça ao professor para desvincular a matrícula." },
   { id: "empresa", titulo: "Minha empresa", passos: [
     "Em cada turma você tem a sua própria empresa. Complete o cadastro: razão social, nome fantasia, ramo, município e capital social.",
+    "Se a turma tem várias disciplinas, escolha a disciplina no campo Turma. No curso completo a empresa é a mesma em todas (o cadastro fica igual); nas disciplinas avulsas, cada disciplina tem uma empresa nova.",
   ] },
   { id: "parametrizacao", titulo: "Parametrização", passos: [
     "Antes de escriturar, defina os parâmetros da empresa: exercício social, regime de reconhecimento, sistema de inventário (permanente ou periódico), método de estoque (PEPS ou Média), apuração do resultado e dados do contador.",
@@ -121,6 +125,7 @@ export const MANUAL_ALUNO = [
   { id: "saldos", titulo: "Saldos iniciais", passos: [
     "Faça o lançamento de abertura: credite o Capital Social pelo capital da empresa e debite o mesmo valor em contas do Ativo (Caixa, Bancos, Imobilizado).",
     "O total devedor precisa ser igual ao total credor.",
+    "Curso completo: depois de encerrar o exercício (ARE) numa disciplina, a seguinte oferece \"Trazer os saldos\" — o Balanço final vira o saldo inicial. Confira a prévia, traga e salve. Ajuste o exercício social na Parametrização dessa disciplina.",
   ] },
   { id: "lancamentos", titulo: "Lançamentos", passos: [
     "Escolha o tipo de operação (compra, venda, pagamento…): o CTC mostra as linhas do lançamento e o efeito de cada uma.",

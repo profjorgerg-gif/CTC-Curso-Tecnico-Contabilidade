@@ -43,6 +43,9 @@ export function encerrarModosDeAluno() {
 // O que o aluno marcou no próprio computador (módulos estudados, demonstrações montadas) não está
 // neste navegador. Na visualização, essas marcas vêm do progresso gravado na empresa do aluno
 // (empresa.progresso, o mesmo que alimenta o Painel da turma). O App carrega ao entrar.
+// { empresaId: progresso } — uma empresa por disciplina da turma
 let progressoVisto = {};
 export function definirProgressoVisto(p) { progressoVisto = p || {}; }
-export const marcaDoAluno = (chave) => !!progressoVisto[chave];
+export const marcaDoAluno = (chave, empresaId) => (empresaId
+  ? !!progressoVisto[empresaId]?.[chave]
+  : Object.values(progressoVisto).some((p) => !!p?.[chave]));

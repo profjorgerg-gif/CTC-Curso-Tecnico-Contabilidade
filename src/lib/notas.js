@@ -19,6 +19,7 @@ import { parametrosEfetivos } from "./parametros";
 import { configLancamentos } from "./modelos";
 import { ehQuestoes, marcarListaFechada, notaDaLista } from "./exercicios";
 import { lerGabarito, lerResposta, notaDasQuestoes } from "./questoes";
+import { daDisciplina, dadosDaDisciplina, idDaTurma, sufixo } from "./disciplinasDaTurma";
 
 export const MEDIA_MINIMA = 6;
 export const FREQUENCIA_MINIMA = 75;
@@ -70,11 +71,17 @@ export const fmtNota = (v) => (v == null ? "—" : Number(v).toLocaleString("pt-
 // ---------- leitura e gravação (professor) ----------
 const refAvaliacoes = (turmaId) => collection(db, "turmas", turmaId, "avaliacoes");
 
-export async function lerNotasDaTurma(turmaId) {
-  const s = await getDocs(refAvaliacoes(turmaId));
+// por disciplina (15/11/2026): as avaliações levam a disciplina; a frequência da principal fica em
+// "frequencia" e a das outras em "frequencia_{disciplina}"; o boletim da principal fica em
+// boletim/{matrícula} e o das outras em boletim/{matrícula}_{disciplina}
+const idFrequencia = (turma) => `frequencia${sufixo(turma)}`;
+export const idBoletim = (turma, matricula) => `${matricula}${sufixo(turma)}`;
+
+export async function lerNotasDaTurma(turma) {
+  const s = await getDocs(refAvaliacoes(idDaTurma(turma)));
   const todos = s.docs.map((d) => ({ id: d.id, ...d.data() }));
-  const freq = todos.find((d) => d.tipo === "frequencia");
-  const avaliacoes = todos.filter((d) => d.tipo !== "frequencia").sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
+  const freq = todos.find((d) => d.id === idFrequencia(turma));
+  const avaliacoes = todos.filter((d) => d.tipo !== "frequencia" && daDisciplina(turma, d)).sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
   return { avaliacoes, frequencias: freq?.valores || {} };
 }
 
@@ -82,9 +89,9 @@ export async function salvarNotas(turma, avaliacoes, frequencias) {
   const lote = writeBatch(db);
   avaliacoes.forEach((av) => {
     const { id, ...dados } = av;
-    lote.set(doc(db, "turmas", turma.id, "avaliacoes", id), dados);
+    lote.set(doc(db, "turmas", turma.id, "avaliacoes", id), { ...dados, disciplina: dados.disciplina || turma.disciplina || null });
   });
-  lote.set(doc(db, "turmas", turma.id, "avaliacoes", "frequencia"), { tipo: "frequencia", valores: frequencias });
+  lote.set(doc(db, "turmas", turma.id, "avaliacoes", idFrequencia(turma)), { tipo: "frequencia", valores: frequencias, disciplina: turma.disciplina || null });
   await lote.commit();
   auditar("Salvou as notas da turma", `${turma.nome}: ${avaliacoes.length} avaliação(ões)`);
 }
@@ -97,7 +104,7 @@ export async function excluirAvaliacao(turma, av) {
 }
 
 export async function salvarConfigAvaliacao(turma, config) {
-  await setDoc(doc(db, "turmas", turma.id), { avaliacao: config }, { merge: true });
+  await setDoc(doc(db, "turmas", turma.id), dadosDaDisciplina(turma, "avaliacao", config), { merge: true });
 }
 
 // publica para os alunos: cada boletim recebe só as avaliações marcadas como publicadas
@@ -112,8 +119,8 @@ export async function publicarBoletins(turma, alunos, avaliacoes, frequencias) {
     });
     const media = mediaDoAluno(publicadas, a.matricula);
     const frequencia = num(frequencias[a.matricula]);
-    lote.set(doc(db, "turmas", turma.id, "boletim", a.matricula), {
-      itens, media, frequencia, situacao: situacao(media, frequencia, encerrado).texto, encerrado, publicadoEm: serverTimestamp(),
+    lote.set(doc(db, "turmas", turma.id, "boletim", idBoletim(turma, a.matricula)), {
+      matricula: a.matricula, disciplina: turma.disciplina || null, itens, media, frequencia, situacao: situacao(media, frequencia, encerrado).texto, encerrado, publicadoEm: serverTimestamp(),
     }, { merge: true });
   }
   await lote.commit();
@@ -121,8 +128,8 @@ export async function publicarBoletins(turma, alunos, avaliacoes, frequencias) {
 }
 
 // aluno: o próprio boletim
-export async function lerBoletim(turmaId, matricula) {
-  const s = await getDoc(doc(db, "turmas", turmaId, "boletim", matricula));
+export async function lerBoletim(turma, matricula) {
+  const s = await getDoc(doc(db, "turmas", idDaTurma(turma), "boletim", idBoletim(turma, matricula)));
   return s.exists() ? s.data() : null;
 }
 
@@ -145,7 +152,7 @@ export async function calcularNotasDaLista(turma, lista, alunos) {
     return resultado;
   }
   for (const a of alunos) {
-    const empresa = await lerEmpresa(turma.id, a.matricula).catch(() => null);
+    const empresa = await lerEmpresa(turma, a.matricula).catch(() => null);
     if (!empresa) { resultado[a.matricula] = { nota: 0, acertos: 0, total: lista.fatos.length, lancados: 0 }; continue; }
     const { lancamentos } = await lerEscrituracao(empresa.id);
     resultado[a.matricula] = notaDaLista(lista, lancamentos, contextoDoAluno(empresa, turma));
@@ -182,6 +189,7 @@ export async function fecharLista(turma, lista, alunos) {
   const valores = {};
   for (const [m, r] of Object.entries(notas)) valores[m] = { nota: r.nota, ...(antes.exists() && antes.data().notas?.[m]?.rec != null ? { rec: antes.data().notas[m].rec } : {}) };
   await setDoc(ref, {
+    disciplina: lista.disciplina || turma.disciplina || null,
     titulo: lista.titulo, tipo: "lista", listaId: lista.id, peso: Number(lista.peso) || 1,
     publicada: antes.exists() ? !!antes.data().publicada : false, ordem: antes.exists() ? antes.data().ordem : Date.now(), notas: valores,
   });
@@ -193,7 +201,7 @@ export async function fecharLista(turma, lista, alunos) {
 // libera a lista de recuperação só para os alunos abaixo da média
 export async function marcarRecuperacao(turma, matriculas, listaId) {
   const lote = writeBatch(db);
-  matriculas.forEach((m) => lote.set(doc(db, "turmas", turma.id, "boletim", m), { recuperacoes: arrayUnion(listaId) }, { merge: true }));
+  matriculas.forEach((m) => lote.set(doc(db, "turmas", turma.id, "boletim", idBoletim(turma, m)), { matricula: m, recuperacoes: arrayUnion(listaId) }, { merge: true }));
   await lote.commit();
 }
 

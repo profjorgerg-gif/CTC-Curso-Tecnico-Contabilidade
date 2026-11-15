@@ -12,6 +12,7 @@ import { arred, CONTAS_ESTOQUE, dinheiro, dataBR, partidasDe } from "./contabil"
 import { custoDaSaida } from "./estoque";
 import { liberarGabarito, salvarGabarito, semGabarito } from "./questoes";
 import { configLancamentos } from "./modelos";
+import { daDisciplina, idDaTurma } from "./disciplinasDaTurma";
 
 export const TIPOS = [
   { id: "compras", nome: "Compras de mercadorias", desc: "à vista e a prazo" },
@@ -209,10 +210,13 @@ export function listaModeloCompetencia(mes) {
 }
 
 // ---------- gravação (turmas/{id}/listas) ----------
-export async function listasDaTurma(turmaId, soEnviadas) {
-  const ref = collection(db, "turmas", turmaId, "listas");
+// turma: o código (todas as listas da turma) ou a "turma na disciplina" (só as listas dela;
+// as listas sem disciplina marcada são da disciplina principal da turma)
+export async function listasDaTurma(turma, soEnviadas) {
+  const ref = collection(db, "turmas", idDaTurma(turma), "listas");
   const s = await getDocs(soEnviadas ? query(ref, where("enviada", "==", true)) : ref);
-  return s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.criadaEm?.toMillis?.() || 0) - (b.criadaEm?.toMillis?.() || 0));
+  return s.docs.map((d) => ({ id: d.id, ...d.data() })).filter((l) => daDisciplina(turma, l))
+    .sort((a, b) => (a.criadaEm?.toMillis?.() || 0) - (b.criadaEm?.toMillis?.() || 0));
 }
 
 // finalidade: "sala" (praticar, correção na hora), "avaliativa" (compõe a nota) ou
@@ -244,6 +248,7 @@ export async function salvarLista(turma, lista, enviar) {
     titulo: lista.titulo, fatos: questoes ? [] : lista.fatos, prazo: lista.prazo || "", enviada: !!enviar, configuracao: lista.configuracao || {},
     finalidade: fin, peso: Number(lista.peso) || 1, recuperacaoDe: lista.recuperacaoDe || null, tipoLista: tipoListaDe(lista),
     ajuda: questoes ? null : lista.ajuda || null,
+    disciplina: lista.disciplina || turma.disciplina || null,
   };
   // questões: no exercício de sala o gabarito vai junto (correção na hora); no avaliativo, fica num registro só do professor
   if (questoes) dados.questoes = fin === "sala" ? lista.questoes : lista.questoes.map(semGabarito);

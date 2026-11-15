@@ -1,6 +1,7 @@
 // Tela de Backup — professor baixa a turma; administrador baixa tudo e restaura
 import { useEffect, useRef, useState } from "react";
 import { useTurmas } from "../lib/useTurmas";
+import { disciplinasDe } from "../lib/disciplinasDaTurma";
 import { traduzirErro } from "../lib/sessao";
 import { disciplinaPorId } from "../dados/disciplinas";
 import {
@@ -76,7 +77,7 @@ export function UltimoBackup({ ultimo }) {
 
 // ---------- professor (e administrador): backup da turma ----------
 function BackupTurma({ sessao, ehAdmin }) {
-  const { turmas, carregando, erro } = useTurmas(sessao);
+  const { reais: turmas, carregando, erro } = useTurmas(sessao); // uma vez por turma (todas as disciplinas)
   const [turmaId, setTurmaId] = useState("");
   const [gerando, setGerando] = useState(false);
   const [msg, setMsg] = useState({});
@@ -109,7 +110,7 @@ function BackupTurma({ sessao, ehAdmin }) {
             <option value="">Escolha a turma…</option>
             {turmas.map((t) => (
               <option key={t.id} value={t.id}>
-                {t.nome} · {disciplinaPorId(t.disciplina)?.sigla || t.disciplina} · {t.semestre}
+                {t.nome} · {disciplinasDe(t).map((d) => disciplinaPorId(d)?.sigla || d).join(", ")} · {t.semestre}
               </option>
             ))}
           </select>

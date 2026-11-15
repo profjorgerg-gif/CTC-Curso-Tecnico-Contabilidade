@@ -1,15 +1,20 @@
-// Empresa individual do aluno — uma por turma (base da escrituração da CB e das
-// disciplinas seguintes). Documento: empresas/{turmaId}_{matricula}.
+// Empresa individual do aluno — uma por turma e disciplina. Documento: empresas/{turmaId}_{matricula}
+// na disciplina principal da turma (a de sempre) e empresas/{turmaId}_{matricula}_{disciplina} nas
+// outras (15/11/2026). No curso completo, a empresa das outras disciplinas nasce com o cadastro da
+// empresa da principal (a mesma empresa do início ao fim) e o cadastro é mantido igual em todas;
+// nas disciplinas avulsas, cada disciplina começa uma empresa nova.
 // Os lançamentos, saldos e estoque da empresa entram nas próximas etapas, dentro dela.
 import { doc, getDoc, serverTimestamp, setDoc, writeBatch } from "./firestoreProtegido";
 import { db } from "../firebase";
 import { auditar } from "./auditoria";
 import { somenteLeitura } from "./visualizacao";
+import { disciplinasDe, idDaTurma, modoDe, principalDe, sufixo } from "./disciplinasDaTurma";
 
 export const ATIVIDADES = ["Comércio", "Prestação de serviços", "Indústria"];
 export const REGIMES = ["Simples Nacional", "Lucro Presumido", "Lucro Real"];
 
-export const idEmpresa = (turmaId, matricula) => `${turmaId}_${matricula}`;
+// turma: o código da turma (disciplina principal) ou a "turma na disciplina" (lib/disciplinasDaTurma)
+export const idEmpresa = (turma, matricula) => `${idDaTurma(turma)}_${matricula}${sufixo(turma)}`;
 
 // ---------- CNPJ fictício com dígitos verificadores válidos ----------
 function dv(digitos, pesos) {
@@ -49,20 +54,34 @@ export function empresaPadrao(turma, aluno) {
   };
 }
 
-export async function lerEmpresa(turmaId, matricula) {
-  const s = await getDoc(doc(db, "empresas", idEmpresa(turmaId, matricula)));
+export async function lerEmpresa(turma, matricula) {
+  const s = await getDoc(doc(db, "empresas", idEmpresa(turma, matricula)));
   return s.exists() ? { id: s.id, ...s.data() } : null;
+}
+
+// cadastro inicial de uma empresa (no curso completo, fora da principal: o da empresa da principal)
+async function cadastroInicial(turma, aluno) {
+  const dados = empresaPadrao(turma, aluno);
+  if (sufixo(turma) && modoDe(turma) === "curso") {
+    const base = await lerEmpresa(turma.id, aluno.matricula).catch(() => null);
+    if (base) {
+      CAMPOS.forEach((k) => { if (base[k] !== undefined) dados[k] = base[k]; });
+      dados.cadastroCompleto = !!base.cadastroCompleto;
+      dados.empresaBase = base.id;
+    }
+  }
+  return { ...dados, criadaEm: serverTimestamp(), atualizadaEm: serverTimestamp() };
 }
 
 // aluno: abre a empresa da turma; se ainda não existe, cria com o cadastro inicial
 export async function garantirEmpresa(turma, aluno) {
-  const atual = await lerEmpresa(turma.id, aluno.matricula);
+  const atual = await lerEmpresa(turma, aluno.matricula);
   if (atual) return atual;
   if (somenteLeitura()) { const x = new Error("sem empresa"); x.code = "ctc/sem-empresa"; throw x; } // visualização: não cria
-  const dados = { ...empresaPadrao(turma, aluno), criadaEm: serverTimestamp(), atualizadaEm: serverTimestamp() };
-  await setDoc(doc(db, "empresas", idEmpresa(turma.id, aluno.matricula)), dados);
-  auditar("Criou empresa", `${dados.razaoSocial} — turma ${turma.nome}`);
-  return lerEmpresa(turma.id, aluno.matricula);
+  const dados = await cadastroInicial(turma, aluno);
+  await setDoc(doc(db, "empresas", idEmpresa(turma, aluno.matricula)), dados);
+  auditar("Criou empresa", `${dados.razaoSocial} — turma ${turma.nome}${sufixo(turma) ? ` (${turma.disciplina.toUpperCase()})` : ""}`);
+  return lerEmpresa(turma, aluno.matricula);
 }
 
 // professor: cria de uma vez as empresas que faltam na turma
@@ -71,16 +90,17 @@ export async function criarEmpresasQueFaltam(turma, alunos, existentes) {
   const TAM = 200;
   for (let i = 0; i < faltam.length; i += TAM) {
     const lote = writeBatch(db);
-    faltam.slice(i, i + TAM).forEach((a) => lote.set(doc(db, "empresas", idEmpresa(turma.id, a.matricula)),
-      { ...empresaPadrao(turma, a), criadaEm: serverTimestamp(), atualizadaEm: serverTimestamp() }));
+    const parte = faltam.slice(i, i + TAM);
+    const dados = await Promise.all(parte.map((a) => cadastroInicial(turma, a)));
+    parte.forEach((a, k) => lote.set(doc(db, "empresas", idEmpresa(turma, a.matricula)), dados[k]));
     await lote.commit();
   }
   if (faltam.length) auditar("Criou empresas da turma", `${faltam.length} empresa(s) — turma ${turma.nome}`);
   return faltam.length;
 }
 
-export async function empresasDaTurma(turmaId, alunos) {
-  const lista = await Promise.all(alunos.map((a) => lerEmpresa(turmaId, a.matricula).catch(() => null)));
+export async function empresasDaTurma(turma, alunos) {
+  const lista = await Promise.all(alunos.map((a) => lerEmpresa(turma, a.matricula).catch(() => null)));
   return Object.fromEntries(alunos.map((a, i) => [a.matricula, lista[i]]));
 }
 
@@ -103,6 +123,20 @@ export async function salvarEmpresa(empresa, dados) {
     ...limpo, cadastroCompleto: conferirCadastro(limpo).length === 0, atualizadaEm: serverTimestamp(),
   }, { merge: true });
   auditar("Alterou cadastro da empresa", `${limpo.razaoSocial} (${empresa.id})`);
+  // curso completo: a mesma empresa em todas as disciplinas — o cadastro fica igual nas outras
+  try {
+    const t = await getDoc(doc(db, "turmas", empresa.turmaId));
+    if (t.exists()) {
+      const real = { id: t.id, ...t.data() };
+      if (modoDe(real) === "curso") {
+        const outras = disciplinasDe(real).map((d) => (d === principalDe(real) ? `${real.id}_${empresa.matricula}` : `${real.id}_${empresa.matricula}_${d}`)).filter((id) => id !== empresa.id);
+        for (const id of outras) {
+          const e = await getDoc(doc(db, "empresas", id));
+          if (e.exists()) await setDoc(doc(db, "empresas", id), { ...limpo, cadastroCompleto: conferirCadastro(limpo).length === 0, atualizadaEm: serverTimestamp() }, { merge: true });
+        }
+      }
+    }
+  } catch { /* o cadastro desta empresa já foi salvo */ }
 }
 
 // método de avaliação do estoque escolhido para a empresa (PEPS, UEPS ou Média Ponderada)

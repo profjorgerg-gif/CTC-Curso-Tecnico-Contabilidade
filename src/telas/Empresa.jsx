@@ -22,16 +22,16 @@ export default function MinhaEmpresa({ sessao }) {
   const [outras, setOutras] = useState([]);
   const [msg, setMsg] = useState({});
   const aluno = { nome: sessao.perfil?.nome || sessao.usuario.displayName || "Aluno", matricula: sessao.perfil?.matricula };
-  const turma = turmas.find((t) => t.id === turmaId) || turmas[0];
+  const turma = turmas.find((t) => t.chave === turmaId) || turmas[0];
 
   useEffect(() => {
     if (!turma) return;
     setEmpresa(null); setMsg({});
     garantirEmpresa(turma, aluno).then(setEmpresa).catch((e) => setMsg({ tipo: "erro", texto: traduzirErro(e) }));
     // empresas das outras turmas (para copiar o cadastro, se o aluno quiser manter a mesma empresa)
-    Promise.all(turmas.filter((t) => t.id !== turma.id).map((t) => lerEmpresa(t.id, aluno.matricula).catch(() => null)))
+    Promise.all(turmas.filter((t) => t.chave !== turma.chave).map((t) => lerEmpresa(t, aluno.matricula).catch(() => null)))
       .then((l) => setOutras(l.filter((e) => e?.cadastroCompleto)));
-  }, [turma?.id]);
+  }, [turma?.chave]);
 
   return (
     <>
@@ -48,8 +48,8 @@ export default function MinhaEmpresa({ sessao }) {
       {turmas.length > 1 && (
         <div className="campo" style={{ maxWidth: 520, flex: "none" }}>
           <label htmlFor="emp-turma">Turma</label>
-          <select id="emp-turma" value={turma?.id || ""} onChange={(e) => setTurmaId(e.target.value)}>
-            {turmas.map((t) => <option key={t.id} value={t.id}>{t.nome} · {disciplinaPorId(t.disciplina)?.sigla} · {t.semestre}</option>)}
+          <select id="emp-turma" value={turma?.chave || ""} onChange={(e) => setTurmaId(e.target.value)}>
+            {turmas.map((t) => <option key={t.chave} value={t.chave}>{t.nome} · {disciplinaPorId(t.disciplina)?.sigla} · {t.semestre}</option>)}
           </select>
         </div>
       )}
@@ -57,7 +57,7 @@ export default function MinhaEmpresa({ sessao }) {
       {turma && !empresa && !msg.texto && <p className="suave">Abrindo a sua empresa…</p>}
       {empresa && (
         <FormEmpresa key={empresa.id} empresa={empresa} outras={outras}
-          aoSalvar={async () => setEmpresa(await lerEmpresa(turma.id, aluno.matricula))} />
+          aoSalvar={async () => setEmpresa(await lerEmpresa(turma, aluno.matricula))} />
       )}
     </>
   );
@@ -167,8 +167,8 @@ export function EmpresasDaTurma({ turma, alunos, ir }) {
   const [msg, setMsg] = useState({});
   const [ocupado, setOcupado] = useState(false);
 
-  const carregar = () => empresasDaTurma(turma.id, alunos).then(setEmpresas).catch((e) => setMsg({ tipo: "erro", texto: traduzirErro(e) }));
-  useEffect(() => { if (alunos) carregar(); }, [turma.id, alunos]);
+  const carregar = () => empresasDaTurma(turma, alunos).then(setEmpresas).catch((e) => setMsg({ tipo: "erro", texto: traduzirErro(e) }));
+  useEffect(() => { if (alunos) carregar(); }, [turma.chave, alunos]);
 
   const faltam = alunos && empresas ? alunos.filter((a) => !empresas[a.matricula]).length : 0;
   const completas = empresas ? Object.values(empresas).filter((e) => e?.cadastroCompleto).length : 0;
@@ -213,7 +213,7 @@ export function EmpresasDaTurma({ turma, alunos, ir }) {
                     {e?.parametrosDestravados && <span className="selo cinza" style={{ marginLeft: 4 }}>destravada</span>}</td>
                   <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
                     {e && <button className="botao secundario pequeno" onClick={() => setAberta(aberta === a.matricula ? "" : a.matricula)}>{aberta === a.matricula ? "Fechar" : "Cadastro"}</button>}{" "}
-                    {e && ir && <button className="botao pequeno" onClick={() => ir("escrituracao", turma.id, a.matricula)}>Escrituração</button>}{" "}
+                    {e && ir && <button className="botao pequeno" onClick={() => ir("escrituracao", turma.id, a.matricula, turma.disciplina)}>Escrituração</button>}{" "}
                     {e?.parametrosConfirmados?.contabil && !e.parametrosDestravados && (
                       <button className="botao secundario pequeno" title="Permite ao aluno alterar a parametrização mesmo com lançamentos"
                         onClick={async () => { try { await destravarParametros(e); setMsg({ texto: `Parametrização de ${a.nome} destravada.` }); await carregar(); } catch (err) { setMsg({ tipo: "erro", texto: traduzirErro(err) }); } }}>

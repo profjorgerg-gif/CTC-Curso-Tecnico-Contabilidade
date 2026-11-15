@@ -291,3 +291,16 @@ tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
 .login-perfil-rotulo { grid-column: 1 / -1; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); }
 .login-perfil-opcao { font: inherit; font-weight: 600; min-height: 44px; border-radius: 8px; border: 1px solid var(--linha); background: transparent; color: var(--tinta-media); cursor: pointer; }
 .login-perfil-opcao.ativo { background: var(--ocre-claro); color: var(--destaque-forte); border-color: var(--destaque); }
+
+/* turma com várias disciplinas (15/11/2026) */
+.chips-disc { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip-disc { border: 1px solid var(--borda-campo); border-radius: 999px; padding: 5px 14px; font-size: 14px; font-weight: 500; color: var(--tinta-media); background: transparent; cursor: pointer; font-family: inherit; }
+.chip-disc:hover { border-color: var(--destaque); }
+.chip-disc.ativo { background: var(--destaque); color: var(--destaque-texto); border-color: var(--destaque); font-weight: 600; }
+.chip-disc:disabled { opacity: .55; cursor: default; }
+.opcao-modo { flex: 1 1 280px; display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--linha); border-radius: 10px; padding: 12px 14px; background: var(--superficie-2); cursor: pointer; }
+.opcao-modo.ativa { border-color: var(--destaque); background: #2a2618; }
+.opcao-modo input { margin-top: 3px; accent-color: var(--destaque); }
+.grade-disciplinas { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.grade-linha { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; min-height: 40px; }
+.grade-linha input[type="checkbox"] { accent-color: var(--destaque); width: 16px; height: 16px; }

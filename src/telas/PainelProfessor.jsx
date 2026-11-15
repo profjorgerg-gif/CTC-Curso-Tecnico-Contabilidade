@@ -25,7 +25,7 @@ function quando(d) {
 }
 
 async function lerPainel(sessao, turma, plano) {
-  const [alunos, listasTodas, chamados] = await Promise.all([alunosDaTurma(turma.id), listasDaTurma(turma.id, false), listarChamados(sessao).catch(() => [])]);
+  const [alunos, listasTodas, chamados] = await Promise.all([alunosDaTurma(turma.id), listasDaTurma(turma, false), listarChamados(sessao).catch(() => [])]);
   const listas = listasTodas.filter((l) => l.enviada);
   const gabaritos = {};
   for (const l of listas.filter(ehQuestoes)) gabaritos[l.id] = await lerGabarito(turma.id, l.id).catch(() => ({}));
@@ -35,7 +35,7 @@ async function lerPainel(sessao, turma, plano) {
     const rel = gerarRelatorio({ aluno: a, turma, empresa: x.bruto?.empresa || null, esc: x.bruto?.esc, listas, respostas: x.bruto?.respostas, gabaritos, boletim: x.bruto?.boletim, plano });
     linhas.push({ x, rel });
   }
-  const aguardando = chamados.filter((c) => c.turmaId === turma.id && c.status === "aberto" && atende(sessao, c)).length;
+  const aguardando = chamados.filter((c) => c.turmaId === turma.id && (!c.disciplina || c.disciplina === turma.disciplina) && c.status === "aberto" && atende(sessao, c)).length;
   return { linhas, listas, aguardando, lidoEm: new Date() };
 }
 
@@ -43,7 +43,7 @@ export default function PainelProfessor({ sessao, ir }) {
   const { turmas, carregando } = useTurmas(sessao);
   const { plano } = usePlano();
   const [turmaId, setTurmaId] = useState("");
-  const turma = turmas.find((t) => t.id === turmaId) || turmas[0];
+  const turma = turmas.find((t) => t.chave === turmaId) || turmas[0];
   const [painel, setPainel] = useState(null);
   const [erro, setErro] = useState("");
   const [lendo, setLendo] = useState(false);
@@ -79,13 +79,13 @@ export default function PainelProfessor({ sessao, ir }) {
           {turmas.length > 1 && (
             <div className="campo" style={{ flex: "0 1 320px" }}>
               <label htmlFor="pn-turma">Turma</label>
-              <select id="pn-turma" value={turma?.id || ""} onChange={(e) => setTurmaId(e.target.value)}>
-                {turmas.map((t) => <option key={t.id} value={t.id}>{t.nome} · {disciplinaPorId(t.disciplina)?.sigla} · {t.semestre}</option>)}
+              <select id="pn-turma" value={turma?.chave || ""} onChange={(e) => setTurmaId(e.target.value)}>
+                {turmas.map((t) => <option key={t.chave} value={t.chave}>{t.nome} · {disciplinaPorId(t.disciplina)?.sigla} · {t.semestre}</option>)}
               </select>
             </div>
           )}
           <button type="button" className="botao secundario pequeno" disabled={lendo || !plano} onClick={() => carregar(true)}>{lendo ? "Lendo…" : "Atualizar"}</button>
-          <button type="button" className="botao secundario pequeno" onClick={() => ir("turmas", turma.id, "acompanhamento")}>Abrir a turma</button>
+          <button type="button" className="botao secundario pequeno" onClick={() => ir("turmas", turma.id, "acompanhamento", turma.disciplina)}>Abrir a turma</button>
         </div>
       </div>
       {erro && <div className="aviso erro">{erro}</div>}
@@ -95,7 +95,7 @@ export default function PainelProfessor({ sessao, ir }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10 }}>
             <Cartao valor={linhas.length} rotulo="alunos na turma" />
             <Cartao valor={painel.aguardando + comProfessor} rotulo={`aguardando você (${painel.aguardando} chamado(s) · ${comProfessor} item(ns))`} cor={painel.aguardando + comProfessor ? "var(--ocre)" : undefined}
-              acao={painel.aguardando ? () => ir("suporte") : comProfessor ? () => ir("turmas", turma.id, "acompanhamento") : null} />
+              acao={painel.aguardando ? () => ir("suporte") : comProfessor ? () => ir("turmas", turma.id, "acompanhamento", turma.disciplina) : null} />
             <Cartao valor={parados} rotulo={`parados há mais de ${DIAS_SEM_ATIVIDADE} dias`} cor={parados ? "var(--vermelho)" : undefined} />
             <Cartao valor={encerraram} rotulo="encerraram o exercício" cor="var(--verde-texto)" />
           </div>
@@ -134,7 +134,7 @@ export default function PainelProfessor({ sessao, ir }) {
                           : rel.comProfessor ? [`${rel.comProfessor} com você`, "ocre"] : ["em andamento", "verde"];
                     return (
                       <tr key={x.aluno.matricula}>
-                        <td><button type="button" className="link-botao" onClick={() => ir("turmas", turma.id, "acompanhamento")}>{x.aluno.nome}</button><span className="pequeno suave mono" style={{ display: "block" }}>{x.aluno.matricula}</span></td>
+                        <td><button type="button" className="link-botao" onClick={() => ir("turmas", turma.id, "acompanhamento", turma.disciplina)}>{x.aluno.nome}</button><span className="pequeno suave mono" style={{ display: "block" }}>{x.aluno.matricula}</span></td>
                         <td className="mono" style={{ textAlign: "center" }}>{abertura}/3</td>
                         <td className="mono" style={{ textAlign: "center" }}>{e ? `${modulosEstudados(e, turma.disciplina)}/${disciplinaPorId(turma.disciplina)?.modulos.length || "–"}` : "–"}</td>
                         <td className="mono" style={{ textAlign: "center" }}>{x.semEmpresa ? "–" : `${x.orientados.lancados}/${x.orientados.total}`}</td>

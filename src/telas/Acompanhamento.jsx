@@ -47,7 +47,7 @@ export function AcompanhamentoDaTurma({ turma, alunos, ir, sessao }) {
     if (!plano) return;
     setErro(""); if (!silencioso) setLinhas(null); setProgresso(0);
     try {
-      const ls = (await listasDaTurma(turma.id, false)).filter((l) => l.enviada);
+      const ls = (await listasDaTurma(turma, false)).filter((l) => l.enviada);
       setListas(ls);
       const gabaritos = {};
       for (const l of ls.filter(ehQuestoes)) gabaritos[l.id] = await lerGabarito(turma.id, l.id).catch(() => ({}));

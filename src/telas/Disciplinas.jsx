@@ -79,7 +79,7 @@ export default function Disciplinas({ sessao, papel, ir, rota }) {
         </div>
         <Teoria teoria={teoria} />
         {praticasDo(atual.id, nModulo).map((ex) => (ex.tipo === "balanco-sucessivo" ? <BalancoSucessivo key={ex.id} ex={ex} /> : ex.tipo === "razonetes" ? <Razonetes key={ex.id} ex={ex} /> : ex.tipo === "ficha-estoque" ? <FichaEstoque key={ex.id} ex={ex} /> : ex.tipo === "balancete" ? <BalanceteExercicio key={ex.id} ex={ex} /> : ex.tipo === "montar-dre" ? <MontarDreExercicio key={ex.id} ex={ex} /> : ex.tipo === "montar-linhas" ? <MontarLinhasExercicio key={ex.id} ex={ex} /> : null))}
-        <ProximoPasso disciplina={atual} n={nModulo} papel={papel} ir={ir} empresaId={turmaDaDisc && sessao.perfil?.matricula ? idEmpresa(turmaDaDisc.id, sessao.perfil.matricula) : null} />
+        <ProximoPasso disciplina={atual} n={nModulo} papel={papel} ir={ir} empresaId={turmaDaDisc && sessao.perfil?.matricula ? idEmpresa(turmaDaDisc, sessao.perfil.matricula) : null} />
       </>
     );
   }
@@ -118,7 +118,7 @@ export default function Disciplinas({ sessao, papel, ir, rota }) {
             <h2>Turmas desta disciplina</h2>
             {turmasDaDisc.length === 0
               ? <p className="suave">Nenhuma turma ainda. <button className="botao secundario pequeno" onClick={() => ir("turmas")}>Criar turma</button></p>
-              : turmasDaDisc.map((t) => <p key={t.id}>{t.nome} <span className="suave pequeno">· {t.semestre}</span></p>)}
+              : turmasDaDisc.map((t) => <p key={t.chave}>{t.nome} <span className="suave pequeno">· {t.semestre}</span></p>)}
           </section>
         )}
       </>

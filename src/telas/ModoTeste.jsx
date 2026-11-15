@@ -13,9 +13,10 @@ import { gerarRelatorio } from "../lib/relatorioOrientacao";
 import { RelatorioDoAluno } from "../componentes/RelatorioOrientacao";
 import { alunosDaTurma } from "../lib/turmas";
 import { entrarVisualizacao } from "../lib/visualizacao";
+import { disciplinasDe, naDisciplina, principalDe } from "../lib/disciplinasDaTurma";
 
 export default function ModoTeste({ sessao, papel, ir }) {
-  const { turmas, carregando, erro } = useTurmas(sessao);
+  const { reais: turmas, carregando, erro } = useTurmas(sessao); // uma linha por turma (todas as disciplinas)
   const [msg, setMsg] = useState({ texto: "", tipo: "" });
   const [ocupado, setOcupado] = useState("");
   const uid = sessao.usuario.uid;
@@ -24,10 +25,11 @@ export default function ModoTeste({ sessao, papel, ir }) {
   const [rel, setRel] = useState(null); // { turma, rel }
 
   // Relatório de orientação da conta de teste (só leitura)
-  const relatorio = async (t, manter = false) => {
-    setOcupado(`rel-${t.id}`); setMsg({ texto: "", tipo: "" }); if (!manter) setRel(null);
+  const relatorio = async (real, manter = false, disc) => {
+    const t = naDisciplina(real, disc || (real.turmaReal ? real.disciplina : principalDe(real)));
+    setOcupado(`rel-${real.id}`); setMsg({ texto: "", tipo: "" }); if (!manter) setRel(null);
     try {
-      const listas = (await listasDaTurma(t.id, false)).filter((l) => l.enviada);
+      const listas = (await listasDaTurma(t, false)).filter((l) => l.enviada);
       const gabaritos = {};
       for (const l of listas.filter(ehQuestoes)) gabaritos[l.id] = await lerGabarito(t.id, l.id).catch(() => ({}));
       const aluno = { matricula, nome: NOME_ALUNO_TESTE };
@@ -73,7 +75,7 @@ export default function ModoTeste({ sessao, papel, ir }) {
               <tbody>
                 {turmas.map((t) => (
                   <tr key={t.id}>
-                    <td>{t.nome}<span className="pequeno suave" style={{ display: "block" }}>{disciplinaPorId(t.disciplina)?.sigla} · {t.semestre}{papel === "admin" && t.professorNome ? ` · ${t.professorNome}` : ""}</span></td>
+                    <td>{t.nome}<span className="pequeno suave" style={{ display: "block" }}>{disciplinasDe(t).map((d) => disciplinaPorId(d)?.sigla || d).join(" · ")} · {t.semestre}{papel === "admin" && t.professorNome ? ` · ${t.professorNome}` : ""}</span></td>
                     <td>{NOME_CONTA_TESTE}</td>
                     <td className="mono">{matricula}</td>
                     <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
@@ -91,6 +93,13 @@ export default function ModoTeste({ sessao, papel, ir }) {
       {turmas.length > 0 && <VisualizarAluno turmas={turmas} uid={uid} papel={papel} />}
       {rel && (
         <section className="cartao">
+          {disciplinasDe(rel.turma).length > 1 && (
+            <div className="chips-disc" aria-label="Disciplina do relatório">
+              {disciplinasDe(rel.turma).map((d) => (
+                <button key={d} type="button" className={`chip-disc ${d === rel.turma.disciplina ? "ativo" : ""}`} onClick={() => relatorio(rel.turma, false, d)}>{disciplinaPorId(d)?.sigla || d}</button>
+              ))}
+            </div>
+          )}
           <RelatorioDoAluno rel={rel.rel} turma={rel.turma} sessao={sessao} bruto={rel.bruto} listas={rel.listas} aoDevolver={() => relatorio(rel.turma, true)} />
           <div><button type="button" className="botao secundario pequeno" onClick={() => setRel(null)}>Fechar relatório</button></div>
         </section>
@@ -131,7 +140,7 @@ function VisualizarAluno({ turmas, uid, papel }) {
           <label htmlFor="ver-turma">Turma</label>
           <select id="ver-turma" value={turmaId} onChange={(e) => setTurmaId(e.target.value)}>
             {turmas.map((t) => (
-              <option key={t.id} value={t.id}>{t.nome} · {disciplinaPorId(t.disciplina)?.sigla} · {t.semestre}{papel === "admin" && t.professorNome ? ` · ${t.professorNome}` : ""}</option>
+              <option key={t.id} value={t.id}>{t.nome} · {disciplinasDe(t).map((d) => disciplinaPorId(d)?.sigla || d).join(", ")} · {t.semestre}{papel === "admin" && t.professorNome ? ` · ${t.professorNome}` : ""}</option>
             ))}
           </select>
         </div>

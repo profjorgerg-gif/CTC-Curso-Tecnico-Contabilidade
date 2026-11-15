@@ -476,6 +476,41 @@
       "item": "Testar a visualização com um aluno real da turma (abrir empresa, escrituração e notas; conferir que nada muda)",
       "quem": "Professor",
       "feito": false
+    },
+    {
+      "id": "md-turma",
+      "fase": "Turma com várias disciplinas (aprovado em 15/11/2026)",
+      "item": "Turma em curso completo ou disciplinas avulsas, com professor responsável por disciplina",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "md-foco",
+      "fase": "Turma com várias disciplinas (aprovado em 15/11/2026)",
+      "item": "Disciplina em foco na página da turma; listas, notas, boletins, frequência, parâmetros e planos por disciplina",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "md-empresa",
+      "fase": "Turma com várias disciplinas (aprovado em 15/11/2026)",
+      "item": "Empresa por disciplina (mesma empresa no curso completo; nova nas avulsas) e \"Trazer os saldos\" da disciplina anterior",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "md-regras",
+      "fase": "Turma com várias disciplinas (aprovado em 15/11/2026)",
+      "item": "Colar o firestore.rules de 15/11/2026 no Console (Firestore → Regras → Publicar), depois de um backup completo",
+      "quem": "Professor",
+      "feito": false
+    },
+    {
+      "id": "md-testar",
+      "fase": "Turma com várias disciplinas (aprovado em 15/11/2026)",
+      "item": "Testar: criar uma turma de curso completo de teste, ver a barra de disciplinas e a conta de teste em duas disciplinas",
+      "quem": "Professor",
+      "feito": false
     }
   ]
 }

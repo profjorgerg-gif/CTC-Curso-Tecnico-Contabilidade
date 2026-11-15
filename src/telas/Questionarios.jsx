@@ -29,7 +29,7 @@ export default function Questionarios({ sessao }) {
       <FluxoEtapa etapa="questionarios" />
       {erro && <div className="aviso erro">{erro}</div>}
       {!carregando && turmas.length === 0 && <div className="aviso atencao">Você ainda não está em nenhuma turma.</div>}
-      {turmas.map((t) => <ListasDaTurma key={t.id} turma={t} matricula={matricula} abrir={(lista, devolucao) => setAberta({ turma: t, lista, devolucao })} />)}
+      {turmas.map((t) => <ListasDaTurma key={t.chave} turma={t} matricula={matricula} abrir={(lista, devolucao) => setAberta({ turma: t, lista, devolucao })} />)}
     </>
   );
 }
@@ -42,7 +42,7 @@ function ListasDaTurma({ turma, matricula, abrir }) {
   useEffect(() => {
     (async () => {
       try {
-        const [ls, boletim, devs] = await Promise.all([listasDaTurma(turma.id, true), lerBoletim(turma.id, matricula).catch(() => null), devolucoesDoAluno(turma.id, matricula).catch(() => ({}))]);
+        const [ls, boletim, devs] = await Promise.all([listasDaTurma(turma, true), lerBoletim(turma, matricula).catch(() => null), devolucoesDoAluno(turma.id, matricula).catch(() => ({}))]);
         setDevolucoes(devs);
         const minhas = ls.filter((l) => ehQuestoes(l) && (finalidadeDe(l) !== "recuperacao" || boletim?.recuperacoes?.includes(l.id)));
         setListas(minhas);
@@ -51,7 +51,7 @@ function ListasDaTurma({ turma, matricula, abrir }) {
         setRespostas(r);
       } catch (e) { setErro(traduzirErro(e)); }
     })();
-  }, [turma.id]);
+  }, [turma.chave || turma.id]);
 
   return (
     <section className="cartao sem-padding">
