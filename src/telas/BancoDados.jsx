@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   addDoc, collection, doc, getDoc, getDocs, limit, orderBy, query,
   runTransaction, serverTimestamp, setDoc,
-} from "firebase/firestore";
+} from "../lib/firestoreProtegido";
 import { db } from "../firebase";
 import { carregarTabela, chaveCodigo, semAcento } from "../lib/arquivos";
 import { traduzirErro } from "../lib/sessao";

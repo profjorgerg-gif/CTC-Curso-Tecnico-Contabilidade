@@ -2,7 +2,7 @@
 // da turma, com o próprio login, sem criar turma nem aluno de mentira. A conta de teste tem uma
 // matrícula fictícia fixa por professor (TESTE-XXXXXX), não entra na lista de alunos da turma e
 // fica fora das notas, do acompanhamento e do backup. O modo vale só nesta aba do navegador.
-import { collection, deleteDoc, doc, getDoc, getDocs, query, where } from "firebase/firestore";
+import { collection, deleteDoc, doc, getDoc, getDocs, query, where } from "./firestoreProtegido";
 import { db } from "../firebase";
 import { idEmpresa } from "./empresas";
 import { auditar } from "./auditoria";
@@ -26,7 +26,7 @@ export function lerModoTeste(uid) {
 const avisar = () => window.dispatchEvent(new Event("ctc-modo-teste"));
 
 export function entrarModoTeste(uid, turma) {
-  try { sessionStorage.setItem(CHAVE, JSON.stringify({ uid, turmaId: turma.id, turmaNome: turma.nome })); } catch { /* sem sessionStorage */ }
+  try { sessionStorage.removeItem("ctc-visualizar"); sessionStorage.setItem(CHAVE, JSON.stringify({ uid, turmaId: turma.id, turmaNome: turma.nome })); } catch { /* sem sessionStorage */ }
   auditar("Entrou no modo de teste", turma.nome);
   window.location.hash = "inicio";
   avisar();

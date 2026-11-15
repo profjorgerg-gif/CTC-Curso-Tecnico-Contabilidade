@@ -1,5 +1,6 @@
-// Modo de teste (professor e administrador): entrar no CTC como o aluno de teste de uma turma.
-import { useState } from "react";
+// Ver como aluno (professor e administrador): (1) a conta de teste da turma, em que você faz as
+// tarefas como aluno; (2) a visualização de um aluno real, em somente leitura (15/11/2026).
+import { useEffect, useState } from "react";
 import { useTurmas } from "../lib/useTurmas";
 import { traduzirErro } from "../lib/sessao";
 import { disciplinaPorId } from "../dados/disciplinas";
@@ -10,6 +11,8 @@ import { lerGabarito } from "../lib/questoes";
 import { acompanharAluno } from "../lib/acompanhamento";
 import { gerarRelatorio } from "../lib/relatorioOrientacao";
 import { RelatorioDoAluno } from "../componentes/RelatorioOrientacao";
+import { alunosDaTurma } from "../lib/turmas";
+import { entrarVisualizacao } from "../lib/visualizacao";
 
 export default function ModoTeste({ sessao, papel, ir }) {
   const { turmas, carregando, erro } = useTurmas(sessao);
@@ -45,25 +48,25 @@ export default function ModoTeste({ sessao, papel, ir }) {
   return (
     <>
       <div>
-        <span className="pequeno suave">modo de teste</span>
-        <h1>Testar como aluno</h1>
+        <span className="pequeno suave">ferramentas</span>
+        <h1>Ver como aluno</h1>
         <p className="suave" style={{ maxWidth: 760 }}>
-          Experimente o CTC exatamente como o aluno vê (trilha, empresa, parametrização, escrituração, questionários e notas) com o seu próprio login,
-          sem criar turma nem aluno. A conta de teste é um registro separado, com matrícula fictícia: não entra na lista de alunos, nas notas,
-          no acompanhamento nem no backup. O modo vale só nesta aba do navegador; para voltar, use "Sair do modo de teste" na faixa do topo.
+          Duas formas de ver o CTC pelos olhos do aluno: a <strong>conta de teste</strong> (você faz as tarefas como aluno e pode gravar, sem afetar
+          ninguém) e a <strong>visualização de um aluno</strong> (você vê a tela de um aluno real da turma, sem alterar nada). As duas valem só nesta
+          aba do navegador e terminam ao sair do CTC.
         </p>
       </div>
       {erro && <div className="aviso erro">{erro}</div>}
       {msg.texto && <div className={`aviso ${msg.tipo}`} role="status">{msg.texto}</div>}
       {!carregando && turmas.length === 0 && (
         <div className="aviso atencao">
-          {papel === "admin" ? "Ainda não há turmas no CTC." : "Você ainda não tem turmas."} O modo de teste usa uma turma sua: crie-a em
+          {papel === "admin" ? "Ainda não há turmas no CTC." : "Você ainda não tem turmas."} A conta de teste e a visualização usam uma turma sua: crie-a em
           <button className="botao secundario pequeno" style={{ marginLeft: 8 }} onClick={() => ir("turmas")}>Turmas e matrículas</button>
         </div>
       )}
       {turmas.length > 0 && (
         <section className="cartao sem-padding">
-          <div className="cartao-topo"><h2>Contas de teste</h2></div>
+          <div className="cartao-topo"><h2>Experimentar (conta de teste)</h2><span className="pequeno suave">matrícula fictícia, fora das notas, do acompanhamento e do backup</span></div>
           <div className="tabela-caixa">
             <table>
               <thead><tr><th>Turma</th><th>Nome</th><th>Identificador</th><th></th></tr></thead>
@@ -74,7 +77,7 @@ export default function ModoTeste({ sessao, papel, ir }) {
                     <td>{NOME_CONTA_TESTE}</td>
                     <td className="mono">{matricula}</td>
                     <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
-                      <button className="botao pequeno" onClick={() => entrarModoTeste(uid, t)}>Entrar no modo de teste →</button>{" "}
+                      <button className="botao pequeno" onClick={() => entrarModoTeste(uid, t)}>Entrar com a conta de teste →</button>{" "}
                       <button className="botao secundario pequeno" disabled={!plano || ocupado === `rel-${t.id}`} onClick={() => relatorio(t)}>{ocupado === `rel-${t.id}` ? "Lendo…" : "Relatório"}</button>{" "}
                       <button className="botao secundario pequeno" disabled={ocupado === t.id} onClick={() => zerar(t)}>{ocupado === t.id ? "Apagando…" : "Zerar dados de teste"}</button>
                     </td>
@@ -85,6 +88,7 @@ export default function ModoTeste({ sessao, papel, ir }) {
           </div>
         </section>
       )}
+      {turmas.length > 0 && <VisualizarAluno turmas={turmas} uid={uid} papel={papel} />}
       {rel && (
         <section className="cartao">
           <RelatorioDoAluno rel={rel.rel} turma={rel.turma} sessao={sessao} bruto={rel.bruto} listas={rel.listas} aoDevolver={() => relatorio(rel.turma, true)} />
@@ -92,5 +96,55 @@ export default function ModoTeste({ sessao, papel, ir }) {
         </section>
       )}
     </>
+  );
+}
+
+// Visualizar um aluno real da turma (somente leitura)
+function VisualizarAluno({ turmas, uid, papel }) {
+  const [turmaId, setTurmaId] = useState(turmas[0]?.id || "");
+  const [alunos, setAlunos] = useState([]);
+  const [matricula, setMatricula] = useState("");
+  const [estado, setEstado] = useState({ lendo: false, erro: "" });
+  const turma = turmas.find((t) => t.id === turmaId);
+
+  useEffect(() => {
+    if (!turmaId) return;
+    let vivo = true;
+    setEstado({ lendo: true, erro: "" }); setAlunos([]); setMatricula("");
+    alunosDaTurma(turmaId)
+      .then((a) => { if (vivo) { setAlunos(a); setMatricula(a[0]?.matricula || ""); setEstado({ lendo: false, erro: "" }); } })
+      .catch((e) => vivo && setEstado({ lendo: false, erro: traduzirErro(e) }));
+    return () => { vivo = false; };
+  }, [turmaId]);
+
+  const aluno = alunos.find((a) => a.matricula === matricula);
+  return (
+    <section className="cartao">
+      <h2 style={{ marginTop: 0 }}>Visualizar um aluno <span className="selo azul" style={{ verticalAlign: "middle" }}>somente leitura</span></h2>
+      <p className="suave pequeno" style={{ marginTop: 4 }}>
+        Abre o CTC exatamente como o aluno escolhido vê: trilha, empresa, parametrização, escrituração, questionários e notas.
+        Nada pode ser gravado (se você clicar em salvar, alterar ou excluir, aparece um aviso e os dados do aluno não mudam), e a visualização fica registrada na Auditoria.
+      </p>
+      {estado.erro && <div className="aviso erro">{estado.erro}</div>}
+      <div className="linha-form">
+        <div className="campo">
+          <label htmlFor="ver-turma">Turma</label>
+          <select id="ver-turma" value={turmaId} onChange={(e) => setTurmaId(e.target.value)}>
+            {turmas.map((t) => (
+              <option key={t.id} value={t.id}>{t.nome} · {disciplinaPorId(t.disciplina)?.sigla} · {t.semestre}{papel === "admin" && t.professorNome ? ` · ${t.professorNome}` : ""}</option>
+            ))}
+          </select>
+        </div>
+        <div className="campo">
+          <label htmlFor="ver-aluno">Aluno</label>
+          <select id="ver-aluno" value={matricula} onChange={(e) => setMatricula(e.target.value)} disabled={estado.lendo || !alunos.length}>
+            {estado.lendo && <option>Lendo a lista…</option>}
+            {!estado.lendo && !alunos.length && <option>Turma sem alunos</option>}
+            {alunos.map((a) => <option key={a.matricula} value={a.matricula}>{a.nome} · {a.matricula}</option>)}
+          </select>
+        </div>
+        <button className="botao" disabled={!aluno || !turma} onClick={() => entrarVisualizacao(uid, turma, aluno)}>Visualizar como este aluno →</button>
+      </div>
+    </section>
   );
 }

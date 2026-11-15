@@ -4,7 +4,7 @@
 // (débito, crédito e valor). A mesma lista vai para a turma inteira.
 // Fatos de baixa do CMV não têm valor fixo no gabarito: o custo depende do
 // estoque e do método de cada aluno, e é calculado na correção.
-import { addDoc, collection, deleteDoc, doc, getDocs, query, serverTimestamp, updateDoc, where } from "firebase/firestore";
+import { addDoc, collection, deleteDoc, doc, getDocs, query, serverTimestamp, updateDoc, where } from "./firestoreProtegido";
 import { db } from "../firebase";
 import { auditar } from "./auditoria";
 import { guardarNaLixeiraDaTurma } from "./lixeira";

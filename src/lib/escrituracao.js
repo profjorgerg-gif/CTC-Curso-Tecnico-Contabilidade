@@ -1,7 +1,7 @@
 // Escrituração da empresa do aluno: saldos iniciais e Livro Diário.
 // Ficam em 2 documentos dentro da empresa (1 leitura cada, para caber na cota
 // gratuita do Firebase): empresas/{id}/livros/saldos e empresas/{id}/livros/diario.
-import { doc, getDoc, runTransaction, serverTimestamp, setDoc } from "firebase/firestore";
+import { doc, getDoc, runTransaction, serverTimestamp, setDoc } from "./firestoreProtegido";
 import { db } from "../firebase";
 import { auditar } from "./auditoria";
 import { guardarNaLixeiraDaEmpresa } from "./lixeira";

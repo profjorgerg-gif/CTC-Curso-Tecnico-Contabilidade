@@ -13,6 +13,7 @@ import MontarLinhasExercicio from "../componentes/MontarLinhasExercicio";
 import { useEffect, useState } from "react";
 import { usePlano } from "../lib/contabil";
 import { estudado, marcarEstudado, passoDo, situacaoDoAluno } from "../lib/trilha";
+import { somenteLeitura } from "../lib/visualizacao";
 import { registrarProgresso } from "../lib/progresso";
 import { idEmpresa } from "../lib/empresas";
 
@@ -182,6 +183,7 @@ function ProximoPasso({ disciplina, n, papel, ir, empresaId }) {
     );
   }
   const alternar = () => {
+    if (somenteLeitura()) { window.dispatchEvent(new Event("ctc-somente-leitura")); return; }
     marcarEstudado(disciplina.id, n, !feito); setFeito(!feito);
     registrarProgresso(empresaId, `estudado-${disciplina.id}-${String(n).padStart(2, "0")}`, !feito); // o professor vê no Painel
   };

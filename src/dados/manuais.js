@@ -1,7 +1,7 @@
 // Manuais do CTC (estrutura aprovada em 04/10/2026; o texto é revisado a cada entrega
 // e finalizado quando as telas estiverem estáveis). Cada seção: { id, titulo, passos: [], dica? }.
 
-export const ATUALIZADO_EM = "10/10/2026";
+export const ATUALIZADO_EM = "15/11/2026";
 
 export const MANUAL_PROFESSOR = [
   { id: "entrada", titulo: "Entrar no CTC", passos: [
@@ -60,7 +60,7 @@ export const MANUAL_PROFESSOR = [
     "\"Ver relatório\" (ou \"relatório\" embaixo do nome, no quadro) abre o relatório do aluno: situação por item (abertura, fatos orientados, cada lista e questionário, lançamentos, fechamento), quem age agora e o que precisa de ajuste, com o que fazer e onde.",
     "Cor = etapa; ● corrigir (pílula cheia) = erro; ○ conferir (pílula vazada) = atenção. Os filtros por etapa mostram a contagem.",
     "\"Imprimir / salvar PDF\" sai em A4 paisagem, com o nome do aluno e a data no nome do arquivo. \"Copiar texto para o aluno\" gera a orientação para colar no Classroom ou no WhatsApp — sem revelar o acerto das listas avaliativas ainda ocultas.",
-    "É só leitura: nada é alterado nos dados do aluno. No Modo de teste, o botão \"Relatório\" mostra o da conta de teste (com a etiqueta CONTA DE TESTE).",
+    "É só leitura: nada é alterado nos dados do aluno. Em Ver como aluno, o botão \"Relatório\" mostra o da conta de teste (com a etiqueta CONTA DE TESTE).",
     "🕒 Registro do processo (no relatório do aluno): a linha do tempo de tudo o que foi gravado — lançamentos e correções, respostas, parametrização, módulos estudados, demonstrações montadas, chamados, tarefas devolvidas e lixeira. Filtre por aluno ou professor e imprima para a nota de processo.",
   ] },
   { id: "empresas", titulo: "Empresas e escrituração dos alunos", passos: [
@@ -77,12 +77,12 @@ export const MANUAL_PROFESSOR = [
     "Consulta do Plano de Contas, CFOP, NCM (por capítulo) e cronograma IBS/CBS.",
     "Professor e administrador podem corrigir o Plano de Contas; cada alteração fica no histórico.",
   ] },
-  { id: "teste", titulo: "Modo de teste (ver o CTC como aluno)", passos: [
-    "Abra Modo de teste no menu: cada turma sua tem uma \"Conta de teste do professor\" com matrícula fictícia (TESTE-…). Clique em \"Entrar no modo de teste →\".",
-    "O CTC passa a mostrar exatamente a tela do aluno da turma: trilha, empresa, parametrização, escrituração, questionários (só os enviados) e notas. Não precisa de outra conta Google, nem de turma ou aluno de mentira.",
-    "A faixa no topo lembra que você está no modo de teste; \"Sair do modo de teste\" volta à sua tela de professor. O modo vale só na aba do navegador em que foi aberto.",
-    "A conta de teste não entra na lista de alunos, nas notas, no acompanhamento nem no backup, e não abre chamados de Suporte. A auditoria marca as ações como \"(modo de teste)\".",
-    "\"Zerar dados de teste\" apaga a empresa, a escrituração, as respostas e o progresso de estudo da conta de teste naquela turma, para testar de novo do zero.",
+  { id: "teste", titulo: "Ver como aluno (conta de teste e visualização de um aluno)", passos: [
+    "Abra Ver como aluno no menu (grupo Ferramentas). A tela tem duas partes: Experimentar (conta de teste) e Visualizar um aluno.",
+    "Conta de teste: cada turma sua tem uma \"Conta de teste do professor\" com matrícula fictícia (TESTE-…). Clique em \"Entrar com a conta de teste →\" e use o CTC como aluno: trilha, empresa, parametrização, escrituração, questionários (só os enviados) e notas. Você pode gravar à vontade.",
+    "A conta de teste não entra na lista de alunos, nas notas, no acompanhamento nem no backup. A faixa amarela no topo lembra onde você está; \"Sair da conta de teste\" volta à sua tela. \"Zerar dados de teste\" apaga tudo o que a conta de teste fez na turma.",
+    "Visualizar um aluno: escolha a turma e o aluno e clique em \"Visualizar como este aluno →\". O CTC mostra exatamente o que aquele aluno vê, com uma faixa azul no topo. É somente leitura: se você clicar em salvar, alterar ou excluir, aparece o aviso \"Visualização do aluno: nada é gravado\" e os dados dele não mudam. O Suporte fica fora durante a visualização.",
+    "A visualização fica registrada na Auditoria. \"Encerrar visualização\" volta à sua tela. A conta de teste e a visualização valem só na aba do navegador em que foram abertas e terminam ao sair do CTC.",
   ] },
   { id: "suporte-prof", titulo: "Suporte numerado e devolução de tarefa", passos: [
     "Os chamados dos alunos das suas turmas chegam ao seu Suporte com número (Nº 0001). \"Aguardando você\" mostra os que esperam a sua resposta. Busque por número, aluno, matrícula ou assunto.",

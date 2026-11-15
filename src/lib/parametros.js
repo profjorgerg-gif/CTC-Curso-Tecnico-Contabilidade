@@ -2,7 +2,7 @@
 // de mercado, antes de escriturar o contador define os parâmetros das 3 áreas —
 // Contábil, Fiscal/Tributário e Folha. O professor pode fixar parâmetros para a
 // turma inteira (turmas/{id}.parametrosFixos = { "contabil.metodoEstoque": "peps" }).
-import { doc, serverTimestamp, setDoc } from "firebase/firestore";
+import { doc, serverTimestamp, setDoc } from "./firestoreProtegido";
 import { db } from "../firebase";
 import { auditar } from "./auditoria";
 import { ATIVIDADES, REGIMES } from "./empresas";

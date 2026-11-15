@@ -20,6 +20,9 @@ import Ajuda from "./telas/Manuais";
 import Questionarios from "./telas/Questionarios";
 import ModoTeste from "./telas/ModoTeste";
 import { lerModoTeste, matriculaDeTeste, NOME_ALUNO_TESTE, sairModoTeste } from "./lib/modoTeste";
+import { definirProgressoVisto, lerVisualizacao, sairVisualizacao } from "./lib/visualizacao";
+import { lerEmpresa } from "./lib/empresas";
+import { MSG_SOMENTE_LEITURA } from "./lib/firestoreProtegido";
 import { definirSessaoAuditoria, registrarAcesso } from "./lib/auditoria";
 import { confirmadoNesteNavegador, useSaidaPorInatividade } from "./lib/seguranca";
 import { ConfirmarAluno, ConfirmarProfessor } from "./telas/Confirmacao";
@@ -32,8 +35,8 @@ limparRascunhosVencidos(); // rascunhos locais com mais de 14 dias
 // Itens do menu por perfil
 const MENUS = {
   aluno: [["inicio", "Início"], ["disciplinas", "Minhas disciplinas"], ["empresa", "Minha empresa"], ["parametrizacao", "Parametrização"], ["escrituracao", "Escrituração"], ["questionarios", "Questionários"], ["notas", "Minhas notas"], ["turmas", "Minhas turmas"], ["banco", "Consultas"], ["ajuda", "Ajuda"], ["suporte", "Suporte"]],
-  professor: [["inicio", "Início e painel"], ["disciplinas", "Disciplinas"], ["turmas", "Turmas e matrículas"], ["guia", "Guia Pedagógico"], ["banco", "Banco de Dados"], ["backup", "Backup"], ["teste", "Modo de teste"], ["suporte", "Suporte"]],
-  admin: [["inicio", "Início e painel"], ["disciplinas", "Disciplinas"], ["turmas", "Turmas e matrículas"], ["guia", "Guia Pedagógico"], ["banco", "Banco de Dados"], ["backup", "Backup"], ["teste", "Modo de teste"], ["suporte", "Suporte"], ["auditoria", "Auditoria"], ["autorizados", "Professores e administradores"], ["checklist", "Checklist de pendências"]],
+  professor: [["inicio", "Início e painel"], ["disciplinas", "Disciplinas"], ["turmas", "Turmas e matrículas"], ["guia", "Guia Pedagógico"], ["banco", "Banco de Dados"], ["backup", "Backup"], ["teste", "Ver como aluno"], ["suporte", "Suporte"]],
+  admin: [["inicio", "Início e painel"], ["disciplinas", "Disciplinas"], ["turmas", "Turmas e matrículas"], ["guia", "Guia Pedagógico"], ["banco", "Banco de Dados"], ["backup", "Backup"], ["teste", "Ver como aluno"], ["suporte", "Suporte"], ["auditoria", "Auditoria"], ["autorizados", "Professores e administradores"], ["checklist", "Checklist de pendências"]],
 };
 
 // A página atual fica no endereço (#turmas, #banco...) para sobreviver ao F5
@@ -60,6 +63,24 @@ export default function App() {
   }, []);
 
   const ir = (...partes) => { window.location.hash = partes.join("/"); };
+  // visualização do aluno: aviso quando alguém tenta gravar
+  const [bloqueio, setBloqueio] = useState(0);
+  useEffect(() => {
+    let t;
+    const ouvir = () => { setBloqueio(Date.now()); clearTimeout(t); t = setTimeout(() => setBloqueio(0), 5000); };
+    window.addEventListener("ctc-somente-leitura", ouvir);
+    return () => { window.removeEventListener("ctc-somente-leitura", ouvir); clearTimeout(t); };
+  }, []);
+
+  // visualização do aluno: traz as marcas de progresso gravadas na empresa dele
+  const chaveVer = (() => { const v = sessao.usuario ? lerVisualizacao(sessao.usuario.uid) : null; return v ? `${v.turmaId}|${v.matricula}` : ""; })();
+  const [progressoPronto, setProgressoPronto] = useState("");
+  useEffect(() => {
+    if (!chaveVer) { definirProgressoVisto(null); setProgressoPronto(""); return; }
+    const [t, m] = chaveVer.split("|");
+    lerEmpresa(t, m).then((e) => definirProgressoVisto(e?.progresso)).catch(() => definirProgressoVisto(null))
+      .finally(() => setProgressoPronto(chaveVer));
+  }, [chaveVer]);
 
   // confirmação a cada entrada (senha do professor / matrícula do aluno)
   const [, atualizar] = useState(0);
@@ -94,13 +115,18 @@ export default function App() {
       : <ConfirmarProfessor sessao={sessao} aoConfirmar={aoConfirmar} />);
   }
 
-  const teste = sessao.papel !== "aluno" ? lerModoTeste(sessao.usuario.uid) : null;
-  const sess = teste
-    ? { ...sessao, papel: "aluno", papelReal: sessao.papel, teste, perfil: { nome: NOME_ALUNO_TESTE, matricula: matriculaDeTeste(sessao.usuario.uid) } }
-    : sessao;
+  const ver = sessao.papel !== "aluno" ? lerVisualizacao(sessao.usuario.uid) : null;
+  const teste = sessao.papel !== "aluno" && !ver ? lerModoTeste(sessao.usuario.uid) : null;
+  const sess = ver
+    ? { ...sessao, papel: "aluno", papelReal: sessao.papel, teste: { turmaId: ver.turmaId, turmaNome: ver.turmaNome }, visualizacao: ver, perfil: { nome: ver.nome, matricula: ver.matricula } }
+    : teste
+      ? { ...sessao, papel: "aluno", papelReal: sessao.papel, teste, perfil: { nome: NOME_ALUNO_TESTE, matricula: matriculaDeTeste(sessao.usuario.uid) } }
+      : sessao;
+  if (ver && progressoPronto !== chaveVer) return comRodape(<div className="tela-login"><p className="suave">Abrindo a visualização do aluno…</p></div>);
   const papel = sess.papel;
   // no modo de teste o Suporte só escreve ao professor da turma (você mesmo)
-  const menu = MENUS[papel];
+  // na visualização de um aluno o Suporte fica fora (nada é gravado)
+  const menu = ver ? MENUS.aluno.filter(([id]) => id !== "suporte") : MENUS[papel];
   // telas abertas por dentro de outras (sem item próprio no menu)
   const ocultas = papel === "aluno" ? [] : ["escrituracao"];
   const [pagina, ...resto] = menu.some(([id]) => id === rota[0]) || ocultas.includes(rota[0]) ? rota : ["inicio"];
@@ -115,15 +141,24 @@ export default function App() {
         </div>
         <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
           <span className="pequeno suave">{sess.perfil?.nome || sessao.usuario.displayName}</span>
-          <span className={`selo ${teste ? "ocre" : "verde"}`}>{teste ? "Modo de teste" : NOME_PAPEL[papel]}</span>
+          <span className={`selo ${ver ? "azul" : teste ? "ocre" : "verde"}`}>{ver ? "Visualizando" : teste ? "Conta de teste" : NOME_PAPEL[papel]}</span>
           <button className="botao secundario pequeno" onClick={sair}>Sair</button>
         </div>
       </header>
       {teste && (
         <div className="faixa-teste" role="status">
-          <span><strong>Modo de teste</strong> · {teste.turmaNome} · você está vendo o CTC como aluno ({sess.perfil.matricula})</span>
-          <button className="botao pequeno" onClick={sairModoTeste}>Sair do modo de teste</button>
+          <span><strong>Conta de teste</strong> · {teste.turmaNome} · você está usando o CTC como aluno ({sess.perfil.matricula})</span>
+          <button className="botao pequeno" onClick={sairModoTeste}>Sair da conta de teste</button>
         </div>
+      )}
+      {ver && (
+        <div className="faixa-ver" role="status">
+          <span><strong>Visualizando como aluno</strong> · {ver.turmaNome} · {ver.nome} ({ver.matricula}) · <strong>somente leitura</strong>: nada é gravado</span>
+          <button className="botao pequeno" onClick={sairVisualizacao}>Encerrar visualização</button>
+        </div>
+      )}
+      {ver && bloqueio > 0 && (
+        <div className="aviso atencao aviso-flutuante" role="alert">{MSG_SOMENTE_LEITURA} Os dados de {ver.nome} não foram alterados.</div>
       )}
       <div className="corpo">
         <MenuLateral menu={menu} pagina={pagina} ir={ir} sessao={sess} papel={papel} />

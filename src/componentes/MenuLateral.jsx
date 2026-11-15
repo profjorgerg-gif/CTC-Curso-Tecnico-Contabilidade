@@ -12,7 +12,7 @@ const GRUPOS = [
   { id: "ferramentas", rotulo: "ferramentas", recolhivel: true, itens: ["backup", "teste"] },
   { id: "administracao", rotulo: "administração", recolhivel: true, itens: ["auditoria", "autorizados", "checklist"] },
 ];
-const AVISOS = { teste: "como aluno" };
+const AVISOS = {};
 const CHAVE = "ctc-menu-recolhido";
 const lerRecolhidos = () => { try { return JSON.parse(localStorage.getItem(CHAVE) || "{}") || {}; } catch { return {}; } };
 

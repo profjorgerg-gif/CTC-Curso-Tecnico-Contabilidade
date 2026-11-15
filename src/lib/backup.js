@@ -11,7 +11,7 @@
 // é regravado (ele nunca é apagado — ver firestore.rules). O mesmo vale para a auditoria.
 import {
   addDoc, collection, doc, getDoc, getDocs, serverTimestamp, setDoc, Timestamp, writeBatch,
-} from "firebase/firestore";
+} from "./firestoreProtegido";
 import { db } from "../firebase";
 import { ehEmpresaTeste } from "./modoTeste";
 import { auditar } from "./auditoria";

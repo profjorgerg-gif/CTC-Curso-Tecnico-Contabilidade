@@ -8,7 +8,7 @@
 //  - turmas/{t}/lixeira/{auto}: lista excluída, aluno retirado da turma, respostas apagadas
 import {
   addDoc, arrayUnion, collection, deleteDoc, doc, getDoc, getDocs, runTransaction, serverTimestamp, setDoc, Timestamp, writeBatch,
-} from "firebase/firestore";
+} from "./firestoreProtegido";
 import { auth, db } from "../firebase";
 import { auditar } from "./auditoria";
 

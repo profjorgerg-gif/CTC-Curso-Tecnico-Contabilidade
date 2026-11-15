@@ -6,11 +6,12 @@
 // Nada vai para o banco de dados: o rascunho fica só neste computador.
 import { useEffect, useRef, useState } from "react";
 import { auth } from "../firebase";
+import { somenteLeitura } from "./visualizacao";
 
 const PREFIXO = "ctc-rasc-";
 const VALIDADE_DIAS = 14;
 
-const chaveCompleta = (chave) => (chave && auth.currentUser ? `${PREFIXO}${auth.currentUser.uid}-${chave}` : null);
+const chaveCompleta = (chave) => (chave && auth.currentUser && !somenteLeitura() ? `${PREFIXO}${auth.currentUser.uid}-${chave}` : null);
 const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 function ler(k) {

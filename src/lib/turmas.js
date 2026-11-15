@@ -2,7 +2,7 @@
 import {
   arrayRemove, arrayUnion, collection, doc, getDoc, getDocs,
   orderBy, query, serverTimestamp, where, writeBatch,
-} from "firebase/firestore";
+} from "./firestoreProtegido";
 import { db } from "../firebase";
 import { auditar } from "./auditoria";
 import { guardarNaLixeiraDaTurma } from "./lixeira";

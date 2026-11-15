@@ -4,7 +4,7 @@
 // cabeçalho com a bandeira de SC e o logotipo do CEDUP, coluna de títulos em salmão.
 // Firestore: turmas/{turmaId}/planos/semestral e turmas/{turmaId}/planos/m-AAAA-MM (só o professor da turma).
 // Nos textos, **trecho** sai em negrito na impressão.
-import { collection, deleteDoc, doc, getDocs, serverTimestamp, setDoc } from "firebase/firestore";
+import { collection, deleteDoc, doc, getDocs, serverTimestamp, setDoc } from "./firestoreProtegido";
 import { db } from "../firebase";
 import { auditar } from "./auditoria";
 import { EMENTAS } from "../dados/ementas";

@@ -7,7 +7,7 @@
 // liberado nas regras, o chamado é criado normalmente, sem número.
 import {
   addDoc, arrayUnion, collection, doc, getDoc, getDocs, orderBy, query, runTransaction, serverTimestamp, Timestamp, updateDoc, where,
-} from "firebase/firestore";
+} from "./firestoreProtegido";
 import { db } from "../firebase";
 import { auditar } from "./auditoria";
 

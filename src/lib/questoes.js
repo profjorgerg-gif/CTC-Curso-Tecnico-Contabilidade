@@ -7,7 +7,7 @@
 //  - turmas/{t}/gabaritos/{listaId}: { itens: { idQuestao: { correta, explicacao } } }  (só o professor da turma)
 //  - turmas/{t}/respostas/{listaId}_{matricula}: { listaId, matricula, respostas: { idQuestao: valor } }  (o aluno grava a própria)
 // Questão: { id, tipo: "me" | "vf" | "af", enunciado, alternativas?, afirmacoes?, correta, explicacao }
-import { collection, deleteDoc, deleteField, doc, getDoc, getDocs, serverTimestamp, setDoc, updateDoc } from "firebase/firestore";
+import { collection, deleteDoc, deleteField, doc, getDoc, getDocs, serverTimestamp, setDoc, updateDoc } from "./firestoreProtegido";
 import { db } from "../firebase";
 import { auditar } from "./auditoria";
 

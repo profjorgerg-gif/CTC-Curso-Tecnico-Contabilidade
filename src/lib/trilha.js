@@ -9,6 +9,7 @@ import { lerResposta } from "./questoes";
 import { lerBoletim } from "./notas";
 import { praticasDo } from "../dados/praticas";
 import { montagemConcluida } from "../componentes/MontarDemonstracao";
+import { marcaDoAluno, somenteLeitura } from "./visualizacao";
 
 // Próximo passo de cada módulo. destino = rota do CTC (ex.: ["escrituracao", "saldos"]).
 // pratica(x) diz se a prática no CTC está feita (null = módulo sem prática de escrituração).
@@ -33,10 +34,15 @@ export const passoDo = (disciplina, numero) => TRILHA[disciplina]?.[numero] || n
 
 // "estudado" fica neste navegador (marcação do próprio aluno)
 const chaveEstudo = (disc, n) => `ctc-estudado-${disc}-${String(n).padStart(2, "0")}`;
-export function estudado(disc, n) { try { return localStorage.getItem(chaveEstudo(disc, n)) === "1"; } catch { return false; } }
-export function marcarEstudado(disc, n, sim) { try { if (sim) localStorage.setItem(chaveEstudo(disc, n), "1"); else localStorage.removeItem(chaveEstudo(disc, n)); } catch { /* sem armazenamento */ } }
+export function estudado(disc, n) {
+  if (somenteLeitura()) return marcaDoAluno(`estudado-${disc}-${String(n).padStart(2, "0")}`); // visualização: o que o aluno marcou
+  try { return localStorage.getItem(chaveEstudo(disc, n)) === "1"; } catch { return false; } }
+export function marcarEstudado(disc, n, sim) {
+  if (somenteLeitura()) return;
+  try { if (sim) localStorage.setItem(chaveEstudo(disc, n), "1"); else localStorage.removeItem(chaveEstudo(disc, n)); } catch { /* sem armazenamento */ } }
 
 function bsConcluido(disc, n) {
+  if (somenteLeitura()) return false; // os exercícios de fixação ficam só no computador do aluno
   // conta o primeiro exercício do módulo (os demais são prática extra)
   return praticasDo(disc, n).slice(0, 1).every((ex) => {
     try { const p = JSON.parse(localStorage.getItem(`ctc-pratica-${ex.id}`) || "null"); return !!p && (ex.tipo === "balanco-sucessivo" ? p.fato >= ex.fatos.length : !!p.concluido); } catch { return false; }

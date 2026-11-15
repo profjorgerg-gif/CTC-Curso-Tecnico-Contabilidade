@@ -1,9 +1,10 @@
 // Empresa individual do aluno — uma por turma (base da escrituração da CB e das
 // disciplinas seguintes). Documento: empresas/{turmaId}_{matricula}.
 // Os lançamentos, saldos e estoque da empresa entram nas próximas etapas, dentro dela.
-import { doc, getDoc, serverTimestamp, setDoc, writeBatch } from "firebase/firestore";
+import { doc, getDoc, serverTimestamp, setDoc, writeBatch } from "./firestoreProtegido";
 import { db } from "../firebase";
 import { auditar } from "./auditoria";
+import { somenteLeitura } from "./visualizacao";
 
 export const ATIVIDADES = ["Comércio", "Prestação de serviços", "Indústria"];
 export const REGIMES = ["Simples Nacional", "Lucro Presumido", "Lucro Real"];
@@ -57,6 +58,7 @@ export async function lerEmpresa(turmaId, matricula) {
 export async function garantirEmpresa(turma, aluno) {
   const atual = await lerEmpresa(turma.id, aluno.matricula);
   if (atual) return atual;
+  if (somenteLeitura()) { const x = new Error("sem empresa"); x.code = "ctc/sem-empresa"; throw x; } // visualização: não cria
   const dados = { ...empresaPadrao(turma, aluno), criadaEm: serverTimestamp(), atualizadaEm: serverTimestamp() };
   await setDoc(doc(db, "empresas", idEmpresa(turma.id, aluno.matricula)), dados);
   auditar("Criou empresa", `${dados.razaoSocial} — turma ${turma.nome}`);

@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-10-10",
+  "atualizadoEm": "2026-11-15",
   "itens": [
     {
       "id": "f2-empresa",
@@ -448,6 +448,34 @@
       "item": "Registro do processo (linha do tempo do aluno)",
       "quem": "Claude",
       "feito": true
+    },
+    {
+      "id": "v-visualizar",
+      "fase": "Ver como aluno (aprovado em 15/11/2026)",
+      "item": "Visualizar um aluno real em somente leitura (Ver como aluno → Visualizar um aluno)",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "v-nome",
+      "fase": "Ver como aluno (aprovado em 15/11/2026)",
+      "item": "Menu \"Modo de teste\" renomeado para \"Ver como aluno\" (conta de teste + visualização)",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "v-sair",
+      "fase": "Ver como aluno (aprovado em 15/11/2026)",
+      "item": "Sair do CTC encerra a conta de teste e a visualização da aba",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "v-testar",
+      "fase": "Ver como aluno (aprovado em 15/11/2026)",
+      "item": "Testar a visualização com um aluno real da turma (abrir empresa, escrituração e notas; conferir que nada muda)",
+      "quem": "Professor",
+      "feito": false
     }
   ]
 }

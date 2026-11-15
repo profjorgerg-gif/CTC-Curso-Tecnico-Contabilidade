@@ -6,14 +6,18 @@
 // O progresso fica neste navegador; se a assinatura (os valores) mudar, a montagem recomeça.
 import { useEffect, useMemo, useState } from "react";
 import { lerValor } from "./BalancoSucessivo";
+import { marcaDoAluno, somenteLeitura } from "../lib/visualizacao";
 
 const fmt = (v) => Number(v || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const igual = (a, b) => a !== null && Math.abs(a - b) < 0.005;
 const ehDeducao = (rotulo) => /^\(\s*[-−]\s*\)/.test(rotulo);
 function lerProgresso(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } }
-function gravarProgresso(k, p) { try { localStorage.setItem(k, JSON.stringify(p)); } catch { /* sem armazenamento */ } }
+function gravarProgresso(k, p) { if (somenteLeitura()) return; try { localStorage.setItem(k, JSON.stringify(p)); } catch { /* sem armazenamento */ } }
 
 export function montagemConcluida(chave, assinatura) {
+  // visualização do aluno: vale a marca gravada na empresa (montou-dre, montou-dlpa, montou-bp)
+  const vista = String(chave).match(/^ctc-montar-(dre|dlpa|bp)-/);
+  if (vista && somenteLeitura()) return marcaDoAluno(`montou-${vista[1]}`);
   const p = lerProgresso(chave);
   return !!p && p.concluido && (assinatura === undefined || p.assinatura === assinatura);
 }

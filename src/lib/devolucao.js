@@ -6,7 +6,7 @@
 //    para a lixeira, para o aluno responder do zero.
 //  - Encerramento do exercício: desfeito (cópia na lixeira) para o aluno refazer.
 //  - Fatos orientados e demais itens: só a orientação (o aluno já pode corrigir).
-import { collection, deleteDoc, doc, getDoc, getDocs, query, serverTimestamp, setDoc, Timestamp, where } from "firebase/firestore";
+import { collection, deleteDoc, doc, getDoc, getDocs, query, serverTimestamp, setDoc, Timestamp, where } from "./firestoreProtegido";
 import { db } from "../firebase";
 import { auditar } from "./auditoria";
 import { guardarNaLixeiraDaTurma } from "./lixeira";

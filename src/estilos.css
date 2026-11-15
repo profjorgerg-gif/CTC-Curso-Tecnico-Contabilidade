@@ -239,6 +239,15 @@ tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
   position: sticky; top: 0; z-index: 5; font-size: 0.92rem;
 }
 
+/* Ver como aluno → visualização de um aluno real (somente leitura) */
+.faixa-ver {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 8px 20px; background: #1d3346; color: #9fc8ea; border-bottom: 1px solid #6fa3cf;
+  position: sticky; top: 0; z-index: 5; font-size: 0.92rem;
+}
+.selo.azul { background: #1d3346; color: #9fc8ea; }
+.aviso-flutuante { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 50; max-width: min(640px, calc(100vw - 32px)); box-shadow: 0 6px 24px rgba(0,0,0,.45); }
+
 /* seções da turma que recebem atalho (#turmas/{id}/{seção}): mantêm o espaçamento da página */
 .ancora { display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 12px; }
 .ancora:empty { display: none; }

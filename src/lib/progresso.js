@@ -2,7 +2,7 @@
 // módulos marcados como estudados e demonstrações montadas (DRE, DLPA, Balanço) passam a ser
 // gravados também na empresa do aluno (campo "progresso"), para o professor ver no Painel.
 // Gravação silenciosa: se falhar, nada muda para o aluno (a marca local continua valendo).
-import { deleteField, doc, updateDoc } from "firebase/firestore";
+import { deleteField, doc, updateDoc } from "./firestoreProtegido";
 import { db } from "../firebase";
 
 export function registrarProgresso(empresaId, chave, feito = true) {

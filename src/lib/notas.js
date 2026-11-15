@@ -10,7 +10,7 @@
 //  - turmas/{id}/boletim/{matricula} (o professor grava; o aluno lê o próprio): o que foi publicado
 //      + recuperacoes: [ids das listas de recuperação que o aluno deve fazer]
 //  - turmas/{id}.avaliacao: { aulasSemanais, semestreEncerrado }
-import { arrayUnion, collection, deleteDoc, doc, getDoc, getDocs, serverTimestamp, setDoc, writeBatch } from "firebase/firestore";
+import { arrayUnion, collection, deleteDoc, doc, getDoc, getDocs, serverTimestamp, setDoc, writeBatch } from "./firestoreProtegido";
 import { db } from "../firebase";
 import { auditar } from "./auditoria";
 import { lerEmpresa } from "./empresas";

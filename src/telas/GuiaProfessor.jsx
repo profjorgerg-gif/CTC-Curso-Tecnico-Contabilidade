@@ -21,7 +21,7 @@ const FASES = [
       { destino: "sec:parametros", nome: "Parâmetros da turma", texto: "Fixar o que vale para todos (ex.: PEPS), o nível de ajuda e os tributos nas operações." },
       { destino: "banco/questoes", nome: "Banco de questões", texto: "Conferir se os bancos dos módulos estão importados (o administrador importa)." },
       { destino: "guia/semestral", nome: "Planos da SED/SC", texto: "Plano Semestral e Sequência Didática, já preenchidos com a ementa." },
-      { destino: "teste", nome: "Modo de teste", texto: "Percorrer a trilha como aluno antes da primeira aula." },
+      { destino: "teste", nome: "Ver como aluno", texto: "Percorrer a trilha com a conta de teste antes da primeira aula." },
     ],
   },
   {
@@ -57,7 +57,7 @@ const SITUACOES = [
   { t: "O aluno ficou abaixo da média numa avaliação", v: "Exercícios da turma → nova lista de Recuperação paralela: ela vai só para quem está abaixo da média e vale a maior nota.", destino: "sec:exercicios" },
   { t: "Enviei uma lista com erro", v: "Lista enviada não muda. Exclua a lista e envie outra corrigida (avise a turma).", destino: "sec:exercicios", aviso: true },
   { t: "O aluno diz que perdeu o que digitou", v: "No mesmo computador, o CTC guarda o que não foi salvo: ao abrir a tela de novo, ele clica em \"Restaurar\". Em outro computador o rascunho não vai junto.", destino: null },
-  { t: "Quero ver como o aluno vê", v: "Modo de teste: conta de teste da turma, sem afetar os alunos.", destino: "teste" },
+  { t: "Quero ver como o aluno vê", v: "Ver como aluno: a conta de teste da turma (você faz as tarefas) ou a visualização de um aluno real (somente leitura).", destino: "teste" },
   { t: "Não sei por onde começar hoje", v: "Acompanhamento da turma: primeiro os parados e os atrasados, depois o Suporte.", destino: "sec:acompanhamento" },
   { t: "Algo no CTC não funciona", v: "Abra um chamado no Suporte com um print da tela.", destino: "suporte" },
 ];
@@ -66,7 +66,7 @@ const CUIDADOS = [
   { t: "Backup antes de mexer em dados", v: "Baixe o backup da turma antes de excluir turma, retirar aluno ou corrigir muitos lançamentos.", tom: "erro" },
   { t: "Lista enviada não muda", v: "Revise fatos, prazo e finalidade antes de enviar. Avaliativa e recuperação exigem prazo.", tom: "atencao" },
   { t: "Resultado das avaliativas", v: "Fica oculto aos alunos até você clicar em \"Liberar resultado\".", tom: "atencao" },
-  { t: "Modo de teste", v: "Vale só na aba em que foi aberto. Saia dele antes de corrigir alunos reais.", tom: "" },
+  { t: "Ver como aluno", v: "Conta de teste e visualização valem só na aba em que foram abertas. Encerre antes de corrigir alunos reais.", tom: "" },
   { t: "Rascunhos dos alunos", v: "O que não foi salvo fica só no computador em que foi digitado. Em computador da escola, oriente a salvar antes de sair.", tom: "" },
   { t: "Atualizações do CTC", v: "Subir os pacotes na ordem de horário; quando vier firestore.rules, colar no Console antes de testar.", tom: "" },
 ];
