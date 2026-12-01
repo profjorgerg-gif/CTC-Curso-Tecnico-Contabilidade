@@ -12,6 +12,7 @@ import { disciplinaPorId } from "../dados/disciplinas";
 import { CRONOGRAMA_IBS_CBS } from "../dados/ibsCbs";
 import { INSS_INICIAL, IRRF_INICIAL } from "../dados/folha";
 import { calcularInss, calcularIrrf, parcelasInss } from "../lib/folha";
+import FolhaPagamento from "./FolhaPagamento";
 import { dinheiro } from "../lib/contabil";
 import { DISCIPLINAS } from "../dados/disciplinas";
 import { conferirArquivoBanco, excluirModuloBanco, importarBanco, lerBanco } from "../lib/questoes";
@@ -24,6 +25,7 @@ const ABAS = [
   ["ibs", "IBS/CBS", "IBS/CBS"],
   ["inss", "INSS", "INSS"],
   ["irrf", "IRRF", "IRRF"],
+  ["folha", "Folha de Pagamento", "Folha"],
   ["questoes", "Banco de questões", null],
   ["historico", "Histórico de alterações", null],
 ];
@@ -67,6 +69,7 @@ export default function BancoDados({ sessao, papel, rota = [] }) {
       {atual === "ibs" && <IbsCbs sessao={sessao} podeEditar={pode.editarIbs} />}
       {atual === "inss" && <TabelaInss sessao={sessao} podeEditar={pode.editarIbs} />}
       {atual === "irrf" && <TabelaIrrf sessao={sessao} podeEditar={pode.editarIbs} />}
+      {atual === "folha" && <AbaFolha />}
       {atual === "questoes" && <BancoDeQuestoes papel={papel} />}
       {atual === "historico" && <Historico />}
     </>
@@ -502,26 +505,51 @@ function TabelaInss({ sessao, podeEditar }) {
           </div>
         </div>
         {calc && (
-          <div className="tabela-caixa">
-            <table>
-              <thead><tr><th>Faixa</th><th style={{ textAlign: "right" }}>Parte do salário</th><th style={{ textAlign: "right" }}>Alíquota</th><th style={{ textAlign: "right" }}>INSS</th></tr></thead>
-              <tbody>
-                {calc.linhas.map((l, i) => (
-                  <tr key={i}><td className="mono">{i + 1}ª · {dinheiro(l.de)} a {dinheiro(l.ate)}</td>
-                    <td className="mono" style={{ textAlign: "right" }}>{dinheiro(l.base)}</td>
-                    <td className="mono" style={{ textAlign: "right" }}>{pct(l.aliquota)}</td>
-                    <td className="mono" style={{ textAlign: "right" }}>{dinheiro(l.valor)}</td></tr>
-                ))}
-                <tr><td colSpan={3}><strong>INSS a descontar</strong>{calc.acimaDoTeto && <span className="pequeno suave"> (salário acima do teto: desconto limitado)</span>}</td>
-                  <td className="mono" style={{ textAlign: "right" }}><strong>{dinheiro(calc.total)}</strong></td></tr>
-                {Math.abs(calc.linhas.reduce((t, l) => t + l.valor, 0) - calc.total) >= 0.005 && (
-                  <tr><td colSpan={4} className="pequeno suave">A soma das faixas arredondadas dá {dinheiro(calc.linhas.reduce((t, l) => t + l.valor, 0))}; a diferença de centavo vem do arredondamento de cada faixa. Vale o valor da forma resumida, usado na folha.</td></tr>
-                )}
-                <tr><td colSpan={3} className="pequeno suave">Conferência pela forma resumida: {dinheiro(calc.salarioConsiderado)} × {pct(calc.faixa?.aliquota)} − {dinheiro(calc.parcela)}</td>
-                  <td className="mono pequeno suave" style={{ textAlign: "right" }}>{dinheiro(calc.salarioConsiderado * calc.faixa?.aliquota / 100 - calc.parcela)}</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <>
+            <h3 className="sub-simulador">1) Pela tabela progressiva (faixa a faixa)</h3>
+            <div className="tabela-caixa">
+              <table>
+                <thead><tr><th>Faixa</th><th style={{ textAlign: "right" }}>Parte do salário</th><th style={{ textAlign: "right" }}>Alíquota</th><th style={{ textAlign: "right" }}>INSS</th></tr></thead>
+                <tbody>
+                  {calc.linhas.map((l, i) => (
+                    <tr key={i}><td className="mono">{i + 1}ª · {dinheiro(l.de)} a {dinheiro(l.ate)}</td>
+                      <td className="mono" style={{ textAlign: "right" }}>{dinheiro(l.base)}</td>
+                      <td className="mono" style={{ textAlign: "right" }}>{pct(l.aliquota)}</td>
+                      <td className="mono" style={{ textAlign: "right" }}>{dinheiro(l.valor)}</td></tr>
+                  ))}
+                  <tr><td colSpan={3}><strong>INSS a descontar</strong>{calc.acimaDoTeto && <span className="pequeno suave"> (salário acima do teto: desconto limitado)</span>}</td>
+                    <td className="mono" style={{ textAlign: "right" }}><strong>{dinheiro(calc.total)}</strong></td></tr>
+                  {Math.abs(calc.linhas.reduce((t, l) => t + l.valor, 0) - calc.total) >= 0.005 && (
+                    <tr><td colSpan={4} className="pequeno suave">A soma das faixas arredondadas dá {dinheiro(calc.linhas.reduce((t, l) => t + l.valor, 0))}; a diferença de centavo vem do arredondamento de cada faixa. Vale o valor da forma resumida, usado na folha.</td></tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+            <h3 className="sub-simulador">2) Pela tabela com parcela a deduzir</h3>
+            <div className="tabela-caixa">
+              <table>
+                <thead><tr><th>Salário de contribuição (R$)</th><th style={{ textAlign: "right" }}>Alíquota</th><th style={{ textAlign: "right" }}>Parcela a deduzir</th><th></th></tr></thead>
+                <tbody>
+                  {faixas.map((f, i) => {
+                    const aqui = calc.faixa && f.ate === calc.faixa.ate;
+                    return (
+                      <tr key={i} className={aqui ? "linha-destaque" : ""}>
+                        <td className="mono">{i === 0 ? `até ${dinheiro(f.ate)}` : `de ${dinheiro(faixas[i - 1].ate + 0.01)} até ${dinheiro(f.ate)}`}</td>
+                        <td className="mono" style={{ textAlign: "right" }}>{pct(f.aliquota)}</td>
+                        <td className="mono" style={{ textAlign: "right" }}>{f.deduzir ? dinheiro(f.deduzir) : "—"}</td>
+                        <td className="pequeno" style={{ textAlign: "right" }}>{aqui ? "◀ faixa do salário" : ""}</td>
+                      </tr>
+                    );
+                  })}
+                  <tr><td colSpan={3}>
+                    <strong>INSS</strong> = {calc.acimaDoTeto ? "teto " : ""}{dinheiro(calc.salarioConsiderado)} × {pct(calc.faixa?.aliquota)} − {dinheiro(calc.parcela)}
+                    <span className="pequeno suave" style={{ display: "block" }}>= {dinheiro((calc.salarioConsiderado * calc.faixa?.aliquota) / 100)} − {dinheiro(calc.parcela)}</span>
+                  </td>
+                    <td className="mono" style={{ textAlign: "right" }}><strong>{dinheiro(calc.total)}</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </section>
     </>
@@ -588,6 +616,12 @@ function FormulasIrrf({ tabela }) {
       ["IRRF a reter", "IRRF = IR pela tabela − redução (nunca negativo)", "A redução vale também no 13º salário (tributação exclusiva na fonte)."],
     ]} />
   );
+}
+
+function AbaFolha() {
+  const { tabela: inss } = useTabelaConfig("inss", INSS_INICIAL);
+  const { tabela: irrf } = useTabelaConfig("irrf", IRRF_INICIAL);
+  return <FolhaPagamento inss={inss} irrf={irrf} />;
 }
 
 function TabelaIrrf({ sessao, podeEditar }) {

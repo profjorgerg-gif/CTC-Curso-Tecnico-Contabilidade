@@ -553,6 +553,13 @@
       "item": "Fórmulas de cálculo do INSS e do IRRF (com os valores da tabela) e simulador com a conta montada",
       "quem": "Claude",
       "feito": true
+    },
+    {
+      "id": "bd-folha-formulas",
+      "fase": "Banco de Dados (01/12/2026)",
+      "item": "Aba Folha de Pagamento: fórmulas com exemplos (HTi, HE, adicionais, DSR, faltas, bases INSS/FGTS, INSS, IRRF, férias, 13º, RCT); simulador do INSS pelas duas tabelas",
+      "quem": "Claude",
+      "feito": true
     }
   ]
 }

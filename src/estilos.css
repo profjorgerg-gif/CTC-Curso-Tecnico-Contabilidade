@@ -402,3 +402,8 @@ tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
 }
 
 .formula { background: var(--superficie-2); border: 1px solid var(--linha-suave); border-radius: 6px; padding: 6px 10px; margin: 4px 0; font-size: 13px; overflow-x: auto; }
+.sub-simulador { font-size: 1rem; margin: 10px 0 2px; color: var(--tinta-media); }
+.linha-destaque td { background: rgba(199, 154, 86, .14); }
+.passo-folha { display: flex; flex-direction: column; gap: 3px; padding-bottom: 10px; border-bottom: 1px dashed var(--linha-suave); }
+.passo-folha:last-child { border-bottom: 0; padding-bottom: 0; }
+.conta-folha { padding-left: 10px; color: var(--tinta-media); }

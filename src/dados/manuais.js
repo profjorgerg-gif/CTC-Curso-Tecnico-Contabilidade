@@ -90,6 +90,7 @@ export const MANUAL_PROFESSOR = [
     "Sequência Didática (plano de aula): escolha o mês e clique em \"Nova sequência didática\". Ela herda os campos do Plano Semestral e já traz as avaliações do período.",
   ], dica: "Para gerar o PDF, escolha \"Salvar como PDF\" na janela de impressão. Se nada abrir, permita pop-ups para o CTC." },
   { id: "banco", titulo: "Banco de Dados", passos: [
+    "Aba Folha de Pagamento: fórmulas de HTi, horas extras, adicionais, DSR, faltas, bases do INSS e do FGTS, INSS, IRRF, férias, 13º e rescisão, cada uma com um exemplo resolvido (fórmula, substituição e resultado) e quadros das verbas por tipo de rescisão e das incidências.",
     "Abas INSS e IRRF: tabelas de 2026 (INSS progressivo por faixa; IRRF com dependente, desconto simplificado e a redução da Lei 15.270/2025) e um simulador em cada uma. O administrador atualiza os valores no início de cada ano pelo botão Editar; a alteração fica no histórico.",
     "Consulta do Plano de Contas, CFOP, NCM (por capítulo) e cronograma IBS/CBS.",
     "Professor e administrador podem corrigir o Plano de Contas; cada alteração fica no histórico.",
