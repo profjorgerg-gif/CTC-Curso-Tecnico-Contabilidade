@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-11-15",
+  "atualizadoEm": "2026-12-01",
   "itens": [
     {
       "id": "f2-empresa",
@@ -503,7 +503,7 @@
       "fase": "Turma com várias disciplinas (aprovado em 15/11/2026)",
       "item": "Colar o firestore.rules de 15/11/2026 no Console (Firestore → Regras → Publicar), depois de um backup completo",
       "quem": "Professor",
-      "feito": false
+      "feito": true
     },
     {
       "id": "md-testar",
@@ -511,6 +511,13 @@
       "item": "Testar: criar uma turma de curso completo de teste, ver a barra de disciplinas e a conta de teste em duas disciplinas",
       "quem": "Professor",
       "feito": false
+    },
+    {
+      "id": "bd-folha",
+      "fase": "Banco de Dados (01/12/2026)",
+      "item": "Tabelas do INSS e do IRRF 2026 (com redução da Lei 15.270/2025) e simuladores; admin atualiza a cada ano",
+      "quem": "Claude",
+      "feito": true
     }
   ]
 }

@@ -1,4 +1,4 @@
-// Banco de Dados comum: Plano de Contas, CFOP, NCM e cronograma IBS/CBS
+// Banco de Dados comum: Plano de Contas, CFOP, NCM, cronograma IBS/CBS e tabelas do INSS e do IRRF
 import { useEffect, useMemo, useState } from "react";
 import {
   addDoc, collection, doc, getDoc, getDocs, limit, orderBy, query,
@@ -10,6 +10,9 @@ import { traduzirErro } from "../lib/sessao";
 import { useTurmas } from "../lib/useTurmas";
 import { disciplinaPorId } from "../dados/disciplinas";
 import { CRONOGRAMA_IBS_CBS } from "../dados/ibsCbs";
+import { INSS_INICIAL, IRRF_INICIAL } from "../dados/folha";
+import { calcularInss, calcularIrrf } from "../lib/folha";
+import { dinheiro } from "../lib/contabil";
 import { DISCIPLINAS } from "../dados/disciplinas";
 import { conferirArquivoBanco, excluirModuloBanco, importarBanco, lerBanco } from "../lib/questoes";
 import Questao from "../componentes/Questao";
@@ -19,6 +22,8 @@ const ABAS = [
   ["cfop", "CFOP", "CFOP"],
   ["ncm", "NCM", "NCM"],
   ["ibs", "IBS/CBS", "IBS/CBS"],
+  ["inss", "INSS", "INSS"],
+  ["irrf", "IRRF", "IRRF"],
   ["questoes", "Banco de questões", null],
   ["historico", "Histórico de alterações", null],
 ];
@@ -60,6 +65,8 @@ export default function BancoDados({ sessao, papel, rota = [] }) {
       {atual === "cfop" && <Cfop />}
       {atual === "ncm" && <Ncm />}
       {atual === "ibs" && <IbsCbs sessao={sessao} podeEditar={pode.editarIbs} />}
+      {atual === "inss" && <TabelaInss sessao={sessao} podeEditar={pode.editarIbs} />}
+      {atual === "irrf" && <TabelaIrrf sessao={sessao} podeEditar={pode.editarIbs} />}
       {atual === "questoes" && <BancoDeQuestoes papel={papel} />}
       {atual === "historico" && <Historico />}
     </>
@@ -364,6 +371,249 @@ function IbsCbs({ sessao, podeEditar }) {
       </div>
       <p className="pequeno suave" style={{ padding: "8px 16px 14px" }}>Os valores de referência da CBS e do IBS são definidos pelo governo; o administrador atualiza esta tabela quando forem publicados.</p>
     </section>
+  );
+}
+
+// ---------------- INSS e IRRF (01/12/2026) ----------------
+// config/inss e config/irrf; o administrador edita, todos consultam; cada alteração vai ao histórico
+const pct = (n) => `${String(n).replace(".", ",")}%`;
+const numero = (v) => (v === "" || v == null ? null : Number(v));
+
+function useTabelaConfig(id, inicial) {
+  const [tabela, setTabela] = useState(null);
+  const [erro, setErro] = useState("");
+  const carregar = async () => {
+    try {
+      const s = await getDoc(doc(db, "config", id));
+      setTabela(s.exists() && s.data().tabela ? s.data().tabela : inicial);
+    } catch (e) { setErro(traduzirErro(e)); setTabela(inicial); }
+  };
+  useEffect(() => { carregar(); }, []);
+  return { tabela, erro, carregar };
+}
+
+function EditorTabela({ sessao, id, nome, tabela, carregar, podeEditar, colunas, escalares, render }) {
+  const [rascunho, setRascunho] = useState(null);
+  const [msg, setMsg] = useState({});
+  const salvar = async () => {
+    setMsg({});
+    try {
+      const limpo = { ...rascunho, faixas: rascunho.faixas.filter((f) => f.aliquota !== null && f.aliquota !== "") };
+      await setDoc(doc(db, "config", id), { tabela: limpo, atualizadoEm: serverTimestamp() });
+      await registrar(sessao, nome, "tabela", JSON.stringify(tabela), JSON.stringify(limpo));
+      setRascunho(null); setMsg({ texto: `${nome} salva.` }); carregar();
+    } catch (e) { setMsg({ tipo: "erro", texto: traduzirErro(e) }); }
+  };
+  const mudarFaixa = (i, k, v) => setRascunho({ ...rascunho, faixas: rascunho.faixas.map((f, j) => (j === i ? { ...f, [k]: numero(v) } : f)) });
+  const mudar = (caminho, v, ehNumero = true) => {
+    const [a, b] = caminho.split(".");
+    const val = ehNumero ? numero(v) : v;
+    setRascunho(b ? { ...rascunho, [a]: { ...rascunho[a], [b]: val } } : { ...rascunho, [a]: val });
+  };
+  const valor = (caminho) => caminho.split(".").reduce((o, k) => o?.[k], rascunho);
+  return (
+    <>
+      <div className="cartao-topo">
+        {render.titulo}
+        {podeEditar && !rascunho && tabela && <button className="botao secundario pequeno" onClick={() => setRascunho(JSON.parse(JSON.stringify(tabela)))}>Editar</button>}
+        {rascunho && <span style={{ display: "flex", gap: 8 }}><button className="botao pequeno" onClick={salvar}>Salvar</button><button className="botao secundario pequeno" onClick={() => setRascunho(null)}>Cancelar</button></span>}
+      </div>
+      {msg.texto && <div className={`aviso ${msg.tipo || ""}`} style={{ margin: 16 }}>{msg.texto}</div>}
+      {!rascunho && render.tabela}
+      {rascunho && (
+        <div style={{ padding: 16, display: "flex", flexDirection: "column", gap: 14 }}>
+          <div className="linha-form">
+            {escalares.map(([c, r, ehNum = true]) => (
+              <div key={c} className="campo" style={{ flex: ehNum ? "0 1 170px" : "1 1 260px" }}>
+                <label htmlFor={`ed-${id}-${c}`}>{r}</label>
+                <input id={`ed-${id}-${c}`} type={ehNum ? "number" : "text"} step="any" className={ehNum ? "mono" : ""} value={valor(c) ?? ""} onChange={(e) => mudar(c, e.target.value, ehNum)} />
+              </div>
+            ))}
+          </div>
+          <div className="tabela-caixa">
+            <table>
+              <thead><tr>{colunas.map(([, r]) => <th key={r}>{r}</th>)}<th></th></tr></thead>
+              <tbody>
+                {rascunho.faixas.map((f, i) => (
+                  <tr key={i}>
+                    {colunas.map(([k, r]) => (
+                      <td key={k}><input aria-label={`${r} faixa ${i + 1}`} type="number" step="any" className="mono" value={f[k] ?? ""} onChange={(e) => mudarFaixa(i, k, e.target.value)} style={{ width: "100%", minWidth: 110 }} /></td>
+                    ))}
+                    <td><button className="botao perigo pequeno" onClick={() => setRascunho({ ...rascunho, faixas: rascunho.faixas.filter((_, j) => j !== i) })}>Retirar</button></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div><button className="botao secundario pequeno" onClick={() => setRascunho({ ...rascunho, faixas: [...rascunho.faixas, Object.fromEntries(colunas.map(([k]) => [k, null]))] })}>+ Faixa</button></div>
+          <p className="pequeno suave" style={{ margin: 0 }}>Valores em reais com ponto decimal (ex.: 1621.00); alíquotas em % (ex.: 7.5). {id === "irrf" && "Na última faixa, deixe \"Até\" vazio (acima da faixa anterior)."}</p>
+        </div>
+      )}
+    </>
+  );
+}
+
+function TabelaInss({ sessao, podeEditar }) {
+  const { tabela, erro, carregar } = useTabelaConfig("inss", INSS_INICIAL);
+  const [salario, setSalario] = useState("");
+  const faixas = [...(tabela?.faixas || [])].sort((a, b) => a.ate - b.ate);
+  const calc = tabela && salario !== "" ? calcularInss(salario, tabela) : null;
+  return (
+    <>
+      <section className="cartao sem-padding">
+        {erro && <div className="aviso erro" style={{ margin: 16 }}>{erro}</div>}
+        <EditorTabela sessao={sessao} id="inss" nome="Tabela do INSS" tabela={tabela} carregar={carregar} podeEditar={podeEditar}
+          colunas={[["ate", "Até (R$)"], ["aliquota", "Alíquota (%)"]]}
+          escalares={[["vigencia", "Vigência", false], ["norma", "Norma", false], ["salarioMinimo", "Salário mínimo (R$)"]]}
+          render={{
+            titulo: <h2>INSS — empregado, doméstico e avulso <span className="suave pequeno">· vigência {tabela?.vigencia}</span></h2>,
+            tabela: (
+              <>
+                <div className="tabela-caixa">
+                  <table>
+                    <thead><tr><th>Salário de contribuição (R$)</th><th style={{ textAlign: "right" }}>Alíquota</th></tr></thead>
+                    <tbody>
+                      {faixas.map((f, i) => (
+                        <tr key={i}>
+                          <td className="mono">{i === 0 ? `até ${dinheiro(f.ate)}` : `de ${dinheiro(faixas[i - 1].ate + 0.01)} até ${dinheiro(f.ate)}`}</td>
+                          <td className="mono" style={{ textAlign: "right" }}>{pct(f.aliquota)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="pequeno suave" style={{ padding: "8px 16px 14px", margin: 0 }}>
+                  {tabela?.norma}. Alíquotas progressivas: cada percentual incide só sobre a parte do salário dentro da faixa.
+                  Teto: {dinheiro(faixas[faixas.length - 1]?.ate)} (acima dele não há desconto). Salário mínimo: {dinheiro(tabela?.salarioMinimo)}.
+                </p>
+              </>
+            ),
+          }} />
+      </section>
+      <section className="cartao">
+        <h2 style={{ marginTop: 0 }}>Simulador do INSS</h2>
+        <div className="linha-form">
+          <div className="campo" style={{ flex: "0 1 220px" }}>
+            <label htmlFor="sim-inss">Salário de contribuição (R$)</label>
+            <input id="sim-inss" type="number" step="0.01" min="0" className="mono" value={salario} onChange={(e) => setSalario(e.target.value)} placeholder="Ex.: 3500" />
+          </div>
+        </div>
+        {calc && (
+          <div className="tabela-caixa">
+            <table>
+              <thead><tr><th>Faixa</th><th style={{ textAlign: "right" }}>Parte do salário</th><th style={{ textAlign: "right" }}>Alíquota</th><th style={{ textAlign: "right" }}>INSS</th></tr></thead>
+              <tbody>
+                {calc.linhas.map((l, i) => (
+                  <tr key={i}><td className="mono">{i + 1}ª · {dinheiro(l.de)} a {dinheiro(l.ate)}</td>
+                    <td className="mono" style={{ textAlign: "right" }}>{dinheiro(l.base)}</td>
+                    <td className="mono" style={{ textAlign: "right" }}>{pct(l.aliquota)}</td>
+                    <td className="mono" style={{ textAlign: "right" }}>{dinheiro(l.valor)}</td></tr>
+                ))}
+                <tr><td colSpan={3}><strong>INSS a descontar</strong>{calc.acimaDoTeto && <span className="pequeno suave"> (salário acima do teto: desconto limitado)</span>}</td>
+                  <td className="mono" style={{ textAlign: "right" }}><strong>{dinheiro(calc.total)}</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </>
+  );
+}
+
+function TabelaIrrf({ sessao, podeEditar }) {
+  const { tabela, erro, carregar } = useTabelaConfig("irrf", IRRF_INICIAL);
+  const { tabela: inss } = useTabelaConfig("inss", INSS_INICIAL);
+  const [sim, setSim] = useState({ rendimento: "", dependentes: "0", inss: "" });
+  const faixas = tabela?.faixas || [];
+  const rd = tabela?.reducao || {};
+  const inssAuto = inss && sim.rendimento !== "" ? calcularInss(sim.rendimento, inss).total : 0;
+  const calc = tabela && sim.rendimento !== ""
+    ? calcularIrrf({ rendimento: sim.rendimento, inss: sim.inss === "" ? inssAuto : sim.inss, dependentes: sim.dependentes }, tabela) : null;
+  const linha = (rotulo, valor, forte) => (
+    <tr><td>{forte ? <strong>{rotulo}</strong> : rotulo}</td><td className="mono" style={{ textAlign: "right" }}>{forte ? <strong>{valor}</strong> : valor}</td></tr>
+  );
+  return (
+    <>
+      <section className="cartao sem-padding">
+        {erro && <div className="aviso erro" style={{ margin: 16 }}>{erro}</div>}
+        <EditorTabela sessao={sessao} id="irrf" nome="Tabela do IRRF" tabela={tabela} carregar={carregar} podeEditar={podeEditar}
+          colunas={[["ate", "Até (R$)"], ["aliquota", "Alíquota (%)"], ["deduzir", "Parcela a deduzir (R$)"]]}
+          escalares={[["vigencia", "Vigência", false], ["norma", "Norma", false], ["dependente", "Dedução por dependente (R$)"], ["simplificado", "Desconto simplificado (R$)"],
+            ["reducao.isencaoAte", "Redução: imposto zero até (R$)"], ["reducao.reducaoMaxima", "Redução máxima (R$)"], ["reducao.reducaoAte", "Redução até (R$)"],
+            ["reducao.constante", "Fórmula: constante (R$)"], ["reducao.fator", "Fórmula: fator"]]}
+          render={{
+            titulo: <h2>IRRF — tabela progressiva mensal <span className="suave pequeno">· vigência {tabela?.vigencia}</span></h2>,
+            tabela: (
+              <>
+                <div className="tabela-caixa">
+                  <table>
+                    <thead><tr><th>Base de cálculo (R$)</th><th style={{ textAlign: "right" }}>Alíquota</th><th style={{ textAlign: "right" }}>Parcela a deduzir</th></tr></thead>
+                    <tbody>
+                      {faixas.map((f, i) => (
+                        <tr key={i}>
+                          <td className="mono">{i === 0 ? `até ${dinheiro(f.ate)}` : f.ate == null ? `acima de ${dinheiro(faixas[i - 1].ate)}` : `de ${dinheiro(faixas[i - 1].ate + 0.01)} até ${dinheiro(f.ate)}`}</td>
+                          <td className="mono" style={{ textAlign: "right" }}>{f.aliquota ? pct(f.aliquota) : "isento"}</td>
+                          <td className="mono" style={{ textAlign: "right" }}>{f.deduzir ? dinheiro(f.deduzir) : "—"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <div style={{ padding: "8px 16px 0" }}>
+                  <p className="pequeno" style={{ margin: "0 0 6px" }}>Dedução por dependente: <strong>{dinheiro(tabela?.dependente)}</strong> · Desconto simplificado mensal: <strong>{dinheiro(tabela?.simplificado)}</strong> (usado no lugar das deduções legais quando for mais vantajoso).</p>
+                </div>
+                <div className="tabela-caixa">
+                  <table>
+                    <thead><tr><th>Redução mensal — rendimentos tributáveis (R$)</th><th>Redução do imposto</th></tr></thead>
+                    <tbody>
+                      <tr><td className="mono">até {dinheiro(rd.isencaoAte)}</td><td>até {dinheiro(rd.reducaoMaxima)}, de modo que o imposto fique zero</td></tr>
+                      <tr><td className="mono">de {dinheiro(rd.isencaoAte + 0.01)} até {dinheiro(rd.reducaoAte)}</td><td className="mono">{dinheiro(rd.constante)} − ({String(rd.fator).replace(".", ",")} × rendimentos tributáveis)</td></tr>
+                      <tr><td className="mono">acima de {dinheiro(rd.reducaoAte)}</td><td>sem redução</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p className="pequeno suave" style={{ padding: "8px 16px 14px", margin: 0 }}>
+                  {tabela?.norma}. Cálculo: (1) base = rendimentos − INSS − dependentes (ou − desconto simplificado, se maior);
+                  (2) imposto = base × alíquota − parcela a deduzir; (3) menos a redução, que nunca deixa o imposto negativo. A redução vale também no 13º salário.
+                </p>
+              </>
+            ),
+          }} />
+      </section>
+      <section className="cartao">
+        <h2 style={{ marginTop: 0 }}>Simulador do IRRF</h2>
+        <div className="linha-form">
+          <div className="campo" style={{ flex: "0 1 220px" }}>
+            <label htmlFor="sim-ir-rend">Rendimentos tributáveis (R$)</label>
+            <input id="sim-ir-rend" type="number" step="0.01" min="0" className="mono" value={sim.rendimento} onChange={(e) => setSim({ ...sim, rendimento: e.target.value })} placeholder="Ex.: 6000" />
+          </div>
+          <div className="campo" style={{ flex: "0 1 140px" }}>
+            <label htmlFor="sim-ir-dep">Dependentes</label>
+            <input id="sim-ir-dep" type="number" step="1" min="0" className="mono" value={sim.dependentes} onChange={(e) => setSim({ ...sim, dependentes: e.target.value })} />
+          </div>
+          <div className="campo" style={{ flex: "0 1 240px" }}>
+            <label htmlFor="sim-ir-inss">INSS descontado (R$)</label>
+            <input id="sim-ir-inss" type="number" step="0.01" min="0" className="mono" value={sim.inss} onChange={(e) => setSim({ ...sim, inss: e.target.value })} placeholder={sim.rendimento !== "" ? `${inssAuto.toFixed(2).replace(".", ",")} (tabela)` : "pela tabela do INSS"} />
+          </div>
+        </div>
+        {calc && (
+          <div className="tabela-caixa">
+            <table>
+              <tbody>
+                {linha("Rendimentos tributáveis", dinheiro(calc.rendimento))}
+                {linha(`Deduções legais (INSS ${dinheiro(sim.inss === "" ? inssAuto : sim.inss)} + ${Number(sim.dependentes) || 0} dependente(s))`, dinheiro(calc.dedLegais))}
+                {linha("Desconto simplificado", dinheiro(calc.dedSimpl))}
+                {linha(`Dedução usada: ${calc.usaSimplificado ? "desconto simplificado (maior)" : "deduções legais (maior)"}`, `− ${dinheiro(calc.deducao)}`)}
+                {linha("Base de cálculo", dinheiro(calc.base))}
+                {linha(`Imposto pela tabela (${calc.faixa?.aliquota ? pct(calc.faixa.aliquota) : "isento"}${calc.faixa?.deduzir ? ` − ${dinheiro(calc.faixa.deduzir)}` : ""})`, dinheiro(calc.imposto))}
+                {linha("Redução (Lei 15.270/2025)", `− ${dinheiro(calc.reducao)}`)}
+                {linha("IRRF a reter", dinheiro(calc.devido), true)}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </>
   );
 }
 

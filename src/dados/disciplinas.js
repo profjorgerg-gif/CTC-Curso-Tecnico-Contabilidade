@@ -25,7 +25,7 @@ export const DISCIPLINAS = [
   {
     id: "rh", etapa: 2, sigla: "RH", nome: "Recursos Humanos",
     origem: "Nova — base na ementa oficial",
-    usa: [],
+    usa: ["INSS", "IRRF"],
     modulos: [
       "Recrutamento e Seleção",
       "Folha de pagamento: salário, adicionais (noturno, insalubridade, periculosidade), horas extras, DSR, comissão, faltas e atrasos, INSS, IRRF, adiantamento, vale-transporte e salário-família",
