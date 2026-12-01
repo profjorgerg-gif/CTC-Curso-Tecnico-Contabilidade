@@ -11,7 +11,7 @@ import { useTurmas } from "../lib/useTurmas";
 import { disciplinaPorId } from "../dados/disciplinas";
 import { CRONOGRAMA_IBS_CBS } from "../dados/ibsCbs";
 import { INSS_INICIAL, IRRF_INICIAL } from "../dados/folha";
-import { calcularInss, calcularIrrf } from "../lib/folha";
+import { calcularInss, calcularIrrf, parcelasInss } from "../lib/folha";
 import { dinheiro } from "../lib/contabil";
 import { DISCIPLINAS } from "../dados/disciplinas";
 import { conferirArquivoBanco, excluirModuloBanco, importarBanco, lerBanco } from "../lib/questoes";
@@ -456,7 +456,7 @@ function EditorTabela({ sessao, id, nome, tabela, carregar, podeEditar, colunas,
 function TabelaInss({ sessao, podeEditar }) {
   const { tabela, erro, carregar } = useTabelaConfig("inss", INSS_INICIAL);
   const [salario, setSalario] = useState("");
-  const faixas = [...(tabela?.faixas || [])].sort((a, b) => a.ate - b.ate);
+  const faixas = tabela ? parcelasInss(tabela) : [];
   const calc = tabela && salario !== "" ? calcularInss(salario, tabela) : null;
   return (
     <>
@@ -471,12 +471,13 @@ function TabelaInss({ sessao, podeEditar }) {
               <>
                 <div className="tabela-caixa">
                   <table>
-                    <thead><tr><th>Salário de contribuição (R$)</th><th style={{ textAlign: "right" }}>Alíquota</th></tr></thead>
+                    <thead><tr><th>Salário de contribuição (R$)</th><th style={{ textAlign: "right" }}>Alíquota</th><th style={{ textAlign: "right" }}>Parcela a deduzir</th></tr></thead>
                     <tbody>
                       {faixas.map((f, i) => (
                         <tr key={i}>
                           <td className="mono">{i === 0 ? `até ${dinheiro(f.ate)}` : `de ${dinheiro(faixas[i - 1].ate + 0.01)} até ${dinheiro(f.ate)}`}</td>
                           <td className="mono" style={{ textAlign: "right" }}>{pct(f.aliquota)}</td>
+                          <td className="mono" style={{ textAlign: "right" }}>{f.deduzir ? dinheiro(f.deduzir) : "—"}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -484,6 +485,7 @@ function TabelaInss({ sessao, podeEditar }) {
                 </div>
                 <p className="pequeno suave" style={{ padding: "8px 16px 14px", margin: 0 }}>
                   {tabela?.norma}. Alíquotas progressivas: cada percentual incide só sobre a parte do salário dentro da faixa.
+                  Forma resumida: INSS = salário × alíquota da faixa − parcela a deduzir (a parcela é calculada pelo CTC a partir das faixas; dá o mesmo resultado).
                   Teto: {dinheiro(faixas[faixas.length - 1]?.ate)} (acima dele não há desconto). Salário mínimo: {dinheiro(tabela?.salarioMinimo)}.
                 </p>
               </>
@@ -511,6 +513,8 @@ function TabelaInss({ sessao, podeEditar }) {
                 ))}
                 <tr><td colSpan={3}><strong>INSS a descontar</strong>{calc.acimaDoTeto && <span className="pequeno suave"> (salário acima do teto: desconto limitado)</span>}</td>
                   <td className="mono" style={{ textAlign: "right" }}><strong>{dinheiro(calc.total)}</strong></td></tr>
+                <tr><td colSpan={3} className="pequeno suave">Conferência pela forma resumida: {dinheiro(calc.salarioConsiderado)} × {pct(calc.faixa?.aliquota)} − {dinheiro(calc.parcela)}</td>
+                  <td className="mono pequeno suave" style={{ textAlign: "right" }}>{dinheiro(calc.salarioConsiderado * calc.faixa?.aliquota / 100 - calc.parcela)}</td></tr>
               </tbody>
             </table>
           </div>

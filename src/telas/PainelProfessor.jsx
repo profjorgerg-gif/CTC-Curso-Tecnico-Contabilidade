@@ -6,15 +6,12 @@ import { useTurmas } from "../lib/useTurmas";
 import { traduzirErro } from "../lib/sessao";
 import { usePlano } from "../lib/contabil";
 import { disciplinaPorId } from "../dados/disciplinas";
-import { alunosDaTurma } from "../lib/turmas";
 import { ehQuestoes, finalidadeDe, listasDaTurma } from "../lib/exercicios";
-import { lerGabarito } from "../lib/questoes";
-import { acompanharAluno, DIAS_SEM_ATIVIDADE } from "../lib/acompanhamento";
-import { gerarRelatorio } from "../lib/relatorioOrientacao";
+import { DIAS_SEM_ATIVIDADE } from "../lib/acompanhamento";
 import { modulosEstudados } from "../lib/progresso";
-import { atende, listarChamados } from "../lib/suporte";
+import { lerPainel } from "../lib/painelTurma";
 
-const cache = new Map(); // turmaId → painel já lido nesta visita
+const cache = new Map(); // turma na disciplina (chave) → painel já lido nesta visita
 
 function quando(d) {
   if (!d) return ["nunca", "vermelho"];
@@ -22,21 +19,6 @@ function quando(d) {
   if (dias <= 0) return [`hoje ${d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`, "verde"];
   if (dias === 1) return ["ontem", "verde"];
   return [`há ${dias} dias`, dias > DIAS_SEM_ATIVIDADE ? "vermelho" : "ocre"];
-}
-
-async function lerPainel(sessao, turma, plano) {
-  const [alunos, listasTodas, chamados] = await Promise.all([alunosDaTurma(turma.id), listasDaTurma(turma, false), listarChamados(sessao).catch(() => [])]);
-  const listas = listasTodas.filter((l) => l.enviada);
-  const gabaritos = {};
-  for (const l of listas.filter(ehQuestoes)) gabaritos[l.id] = await lerGabarito(turma.id, l.id).catch(() => ({}));
-  const linhas = [];
-  for (const a of alunos) {
-    const x = await acompanharAluno(turma, a, listas, plano, gabaritos);
-    const rel = gerarRelatorio({ aluno: a, turma, empresa: x.bruto?.empresa || null, esc: x.bruto?.esc, listas, respostas: x.bruto?.respostas, gabaritos, boletim: x.bruto?.boletim, plano });
-    linhas.push({ x, rel });
-  }
-  const aguardando = chamados.filter((c) => c.turmaId === turma.id && (!c.disciplina || c.disciplina === turma.disciplina) && c.status === "aberto" && atende(sessao, c)).length;
-  return { linhas, listas, aguardando, lidoEm: new Date() };
 }
 
 export default function PainelProfessor({ sessao, ir }) {
@@ -50,12 +32,12 @@ export default function PainelProfessor({ sessao, ir }) {
 
   const carregar = async (forcar = false) => {
     if (!turma || !plano) return;
-    if (!forcar && cache.has(turma.id)) return setPainel(cache.get(turma.id));
+    if (!forcar && cache.has(turma.chave)) return setPainel(cache.get(turma.chave));
     setLendo(true); setErro("");
-    try { const p = await lerPainel(sessao, turma, plano); cache.set(turma.id, p); setPainel(p); } catch (e) { setErro(traduzirErro(e)); }
+    try { const p = await lerPainel(sessao, turma, plano); cache.set(turma.chave, p); setPainel(p); } catch (e) { setErro(traduzirErro(e)); }
     setLendo(false);
   };
-  useEffect(() => { setPainel(null); carregar(); }, [turma?.id, !!plano]);
+  useEffect(() => { setPainel(null); carregar(); }, [turma?.chave, !!plano]);
 
   if (carregando) return null;
   if (!turmas.length) return <div className="aviso atencao">Você ainda não tem turmas. Comece em "Turmas e matrículas" e veja o roteiro no Guia Pedagógico → Guia do professor.</div>;
@@ -85,6 +67,7 @@ export default function PainelProfessor({ sessao, ir }) {
             </div>
           )}
           <button type="button" className="botao secundario pequeno" disabled={lendo || !plano} onClick={() => carregar(true)}>{lendo ? "Lendo…" : "Atualizar"}</button>
+          <button type="button" className="botao secundario pequeno" onClick={() => ir("dashboard")}>Dashboard</button>
           <button type="button" className="botao secundario pequeno" onClick={() => ir("turmas", turma.id, "acompanhamento", turma.disciplina)}>Abrir a turma</button>
         </div>
       </div>

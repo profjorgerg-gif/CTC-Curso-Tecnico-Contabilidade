@@ -30,6 +30,7 @@ import { definirSessaoAuditoria, registrarAcesso } from "./lib/auditoria";
 import { confirmadoNesteNavegador, useSaidaPorInatividade } from "./lib/seguranca";
 import { ConfirmarAluno, ConfirmarProfessor } from "./telas/Confirmacao";
 import Rodape from "./componentes/Rodape";
+import Dashboard from "./telas/Dashboard";
 import MenuLateral from "./componentes/MenuLateral";
 import { limparRascunhosVencidos } from "./lib/rascunho";
 
@@ -38,8 +39,8 @@ limparRascunhosVencidos(); // rascunhos locais com mais de 14 dias
 // Itens do menu por perfil
 const MENUS = {
   aluno: [["inicio", "Início"], ["disciplinas", "Minhas disciplinas"], ["empresa", "Minha empresa"], ["parametrizacao", "Parametrização"], ["escrituracao", "Escrituração"], ["questionarios", "Questionários"], ["notas", "Minhas notas"], ["turmas", "Minhas turmas"], ["banco", "Consultas"], ["ajuda", "Ajuda"], ["suporte", "Suporte"]],
-  professor: [["inicio", "Início e painel"], ["disciplinas", "Disciplinas"], ["turmas", "Turmas e matrículas"], ["guia", "Guia Pedagógico"], ["banco", "Banco de Dados"], ["backup", "Backup"], ["teste", "Ver como aluno"], ["suporte", "Suporte"]],
-  admin: [["inicio", "Início e painel"], ["disciplinas", "Disciplinas"], ["turmas", "Turmas e matrículas"], ["guia", "Guia Pedagógico"], ["banco", "Banco de Dados"], ["backup", "Backup"], ["teste", "Ver como aluno"], ["suporte", "Suporte"], ["auditoria", "Auditoria"], ["autorizados", "Professores e administradores"], ["checklist", "Checklist de pendências"]],
+  professor: [["inicio", "Início e painel"], ["disciplinas", "Disciplinas"], ["turmas", "Turmas e matrículas"], ["dashboard", "Dashboard da turma"], ["guia", "Guia Pedagógico"], ["banco", "Banco de Dados"], ["backup", "Backup"], ["teste", "Ver como aluno"], ["suporte", "Suporte"]],
+  admin: [["inicio", "Início e painel"], ["disciplinas", "Disciplinas"], ["turmas", "Turmas e matrículas"], ["dashboard", "Dashboard da turma"], ["guia", "Guia Pedagógico"], ["banco", "Banco de Dados"], ["backup", "Backup"], ["teste", "Ver como aluno"], ["suporte", "Suporte"], ["auditoria", "Auditoria"], ["autorizados", "Professores e administradores"], ["checklist", "Checklist de pendências"]],
 };
 
 // A página atual fica no endereço (#turmas, #banco...) para sobreviver ao F5
@@ -175,6 +176,7 @@ export default function App() {
           {pagina === "inicio" && <Inicio {...props} />}
           {pagina === "disciplinas" && <Disciplinas {...props} />}
           {pagina === "turmas" && <Turmas {...props} />}
+          {pagina === "dashboard" && papel !== "aluno" && <Dashboard {...props} />}
           {pagina === "banco" && <BancoDados {...props} />}
           {pagina === "autorizados" && <Autorizados {...props} />}
           {pagina === "checklist" && <Checklist {...props} />}

@@ -53,6 +53,13 @@ export const MANUAL_PROFESSOR = [
     "Nas listas, \"3/5 · 2 ✓\" quer dizer 3 de 5 fatos lançados e 2 conferem. Nas avaliativas ainda ocultas, só você vê o acerto.",
     "Use os filtros \"Só quem está atrasado\" e \"Só quem tem diferenças\" e clique no nome do aluno para abrir a escrituração dele. \"Atualizar\" relê os livros; \"Exportar .csv\" guarda o retrato da turma.",
   ] },
+  { id: "dashboard", titulo: "Dashboard da turma", passos: [
+    "Menu \"Dashboard da turma\" (grupo Hoje): a turma inteira numa disciplina, num olhar só. Escolha a turma no topo; \"Atualizar\" relê os livros, as listas e as notas.",
+    "Números do topo: alunos ativos nos últimos 7 dias, média e frequência da turma, entregas no prazo, alunos em risco e o que aguarda você.",
+    "\"Precisa de atenção agora\": os alunos do mais urgente ao menos, com os motivos (média abaixo de 6,0, frequência abaixo de 75%, avaliativa vencida, parado, nunca começou, itens para corrigir).",
+    "Funil da trilha, notas (distribuição, média por avaliação e recuperação), entregas por lista (com \"quem falta\"), erros mais comuns da turma (para a aula de revisão) e atividade das últimas 8 semanas.",
+    "\"Imprimir\" sai em papel branco com o cabeçalho da escola; \"Exportar .csv\" gera a planilha com uma linha por aluno. \"Comparar turmas\" põe as suas turmas lado a lado. O dashboard só lê: nada é gravado.",
+  ] },
   { id: "painel", titulo: "Início e painel da turma", passos: [
     "No Início, o Painel da turma mostra os números do dia (alunos, o que aguarda você, parados há mais de 7 dias, quem encerrou o exercício) e o andamento de cada aluno por etapa: ① abertura, ② módulos estudados, ③ fatos orientados, ④ listas, ⑤ questionários, ⑥ encerramento, ⑦ DRE, DLPA e Balanço montados.",
     "O painel lê os livros uma vez por visita; use \"Atualizar\" para ler de novo. Clique no aluno ou em \"Abrir a turma\" para ir ao Acompanhamento e ao Relatório de orientação.",

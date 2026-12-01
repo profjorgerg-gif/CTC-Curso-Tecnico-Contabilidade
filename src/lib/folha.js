@@ -1,19 +1,39 @@
 // Cálculo do INSS (progressivo, por faixa) e do IRRF mensal com a redução da Lei 15.270/2025.
 // Usado pelo simulador do Banco de Dados (e, adiante, pela folha de RH).
-const r2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
+const r2 = (n) => Math.round(((Number(n) || 0) + Number.EPSILON) * 100) / 100;
 
-// → { linhas: [{ de, ate, aliquota, base, valor }], total, teto, acimaDoTeto }
+// parcela a deduzir de cada faixa do INSS (forma resumida do cálculo progressivo):
+// INSS = salário × alíquota da faixa − parcela a deduzir. A parcela sai das próprias faixas:
+// parcela(i) = parcela(i−1) + limite(i−1) × (alíquota(i) − alíquota(i−1))
+export function parcelasInss(tabela) {
+  const faixas = [...(tabela?.faixas || [])].sort((a, b) => a.ate - b.ate);
+  let p = 0;
+  return faixas.map((f, i) => {
+    if (i > 0) p += (faixas[i - 1].ate * (f.aliquota - faixas[i - 1].aliquota)) / 100;
+    return { ...f, deduzir: r2(p), deduzirExata: p };
+  });
+}
+
+// → { linhas: [{ de, ate, aliquota, base, valor }], total, teto, acimaDoTeto, faixa, parcela }
+// o total segue a forma resumida (salário × alíquota − parcela a deduzir, com a parcela em centavos),
+// a mesma das tabelas publicadas; as linhas mostram cada parte arredondada (a soma delas pode
+// diferir em 1 centavo)
 export function calcularInss(salario, tabela) {
   const s = Math.max(0, Number(salario) || 0);
-  const faixas = [...(tabela?.faixas || [])].sort((a, b) => a.ate - b.ate);
+  const faixas = parcelasInss(tabela);
   const teto = faixas.length ? faixas[faixas.length - 1].ate : 0;
-  let de = 0; const linhas = [];
+  let de = 0; let exato = 0; const linhas = [];
   for (const f of faixas) {
-    const base = r2(Math.max(0, Math.min(s, f.ate) - de));
-    if (base > 0) linhas.push({ de: r2(de), ate: f.ate, aliquota: f.aliquota, base, valor: r2((base * f.aliquota) / 100) });
+    const base = Math.max(0, Math.min(s, f.ate) - de);
+    if (base > 0) { exato += (base * f.aliquota) / 100; linhas.push({ de: r2(de), ate: f.ate, aliquota: f.aliquota, base: r2(base), valor: r2((base * f.aliquota) / 100) }); }
     de = f.ate;
   }
-  return { linhas, total: r2(linhas.reduce((t, l) => t + l.valor, 0)), teto, acimaDoTeto: s > teto };
+  const sc = Math.min(s, teto);
+  const faixa = faixas.find((f) => sc <= f.ate) || faixas[faixas.length - 1];
+  const sc0 = Math.min(s, teto);
+  const fx = faixas.find((f) => sc0 <= f.ate) || faixas[faixas.length - 1];
+  const total = fx ? r2((sc0 * fx.aliquota) / 100 - fx.deduzir) : r2(exato);
+  return { linhas, total, teto, acimaDoTeto: s > teto, salarioConsiderado: r2(sc), faixa, parcela: faixa?.deduzir || 0 };
 }
 
 function pelaTabela(base, tabela) {

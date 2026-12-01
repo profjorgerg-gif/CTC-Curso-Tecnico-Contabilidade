@@ -518,6 +518,27 @@
       "item": "Tabelas do INSS e do IRRF 2026 (com redução da Lei 15.270/2025) e simuladores; admin atualiza a cada ano",
       "quem": "Claude",
       "feito": true
+    },
+    {
+      "id": "bd-inss-parcela",
+      "fase": "Banco de Dados (01/12/2026)",
+      "item": "INSS com parcela a deduzir (forma resumida) e conferência no simulador",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "dash",
+      "fase": "Dashboard da turma (01/12/2026)",
+      "item": "Dashboard da turma: números, atenção, funil, notas, entregas, erros comuns, atividade, comparar turmas, imprimir e .csv",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "dash-testar",
+      "fase": "Dashboard da turma (01/12/2026)",
+      "item": "Conferir o Dashboard com uma turma real (números batem com Notas e Acompanhamento?)",
+      "quem": "Professor",
+      "feito": false
     }
   ]
 }

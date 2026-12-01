@@ -304,3 +304,35 @@ tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
 .grade-disciplinas { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .grade-linha { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; min-height: 40px; }
 .grade-linha input[type="checkbox"] { accent-color: var(--destaque); width: 16px; height: 16px; }
+
+/* Dashboard da turma (01/12/2026) */
+.dashboard { display: flex; flex-direction: column; gap: 18px; }
+.db-numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.db-cartao { border: 1px solid var(--linha); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; text-align: left; background: var(--superficie); color: inherit; font: inherit; }
+.db-num { font-size: 26px; font-weight: 600; }
+.db-duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; align-items: start; }
+.db-barra { display: flex; flex-direction: column; gap: 4px; margin: 8px 0 2px; }
+.db-trilho { display: flex; height: 12px; border-radius: 6px; background: var(--superficie-2); overflow: hidden; border: 1px solid var(--linha-suave); }
+.db-trilho > div { height: 100%; }
+.db-colunas { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; align-items: end; }
+.db-coluna { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.db-pilha { width: 100%; max-width: 46px; height: 130px; display: flex; flex-direction: column; justify-content: flex-end; background: var(--superficie-2); border-radius: 6px 6px 0 0; overflow: hidden; }
+.db-pilha > div { width: 100%; }
+@media (max-width: 520px) { .db-duas { grid-template-columns: 1fr; } .db-colunas { gap: 3px; } }
+
+.so-imprimir { display: none; }
+.cabecalho-escola { align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #999; padding-bottom: 8px; text-align: center; font-size: 11px; font-weight: 600; line-height: 1.35; }
+.cabecalho-escola img { height: 58px; width: auto; }
+/* impressão (Dashboard e demais telas): papel branco, sem menu nem barra superior */
+@media print {
+  .so-imprimir { display: flex !important; }
+  .topo, .menu, .rodape, .nao-imprimir, .faixa-teste, .faixa-ver, .aviso-flutuante { display: none !important; }
+  body, .pagina, .corpo, .conteudo { background: #fff !important; color: #111 !important; display: block !important; }
+  .conteudo { padding: 0 !important; max-width: none !important; }
+  .cartao, .db-cartao { background: #fff !important; border-color: #bbb !important; break-inside: avoid; box-shadow: none !important; }
+  .suave, .pequeno.suave { color: #555 !important; }
+  th, td { color: #111 !important; border-color: #ccc !important; }
+  .db-trilho, .db-pilha { background: #eee !important; border-color: #ccc !important; }
+  .selo { border: 1px solid #999; background: #fff !important; color: #111 !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
