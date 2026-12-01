@@ -5,7 +5,7 @@
 import { useEffect, useState } from "react";
 import { aguardandoMim, listarChamados } from "../lib/suporte";
 
-const GRUPOS = [
+export const GRUPOS = [
   { itens: ["inicio"] },
   { rotulo: "hoje", itens: ["turmas", "dashboard", "suporte"] },
   { rotulo: "preparar e consultar", itens: ["disciplinas", "guia", "banco"] },

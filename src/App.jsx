@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSessao, sair, NOME_PAPEL } from "./lib/sessao";
 import Login from "./telas/Login";
 import PrimeiroAcesso from "./telas/PrimeiroAcesso";
@@ -31,7 +31,10 @@ import { confirmadoNesteNavegador, useSaidaPorInatividade } from "./lib/seguranc
 import { ConfirmarAluno, ConfirmarProfessor } from "./telas/Confirmacao";
 import Rodape from "./componentes/Rodape";
 import Dashboard from "./telas/Dashboard";
-import MenuLateral from "./componentes/MenuLateral";
+import MenuLateral, { GRUPOS } from "./componentes/MenuLateral";
+import Mesa from "./componentes/Mesa";
+import { useMesa } from "./lib/useMesa";
+import { aguardandoMim, listarChamados } from "./lib/suporte";
 import { limparRascunhosVencidos } from "./lib/rascunho";
 
 limparRascunhosVencidos(); // rascunhos locais com mais de 14 dias
@@ -66,7 +69,31 @@ export default function App() {
     return () => window.removeEventListener("ctc-modo-teste", ouvir);
   }, []);
 
-  const ir = (...partes) => { window.location.hash = partes.join("/"); };
+  // Mesa (janelas flutuantes) do professor e do administrador: a escolha fica neste navegador;
+  // o endereço com ?mesa=0 desliga (saída de emergência)
+  const mesa = useMesa({ home: "inicio", chaveAuto: "ctc-mesa-auto" });
+  const [modoMesa, setModoMesaEstado] = useState(() => {
+    try {
+      if (/[?&]mesa=0(&|$)/.test(window.location.search)) { localStorage.setItem("ctc-mesa", "0"); return false; }
+      return localStorage.getItem("ctc-mesa") === "1";
+    } catch { return false; }
+  });
+  const setModoMesa = (v) => { setModoMesaEstado(v); try { localStorage.setItem("ctc-mesa", v ? "1" : "0"); } catch { /* sem armazenamento */ } };
+  const mesaAtiva = useRef(false); // atualizado a cada render, abaixo
+  const telasValidas = useRef(new Set());
+  const abrirNaMesa = (partes) => {
+    if (!mesaAtiva.current) return;
+    const [p, ...r] = partes;
+    if (telasValidas.current.has(p)) mesa.abrir(p, r);
+  };
+  const ir = (...partes) => { abrirNaMesa(partes); window.location.hash = partes.join("/"); };
+  useEffect(() => { abrirNaMesa(rota); }, [rota.join("/")]); // links e endereços abrem janela na Mesa
+  const [badgeMesa, setBadgeMesa] = useState(0);
+  const mesaIniciada = useRef(false);
+  useEffect(() => { // chamados aguardando você, no menu "Hoje" da Mesa
+    if (!modoMesa || !sessao.usuario || sessao.papel === "aluno" || sessao.carregando) return;
+    listarChamados(sessao).then((c) => setBadgeMesa(aguardandoMim(sessao, c))).catch(() => {});
+  }, [modoMesa, sessao.usuario?.uid, sessao.papel, sessao.carregando]);
   // visualização do aluno: aviso quando alguém tenta gravar
   const [bloqueio, setBloqueio] = useState(0);
   useEffect(() => {
@@ -141,6 +168,58 @@ export default function App() {
   const ocultas = papel === "aluno" ? [] : ["escrituracao"];
   const [pagina, ...resto] = menu.some(([id]) => id === rota[0]) || ocultas.includes(rota[0]) ? rota : ["inicio"];
   const props = { sessao: sess, papel, ir, rota: resto };
+  const tela = (pg, rr) => {
+    const p = { ...props, rota: rr };
+    switch (pg) {
+      case "inicio": return <Inicio {...p} />;
+      case "disciplinas": return <Disciplinas {...p} />;
+      case "turmas": return <Turmas {...p} />;
+      case "dashboard": return papel !== "aluno" ? <Dashboard {...p} /> : null;
+      case "banco": return <BancoDados {...p} />;
+      case "autorizados": return <Autorizados {...p} />;
+      case "checklist": return <Checklist {...p} />;
+      case "backup": return <Backup {...p} />;
+      case "suporte": return <Suporte {...p} />;
+      case "auditoria": return <Auditoria {...p} />;
+      case "empresa": return <MinhaEmpresa {...p} />;
+      case "parametrizacao": return <Parametrizacao {...p} />;
+      case "notas": return <MinhasNotas {...p} />;
+      case "guia": return <Guia {...p} />;
+      case "ajuda": return <Ajuda {...p} />;
+      case "questionarios": return <Questionarios {...p} />;
+      case "teste": return <ModoTeste {...p} />;
+      case "escrituracao": return <Escrituracao key={rr.join("/")} {...p} />;
+      default: return null;
+    }
+  };
+
+  // ---------- Mesa: só professor e administrador, fora da conta de teste e da visualização ----------
+  const podeMesa = papel !== "aluno" && !teste && !ver;
+  mesaAtiva.current = podeMesa && modoMesa;
+  telasValidas.current = new Set([...menu.map(([id]) => id), ...ocultas]);
+  if (mesaAtiva.current) {
+    if (mesa.janelas.length === 0 && !mesaIniciada.current) {
+      mesaIniciada.current = true;
+      setTimeout(() => { mesa.abrir("inicio", []); if (pagina !== "inicio") mesa.abrir(pagina, resto); }, 0);
+    }
+    const rotulos = Object.fromEntries(menu);
+    const usados = new Set(GRUPOS.flatMap((g) => g.itens));
+    const grupos = [...GRUPOS, { rotulo: "outros", itens: menu.map(([id]) => id).filter((id) => !usados.has(id)) }]
+      .map((g) => ({ ...g, itens: g.itens.filter((id) => rotulos[id]) })).filter((g) => g.itens.length);
+    const menuMesa = grupos.flatMap((g) => (!g.rotulo
+      ? g.itens.map((id) => ({ key: id, label: rotulos[id] }))
+      : [{ label: g.rotulo.charAt(0).toUpperCase() + g.rotulo.slice(1), itens: g.itens.map((id) => ({ key: id, label: rotulos[id], badge: id === "suporte" ? badgeMesa : 0 })) }]));
+    const tituloDe = (chave, foco) => {
+      if (chave === "escrituracao") return `Escrituração do aluno${foco?.[1] ? ` · ${foco[1]}` : ""}`;
+      return rotulos[chave] || chave;
+    };
+    return (
+      <Mesa menu={menuMesa} mesa={{ ...mesa, abrir: (k, f) => mesa.abrir(k, f ?? []) }} renderTela={(k, f) => tela(k, f || [])} tituloDe={tituloDe}
+        turmaNome={`${sess.perfil?.nome || sessao.usuario.displayName} · ${NOME_PAPEL[papel]}`}
+        resumo="cada janela mostra a mesma tela do menu lateral"
+        acoes={{ voltarClassico: () => setModoMesa(false), sair }} />
+    );
+  }
 
   return comRodape(
     <>
@@ -152,6 +231,7 @@ export default function App() {
         <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
           <span className="pequeno suave">{sess.perfil?.nome || sessao.usuario.displayName}</span>
           <span className={`selo ${ver ? "azul" : teste ? "ocre" : "verde"}`}>{ver ? "Visualizando" : teste ? "Conta de teste" : NOME_PAPEL[papel]}</span>
+          {podeMesa && <button className="botao secundario pequeno botao-mesa" title="Abrir as telas em janelas flutuantes, lado a lado" onClick={() => { mesaIniciada.current = false; mesa.limpar(); setModoMesa(true); }}>🗔 Mesa</button>}
           <button className="botao secundario pequeno" onClick={sair}>Sair</button>
         </div>
       </header>
@@ -173,24 +253,7 @@ export default function App() {
       <div className="corpo">
         <MenuLateral menu={menu} pagina={pagina} ir={ir} sessao={sess} papel={papel} />
         <main className="conteudo">
-          {pagina === "inicio" && <Inicio {...props} />}
-          {pagina === "disciplinas" && <Disciplinas {...props} />}
-          {pagina === "turmas" && <Turmas {...props} />}
-          {pagina === "dashboard" && papel !== "aluno" && <Dashboard {...props} />}
-          {pagina === "banco" && <BancoDados {...props} />}
-          {pagina === "autorizados" && <Autorizados {...props} />}
-          {pagina === "checklist" && <Checklist {...props} />}
-          {pagina === "backup" && <Backup {...props} />}
-          {pagina === "suporte" && <Suporte {...props} />}
-          {pagina === "auditoria" && <Auditoria {...props} />}
-          {pagina === "empresa" && <MinhaEmpresa {...props} />}
-          {pagina === "parametrizacao" && <Parametrizacao {...props} />}
-          {pagina === "notas" && <MinhasNotas {...props} />}
-          {pagina === "guia" && <Guia {...props} />}
-          {pagina === "ajuda" && <Ajuda {...props} />}
-          {pagina === "questionarios" && <Questionarios {...props} />}
-          {pagina === "teste" && <ModoTeste {...props} />}
-          {pagina === "escrituracao" && <Escrituracao key={resto.join("/")} {...props} />}
+          {tela(pagina, resto)}
         </main>
       </div>
     </>

@@ -492,6 +492,7 @@ function TabelaInss({ sessao, podeEditar }) {
             ),
           }} />
       </section>
+      {tabela && <FormulasInss tabela={tabela} />}
       <section className="cartao">
         <h2 style={{ marginTop: 0 }}>Simulador do INSS</h2>
         <div className="linha-form">
@@ -513,6 +514,9 @@ function TabelaInss({ sessao, podeEditar }) {
                 ))}
                 <tr><td colSpan={3}><strong>INSS a descontar</strong>{calc.acimaDoTeto && <span className="pequeno suave"> (salário acima do teto: desconto limitado)</span>}</td>
                   <td className="mono" style={{ textAlign: "right" }}><strong>{dinheiro(calc.total)}</strong></td></tr>
+                {Math.abs(calc.linhas.reduce((t, l) => t + l.valor, 0) - calc.total) >= 0.005 && (
+                  <tr><td colSpan={4} className="pequeno suave">A soma das faixas arredondadas dá {dinheiro(calc.linhas.reduce((t, l) => t + l.valor, 0))}; a diferença de centavo vem do arredondamento de cada faixa. Vale o valor da forma resumida, usado na folha.</td></tr>
+                )}
                 <tr><td colSpan={3} className="pequeno suave">Conferência pela forma resumida: {dinheiro(calc.salarioConsiderado)} × {pct(calc.faixa?.aliquota)} − {dinheiro(calc.parcela)}</td>
                   <td className="mono pequeno suave" style={{ textAlign: "right" }}>{dinheiro(calc.salarioConsiderado * calc.faixa?.aliquota / 100 - calc.parcela)}</td></tr>
               </tbody>
@@ -521,6 +525,68 @@ function TabelaInss({ sessao, podeEditar }) {
         )}
       </section>
     </>
+  );
+}
+
+// fórmulas de cálculo, montadas com os valores da tabela em vigor
+const r2x = (n) => Math.round(((Number(n) || 0) + Number.EPSILON) * 100) / 100;
+const num2 = (n) => Number(n || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function Formulas({ titulo, itens }) {
+  return (
+    <section className="cartao">
+      <h2 style={{ marginTop: 0 }}>{titulo}</h2>
+      <ol style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 10 }}>
+        {itens.map(([nome, formula, obs], i) => (
+          <li key={i}>
+            <strong>{nome}</strong>
+            {(Array.isArray(formula) ? formula : [formula]).map((f, k) => <div key={k} className="mono formula">{f}</div>)}
+            {obs && <div className="pequeno suave">{obs}</div>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function FormulasInss({ tabela }) {
+  const f = parcelasInss(tabela);
+  if (!f.length) return null;
+  const ult = f[f.length - 1];
+  return (
+    <Formulas titulo="Fórmulas de cálculo do INSS" itens={[
+      ["Forma progressiva (faixa a faixa)", "INSS = Σ (parte do salário dentro de cada faixa × alíquota da faixa)",
+        `Ex.: até ${num2(f[0].ate)} × ${pct(f[0].aliquota)}; de ${num2(f[0].ate)} até ${num2(f[1]?.ate)} × ${pct(f[1]?.aliquota)}; e assim por diante até o salário.`],
+      ["Forma resumida (com a parcela a deduzir)", "INSS = salário de contribuição × alíquota da faixa do salário − parcela a deduzir da faixa",
+        "As duas formas dão o mesmo resultado."],
+      ["Fórmula em cada faixa", f.map((x, i) => `${i + 1}ª faixa (${i === 0 ? `até ${num2(x.ate)}` : `${num2(f[i - 1].ate + 0.01)} a ${num2(x.ate)}`}): INSS = salário × ${pct(x.aliquota)}${x.deduzir ? ` − ${num2(x.deduzir)}` : ""}`)],
+      ["Parcela a deduzir de uma faixa", "parcela(n) = parcela(n−1) + limite superior da faixa (n−1) × [alíquota(n) − alíquota(n−1)]",
+        f.slice(1).map((x, i) => `${i + 2}ª: ${num2(f[i].deduzir)} + ${num2(f[i].ate)} × (${pct(x.aliquota)} − ${pct(f[i].aliquota)}) = ${num2(x.deduzir)}`).join(" · ")],
+      ["Acima do teto", `salário > ${num2(ult.ate)} → INSS = ${num2(ult.ate)} × ${pct(ult.aliquota)} − ${num2(ult.deduzir)} = ${num2((ult.ate * ult.aliquota) / 100 - ult.deduzir)} (valor máximo)`],
+    ]} />
+  );
+}
+
+function FormulasIrrf({ tabela }) {
+  const f = tabela?.faixas || [];
+  const rd = tabela?.reducao || {};
+  if (!f.length) return null;
+  return (
+    <Formulas titulo="Fórmulas de cálculo do IRRF" itens={[
+      ["Deduções", [
+        `deduções legais = INSS descontado + nº de dependentes × ${num2(tabela.dependente)} + pensão alimentícia judicial`,
+        `dedução usada = a MAIOR entre as deduções legais e o desconto simplificado (${num2(tabela.simplificado)})`,
+      ]],
+      ["Base de cálculo", "base = rendimentos tributáveis − dedução usada"],
+      ["Imposto pela tabela", ["IR pela tabela = base × alíquota da faixa − parcela a deduzir",
+        ...f.filter((x) => x.aliquota).map((x) => `faixa de ${pct(x.aliquota)}: IR = base × ${pct(x.aliquota)} − ${num2(x.deduzir)}`)],
+        `Base até ${num2(f[0].ate)}: isento.`],
+      ["Redução mensal (Lei 15.270/2025) — calculada sobre os rendimentos tributáveis, não sobre a base", [
+        `rendimentos ≤ ${num2(rd.isencaoAte)} → redução = IR pela tabela (no máximo ${num2(rd.reducaoMaxima)}) → IRRF = 0`,
+        `${num2(rd.isencaoAte + 0.01)} ≤ rendimentos ≤ ${num2(rd.reducaoAte)} → redução = ${num2(rd.constante)} − ${String(rd.fator).replace(".", ",")} × rendimentos (limitada ao IR pela tabela)`,
+        `rendimentos > ${num2(rd.reducaoAte)} → redução = 0`,
+      ]],
+      ["IRRF a reter", "IRRF = IR pela tabela − redução (nunca negativo)", "A redução vale também no 13º salário (tributação exclusiva na fonte)."],
+    ]} />
   );
 }
 
@@ -584,6 +650,7 @@ function TabelaIrrf({ sessao, podeEditar }) {
             ),
           }} />
       </section>
+      {tabela && <FormulasIrrf tabela={tabela} />}
       <section className="cartao">
         <h2 style={{ marginTop: 0 }}>Simulador do IRRF</h2>
         <div className="linha-form">
@@ -608,10 +675,12 @@ function TabelaIrrf({ sessao, podeEditar }) {
                 {linha(`Deduções legais (INSS ${dinheiro(sim.inss === "" ? inssAuto : sim.inss)} + ${Number(sim.dependentes) || 0} dependente(s))`, dinheiro(calc.dedLegais))}
                 {linha("Desconto simplificado", dinheiro(calc.dedSimpl))}
                 {linha(`Dedução usada: ${calc.usaSimplificado ? "desconto simplificado (maior)" : "deduções legais (maior)"}`, `− ${dinheiro(calc.deducao)}`)}
-                {linha("Base de cálculo", dinheiro(calc.base))}
-                {linha(`Imposto pela tabela (${calc.faixa?.aliquota ? pct(calc.faixa.aliquota) : "isento"}${calc.faixa?.deduzir ? ` − ${dinheiro(calc.faixa.deduzir)}` : ""})`, dinheiro(calc.imposto))}
-                {linha("Redução (Lei 15.270/2025)", `− ${dinheiro(calc.reducao)}`)}
-                {linha("IRRF a reter", dinheiro(calc.devido), true)}
+                {linha(`Base de cálculo = ${num2(calc.rendimento)} − ${num2(calc.deducao)}`, dinheiro(calc.base))}
+                {linha(calc.faixa?.aliquota ? `IR pela tabela = ${num2(calc.base)} × ${pct(calc.faixa.aliquota)} − ${num2(calc.faixa.deduzir)}` : "IR pela tabela (base na faixa isenta)", dinheiro(calc.imposto))}
+                {linha(calc.rendimento <= rd.isencaoAte ? `Redução (rendimentos até ${num2(rd.isencaoAte)}: zera o imposto)`
+                  : calc.rendimento <= rd.reducaoAte ? `Redução = ${num2(rd.constante)} − ${String(rd.fator).replace(".", ",")} × ${num2(calc.rendimento)}${calc.reducao < r2x(rd.constante - rd.fator * calc.rendimento) ? " (limitada ao IR)" : ""}`
+                    : `Redução (rendimentos acima de ${num2(rd.reducaoAte)})`, `− ${dinheiro(calc.reducao)}`)}
+                {linha(`IRRF a reter = ${num2(calc.imposto)} − ${num2(calc.reducao)}`, dinheiro(calc.devido), true)}
               </tbody>
             </table>
           </div>

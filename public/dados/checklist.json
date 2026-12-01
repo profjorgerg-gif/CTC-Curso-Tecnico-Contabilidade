@@ -539,6 +539,20 @@
       "item": "Conferir o Dashboard com uma turma real (números batem com Notas e Acompanhamento?)",
       "quem": "Professor",
       "feito": false
+    },
+    {
+      "id": "mesa",
+      "fase": "Mesa (01/12/2026)",
+      "item": "Mesa com janelas flutuantes para professor e administrador (menus no topo, barra de tarefas, organizar)",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "bd-formulas",
+      "fase": "Banco de Dados (01/12/2026)",
+      "item": "Fórmulas de cálculo do INSS e do IRRF (com os valores da tabela) e simulador com a conta montada",
+      "quem": "Claude",
+      "feito": true
     }
   ]
 }

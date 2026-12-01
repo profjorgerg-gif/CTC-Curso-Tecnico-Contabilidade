@@ -53,6 +53,12 @@ export const MANUAL_PROFESSOR = [
     "Nas listas, \"3/5 · 2 ✓\" quer dizer 3 de 5 fatos lançados e 2 conferem. Nas avaliativas ainda ocultas, só você vê o acerto.",
     "Use os filtros \"Só quem está atrasado\" e \"Só quem tem diferenças\" e clique no nome do aluno para abrir a escrituração dele. \"Atualizar\" relê os livros; \"Exportar .csv\" guarda o retrato da turma.",
   ] },
+  { id: "mesa", titulo: "Mesa: telas em janelas", passos: [
+    "Botão \"🗔 Mesa\" na barra superior: as telas passam a abrir em janelas que você arrasta, redimensiona, minimiza ou maximiza (duplo clique no título). Os menus ficam no topo e as janelas abertas na barra de baixo.",
+    "Leve uma janela até a borda esquerda ou direita para ocupar meia tela (ou use ◧ ◨); \"Lado a lado\", \"Cascata\" e \"Organizar sozinho\" arrumam tudo de uma vez. Ex.: Dashboard, Notas da turma e Relatório lado a lado.",
+    "Cada janela mostra a mesma tela do menu lateral; nada muda nos dados. \"☰ Menu lateral\" volta ao formato de sempre (a escolha fica neste navegador). Imprimir na Mesa imprime a janela da frente.",
+    "A Mesa fica desligada na conta de teste e na visualização de um aluno. Se algo travar, abra o endereço com ?mesa=0 para voltar ao menu lateral.",
+  ] },
   { id: "dashboard", titulo: "Dashboard da turma", passos: [
     "Menu \"Dashboard da turma\" (grupo Hoje): a turma inteira numa disciplina, num olhar só. Escolha a turma no topo; \"Atualizar\" relê os livros, as listas e as notas.",
     "Números do topo: alunos ativos nos últimos 7 dias, média e frequência da turma, entregas no prazo, alunos em risco e o que aguarda você.",

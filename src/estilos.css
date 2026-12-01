@@ -336,3 +336,69 @@ tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
   .selo { border: 1px solid #999; background: #fff !important; color: #111 !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Mesa: janelas flutuantes (01/12/2026, a partir da plataforma da CI Unidade II) */
+.mesa { position: fixed; inset: 0; display: flex; flex-direction: column; background: #0c1413; z-index: 50; font-size: 14px; color: var(--tinta); }
+.mesa-sair-fixo { display: none; position: fixed; right: 10px; bottom: 10px; z-index: 200; padding: 10px 14px; border-radius: 20px; border: 1px solid var(--destaque); background: var(--superficie); color: var(--tinta); font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+@media (max-width: 1100px) { .mesa-sair-fixo { display: block; } }
+.mesa-bar { display: flex; align-items: stretch; background: var(--lateral); border-bottom: 1px solid var(--linha); min-height: 38px; flex: none; flex-wrap: wrap; position: relative; z-index: 60; user-select: none; }
+.mesa-brand { display: flex; align-items: center; padding: 0 14px; font-weight: 700; color: var(--destaque); white-space: nowrap; height: 38px; font-family: var(--mono); }
+.mesa-mn { position: relative; height: 38px; }
+.mesa-mn > button { height: 100%; white-space: nowrap; padding: 0 11px; background: none; border: 0; cursor: pointer; color: var(--lateral-texto); font: inherit; }
+.mesa-mn > button:hover, .mesa-mn.open > button { background: var(--lateral-ativo); color: var(--tinta); }
+.mesa-dd { display: none; position: absolute; top: 100%; left: 0; min-width: 250px; background: var(--superficie); border: 1px solid var(--linha); box-shadow: 0 10px 28px rgba(0,0,0,.5); padding: 4px 0; z-index: 70; border-radius: 0 0 8px 8px; }
+.mesa-mn.open .mesa-dd { display: block; }
+.mesa-dd button { display: flex; justify-content: space-between; gap: 14px; width: 100%; text-align: left; background: none; border: 0; padding: 7px 14px; cursor: pointer; font: inherit; color: var(--tinta); }
+.mesa-dd button:hover { background: var(--destaque); color: var(--destaque-texto); }
+.mesa-cab { padding: 7px 14px 3px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--tinta-suave); border-top: 1px solid var(--linha); margin-top: 3px; }
+.mesa-cab:first-child { border-top: 0; margin-top: 0; }
+.mesa-dd hr { border: 0; border-top: 1px solid var(--linha); margin: 4px 0; }
+.mesa-dd small { color: var(--ocre); font-size: 11px; }
+.mesa-bg { display: inline-block; background: var(--vermelho); color: #1a0f0f; font-size: 11px; font-weight: 700; padding: 0 6px; margin-left: 5px; min-width: 18px; text-align: center; border-radius: 9px; }
+.mesa-novo { font-size: 10px; font-weight: 700; color: var(--ocre); text-transform: uppercase; margin-left: 3px; }
+.mesa-sp { flex: 1; }
+.mesa-info { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 10px; color: var(--tinta-suave); white-space: nowrap; height: 38px; }
+.mesa-info .nome { overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+.mesa-info button { background: none; border: 1px solid var(--borda-campo); border-radius: 6px; padding: 3px 10px; cursor: pointer; font: inherit; color: var(--tinta-media); }
+.mesa-info button:hover { border-color: var(--destaque); color: var(--tinta); }
+.mesa-desk { position: relative; flex: 1; min-height: 0; overflow: hidden; background: linear-gradient(#152120 1px, transparent 1px) 0 0/32px 32px, linear-gradient(90deg, #152120 1px, transparent 1px) 0 0/32px 32px, #0c1413; }
+.mesa-win { position: absolute; display: flex; flex-direction: column; background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; box-shadow: 0 10px 32px rgba(0,0,0,.55); min-width: 300px; min-height: 160px; overflow: hidden; }
+.mesa-win.max { inset: 0 !important; width: auto !important; height: auto !important; border-radius: 0; }
+.mesa-win.max .rz { display: none; }
+.mesa-win.min { display: none; }
+.mesa-wt { display: flex; align-items: center; gap: 6px; background: linear-gradient(#2e4643, #1e302e); color: var(--tinta); padding: 0 4px 0 12px; height: 32px; flex: none; cursor: move; user-select: none; touch-action: none; border-bottom: 1px solid var(--linha); }
+.mesa-win.on .mesa-wt { box-shadow: inset 0 2px 0 var(--destaque); }
+.mesa-win:not(.on) .mesa-wt { filter: saturate(.4) brightness(.85); }
+.mesa-wt .tt { flex: 1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mesa-wt button { width: 26px; height: 22px; border: 0; border-radius: 4px; background: rgba(255,255,255,.08); color: var(--tinta); cursor: pointer; font: inherit; }
+.mesa-wt button:hover { background: rgba(255,255,255,.22); }
+.mesa-wt button.x:hover { background: #b3402f; }
+.mesa-wb { flex: 1; overflow: auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 18px; container-type: inline-size; }
+.mesa-wb h1 { font-size: 1.5rem; }
+.rz { position: absolute; z-index: 3; touch-action: none; }
+.rz[data-d=n] { top: 0; left: 10px; right: 10px; height: 5px; cursor: ns-resize; }
+.rz[data-d=s] { bottom: 0; left: 10px; right: 10px; height: 6px; cursor: ns-resize; }
+.rz[data-d=e] { right: 0; top: 32px; bottom: 10px; width: 6px; cursor: ew-resize; }
+.rz[data-d=w] { left: 0; top: 32px; bottom: 10px; width: 6px; cursor: ew-resize; }
+.rz[data-d=se] { right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; background: linear-gradient(135deg, transparent 55%, var(--tinta-suave) 55% 62%, transparent 62% 72%, var(--tinta-suave) 72% 79%, transparent 79%); }
+.rz[data-d=sw] { left: 0; bottom: 0; width: 12px; height: 12px; cursor: nesw-resize; }
+.rz[data-d=ne] { right: 0; top: 0; width: 12px; height: 6px; cursor: nesw-resize; }
+.rz[data-d=nw] { left: 0; top: 0; width: 12px; height: 6px; cursor: nwse-resize; }
+.mesa-snap { position: absolute; background: var(--destaque); opacity: .14; border: 2px solid var(--destaque); z-index: 55; pointer-events: none; }
+.mesa-task { flex: none; display: flex; gap: 4px; align-items: center; background: var(--lateral); border-top: 1px solid var(--linha); padding: 4px 6px; min-height: 38px; overflow-x: auto; }
+.mesa-task button { background: var(--superficie); border: 1px solid var(--linha); border-radius: 6px; padding: 4px 10px; cursor: pointer; white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; font: inherit; color: var(--tinta-media); }
+.mesa-task button.on { border-color: var(--destaque); color: var(--tinta); box-shadow: inset 0 -3px 0 var(--destaque); }
+.mesa-task button.m { opacity: .6; }
+.mesa-task .home { font-weight: 600; background: var(--destaque); color: var(--destaque-texto); border-color: var(--destaque); }
+.mesa-task .sep { height: 18px; border-left: 1px solid var(--linha); margin: 0 2px; flex: none; }
+.mesa-task .st { margin-left: auto; color: var(--tinta-suave); white-space: nowrap; padding-right: 6px; font-size: 12px; }
+@media (max-width: 1500px) { .mesa-info .nome { display: none; } }
+@media (max-width: 760px) { .mesa-win { inset: 0 !important; width: auto !important; height: auto !important; } .rz, .mesa-wt .sn { display: none; } .mesa-wt { cursor: default; } .mesa-info { display: none; } }
+.botao-mesa { font-family: var(--mono); }
+@media print {
+  .mesa-bar, .mesa-task, .mesa-wt, .rz, .mesa-sair-fixo { display: none !important; }
+  .mesa, .mesa-desk, .mesa-win, .mesa-wb { position: static !important; overflow: visible !important; box-shadow: none !important; border: 0 !important; width: auto !important; height: auto !important; background: #fff !important; }
+  .mesa-win.min, .mesa-win:not(.on) { display: none !important; }
+}
+
+.formula { background: var(--superficie-2); border: 1px solid var(--linha-suave); border-radius: 6px; padding: 6px 10px; margin: 4px 0; font-size: 13px; overflow-x: auto; }
