@@ -17,7 +17,7 @@ import { ehEmpresaTeste } from "./modoTeste";
 import { auditar } from "./auditoria";
 
 export const VERSAO_BACKUP = 1;
-const SISTEMA = "CTC — Curso Técnico em Contabilidade";
+const SISTEMA = "CTC — Conhecimento Técnico na Prática";
 
 // ---------- datas do Firestore <-> JSON ----------
 function paraJson(v) {

@@ -581,6 +581,20 @@
       "item": "Plano Anual ao lado do Plano Semestral (modelo Planejamento Anual do CEDUP, blocos por trimestre)",
       "quem": "Claude",
       "feito": true
+    },
+    {
+      "id": "certificacao",
+      "fase": "Certificação",
+      "item": "Certificado de conclusão de estudos (frente e verso) com disciplinas aprovadas, CH, nota, frequência e conteúdo programático; curso escolhido pelo professor",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "nome-plataforma",
+      "fase": "Identidade",
+      "item": "Nome da plataforma: CTC — Conhecimento Técnico na Prática (sem vínculo com escola/Estado fora dos planos)",
+      "quem": "Claude",
+      "feito": true
     }
   ]
 }

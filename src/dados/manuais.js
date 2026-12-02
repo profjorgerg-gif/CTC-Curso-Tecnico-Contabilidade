@@ -66,6 +66,13 @@ export const MANUAL_PROFESSOR = [
     "Funil da trilha, notas (distribuição, média por avaliação e recuperação), entregas por lista (com \"quem falta\"), erros mais comuns da turma (para a aula de revisão) e atividade das últimas 8 semanas.",
     "\"Imprimir\" sai em papel branco com o cabeçalho da escola; \"Exportar .csv\" gera a planilha com uma linha por aluno. \"Comparar turmas\" põe as suas turmas lado a lado. O dashboard só lê: nada é gravado.",
   ] },
+  { id: "certificacao", titulo: "Certificação", passos: [
+    "Menu \"Certificação\" (grupo Hoje): escolha a turma e o curso do certificado (Contabilidade, Administração, Logística, Qualidade, Recursos Humanos, Marketing ou outro).",
+    "Confira o período, o nome de quem assina, o local, a data e a carga horária de cada disciplina (vem da matriz; ajuste se precisar).",
+    "Na lista, cada disciplina mostra a média e a frequência do aluno: verde = aprovado (média ≥ 6,0 e frequência ≥ 75%). Só as disciplinas aprovadas entram no certificado; quem não tem nenhuma não pode ser marcado.",
+    "Marque os alunos e clique em \"Emitir certificados\": sai um certificado por aluno, frente (texto) e verso (disciplinas, CH, nota, frequência e conteúdo programático). Imprima em \"Frente e verso\" ou salve em PDF.",
+    "O certificado é da plataforma CTC — Conhecimento Técnico na Prática, sem vínculo com escola ou órgão público. Nada é gravado: o número do certificado é sempre o mesmo para o mesmo aluno na turma.",
+  ] },
   { id: "painel", titulo: "Início e painel da turma", passos: [
     "No Início, o Painel da turma mostra os números do dia (alunos, o que aguarda você, parados há mais de 7 dias, quem encerrou o exercício) e o andamento de cada aluno por etapa: ① abertura, ② módulos estudados, ③ fatos orientados, ④ listas, ⑤ questionários, ⑥ encerramento, ⑦ DRE, DLPA e Balanço montados.",
     "O painel lê os livros uma vez por visita; use \"Atualizar\" para ler de novo. Clique no aluno ou em \"Abrir a turma\" para ir ao Acompanhamento e ao Relatório de orientação.",

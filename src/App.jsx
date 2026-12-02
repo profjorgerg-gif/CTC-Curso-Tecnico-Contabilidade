@@ -31,6 +31,8 @@ import { confirmadoNesteNavegador, useSaidaPorInatividade } from "./lib/seguranc
 import { ConfirmarAluno, ConfirmarProfessor } from "./telas/Confirmacao";
 import Rodape from "./componentes/Rodape";
 import Dashboard from "./telas/Dashboard";
+import Certificacao from "./telas/Certificacao";
+import Simbolo from "./componentes/Simbolo";
 import MenuLateral, { GRUPOS } from "./componentes/MenuLateral";
 import Mesa from "./componentes/Mesa";
 import { useMesa } from "./lib/useMesa";
@@ -42,8 +44,8 @@ limparRascunhosVencidos(); // rascunhos locais com mais de 14 dias
 // Itens do menu por perfil
 const MENUS = {
   aluno: [["inicio", "Início"], ["disciplinas", "Minhas disciplinas"], ["empresa", "Minha empresa"], ["parametrizacao", "Parametrização"], ["escrituracao", "Escrituração"], ["questionarios", "Questionários"], ["notas", "Minhas notas"], ["turmas", "Minhas turmas"], ["banco", "Consultas"], ["ajuda", "Ajuda"], ["suporte", "Suporte"]],
-  professor: [["inicio", "Início e painel"], ["disciplinas", "Disciplinas"], ["turmas", "Turmas e matrículas"], ["dashboard", "Dashboard da turma"], ["guia", "Guia Pedagógico"], ["banco", "Banco de Dados"], ["backup", "Backup"], ["teste", "Ver como aluno"], ["suporte", "Suporte"]],
-  admin: [["inicio", "Início e painel"], ["disciplinas", "Disciplinas"], ["turmas", "Turmas e matrículas"], ["dashboard", "Dashboard da turma"], ["guia", "Guia Pedagógico"], ["banco", "Banco de Dados"], ["backup", "Backup"], ["teste", "Ver como aluno"], ["suporte", "Suporte"], ["auditoria", "Auditoria"], ["autorizados", "Professores e administradores"], ["checklist", "Checklist de pendências"]],
+  professor: [["inicio", "Início e painel"], ["disciplinas", "Disciplinas"], ["turmas", "Turmas e matrículas"], ["dashboard", "Dashboard da turma"], ["certificacao", "Certificação"], ["guia", "Guia Pedagógico"], ["banco", "Banco de Dados"], ["backup", "Backup"], ["teste", "Ver como aluno"], ["suporte", "Suporte"]],
+  admin: [["inicio", "Início e painel"], ["disciplinas", "Disciplinas"], ["turmas", "Turmas e matrículas"], ["dashboard", "Dashboard da turma"], ["certificacao", "Certificação"], ["guia", "Guia Pedagógico"], ["banco", "Banco de Dados"], ["backup", "Backup"], ["teste", "Ver como aluno"], ["suporte", "Suporte"], ["auditoria", "Auditoria"], ["autorizados", "Professores e administradores"], ["checklist", "Checklist de pendências"]],
 };
 
 // A página atual fica no endereço (#turmas, #banco...) para sobreviver ao F5
@@ -175,6 +177,7 @@ export default function App() {
       case "disciplinas": return <Disciplinas {...p} />;
       case "turmas": return <Turmas {...p} />;
       case "dashboard": return papel !== "aluno" ? <Dashboard {...p} /> : null;
+      case "certificacao": return papel !== "aluno" ? <Certificacao {...p} /> : null;
       case "banco": return <BancoDados {...p} />;
       case "autorizados": return <Autorizados {...p} />;
       case "checklist": return <Checklist {...p} />;
@@ -225,8 +228,9 @@ export default function App() {
     <>
       <header className="topo">
         <div className="marca">
+          <Simbolo className="marca-simbolo" />
           <strong>CTC</strong>
-          <span className="suave">Curso Técnico em Contabilidade</span>
+          <span className="suave">Conhecimento Técnico na Prática</span>
         </div>
         <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
           <span className="pequeno suave">{sess.perfil?.nome || sessao.usuario.displayName}</span>

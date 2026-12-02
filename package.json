@@ -2,7 +2,7 @@
   "name": "ctc-curso-tecnico-contabilidade",
   "private": true,
   "version": "0.1.0",
-  "description": "CTC — Plataforma integrada do Curso Técnico em Contabilidade (CEDUP Hermann Hering). Fase 1: base.",
+  "description": "CTC — Conhecimento Técnico na Prática — plataforma didática dos cursos técnicos de Gestão e Negócios.",
   "type": "module",
   "scripts": {
     "dev": "vite",

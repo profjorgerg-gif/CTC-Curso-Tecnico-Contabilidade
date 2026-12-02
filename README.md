@@ -1,6 +1,6 @@
-# CTC — Curso Técnico em Contabilidade
+# CTC — Conhecimento Técnico na Prática
 
-Plataforma integrada das disciplinas do Curso Técnico em Contabilidade do CEDUP Hermann Hering.
+Plataforma didática das disciplinas dos cursos técnicos de Gestão e Negócios (Contabilidade, Administração, Logística, Qualidade, Recursos Humanos, Marketing).
 
 - **Site:** https://profjorgerg-gif.github.io/CTC-Curso-Tecnico-Contabilidade/
 - **Firebase:** projeto `ctc-curso-tecnico-contabil` (plano Spark, sem custo)
