@@ -23,7 +23,7 @@ export default function Certificacao({ sessao }) {
       <div>
         <h1>Certificação</h1>
         <p className="suave" style={{ maxWidth: 800 }}>
-          Certificado de conclusão de estudos, frente e verso (A4 paisagem), emitido pela plataforma CTC — Conhecimento Técnico na Prática.
+          Certificado de conclusão de estudos, frente e verso (A4 paisagem), emitido pela plataforma CTC — Conhecimento, Técnica e Competência.
           Entram só as disciplinas em que o aluno foi aprovado (média ≥ 6,0 e frequência ≥ 75%), com carga horária, nota e conteúdo programático no verso.
         </p>
       </div>

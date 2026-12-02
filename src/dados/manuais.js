@@ -72,7 +72,7 @@ export const MANUAL_PROFESSOR = [
     "Na lista, cada disciplina mostra a média e a frequência do aluno: verde = aprovado (média ≥ 6,0 e frequência ≥ 75%). Só as disciplinas aprovadas entram no certificado; quem não tem nenhuma não pode ser marcado.",
     "Emissão automática: o botão \"Emitir para os aprovados\" gera de uma vez os certificados de todos os alunos aprovados em todas as disciplinas da turma. Quem ficou reprovado em alguma fica de fora (use a seleção manual, se quiser certificar só as disciplinas aprovadas).",
     "Marque os alunos e clique em \"Emitir certificados\": sai um certificado por aluno, frente (texto) e verso (disciplinas, CH, nota, frequência e conteúdo programático). Imprima em \"Frente e verso\" ou salve em PDF.",
-    "O certificado é da plataforma CTC — Conhecimento Técnico na Prática, sem vínculo com escola ou órgão público. Nada é gravado: o número do certificado é sempre o mesmo para o mesmo aluno na turma.",
+    "O certificado é da plataforma CTC — Conhecimento, Técnica e Competência, sem vínculo com escola ou órgão público. Nada é gravado: o número do certificado é sempre o mesmo para o mesmo aluno na turma.",
   ] },
   { id: "painel", titulo: "Início e painel da turma", passos: [
     "No Início, o Painel da turma mostra os números do dia (alunos, o que aguarda você, parados há mais de 7 dias, quem encerrou o exercício) e o andamento de cada aluno por etapa: ① abertura, ② módulos estudados, ③ fatos orientados, ④ listas, ⑤ questionários, ⑥ encerramento, ⑦ DRE, DLPA e Balanço montados.",

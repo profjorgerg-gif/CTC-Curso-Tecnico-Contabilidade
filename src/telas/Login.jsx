@@ -30,7 +30,8 @@ export default function Login() {
         <div className="login-marca">
           <Simbolo className="login-simbolo" titulo="CTC" />
           <div className="login-titulo">
-            <h1>Conhecimento Técnico na Prática</h1>
+            <h1>Conhecimento, Técnica e Competência</h1>
+            <p className="login-slogan">aprendizado na prática</p>
             <p>Plataforma didática dos cursos técnicos de Gestão e Negócios: teoria, prática e avaliação na mesma empresa.</p>
           </div>
         </div>

@@ -1,4 +1,4 @@
-# CTC — Conhecimento Técnico na Prática
+# CTC — Conhecimento, Técnica e Competência
 
 Plataforma didática das disciplinas dos cursos técnicos de Gestão e Negócios (Contabilidade, Administração, Logística, Qualidade, Recursos Humanos, Marketing).
 

@@ -1,5 +1,5 @@
 // Certificação (aprovada em 02/12/2026): certificado de conclusão de estudos, frente e verso
-// (A4 paisagem), emitido pela plataforma "CTC — Conhecimento Técnico na Prática", SEM vínculo
+// (A4 paisagem), emitido pela plataforma "CTC — Conhecimento, Técnica e Competência", SEM vínculo
 // com o Estado de SC nem com a escola. O curso é escolhido pelo professor na emissão.
 // Só entram no certificado as disciplinas em que o aluno foi aprovado (média ≥ 6,0 e frequência ≥ 75%).
 // Nada é gravado: o número do certificado é calculado a partir da turma e da matrícula.
@@ -8,7 +8,7 @@ import { disciplinaPorId } from "../dados/disciplinas";
 import { EMENTAS } from "../dados/ementas";
 import { SIMBOLO_SVG } from "../componentes/Simbolo";
 
-export const PLATAFORMA = "CTC — Conhecimento Técnico na Prática";
+export const PLATAFORMA = "CTC — Conhecimento, Técnica e Competência";
 export const CURSOS = ["Técnico em Contabilidade", "Técnico em Administração", "Técnico em Logística", "Técnico em Qualidade", "Técnico em Recursos Humanos", "Técnico em Marketing"];
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 export const dataExtenso = (iso) => (iso ? `${iso.slice(8, 10)} de ${MESES[Number(iso.slice(5, 7)) - 1]} de ${iso.slice(0, 4)}` : "");
@@ -91,7 +91,7 @@ function folhas(c) {
   const comFreq = c.frequencia;
   return `
 <div class="folha"><div class="moldura"></div><div class="conteudo">
-  <div class="marca"><span class="simb">${SIMBOLO_SVG("#b8893b")}</span><span class="mt">Conhecimento Técnico na Prática<br><small>Plataforma de estudos · ctccontabil.com.br</small></span></div>
+  <div class="marca"><span class="simb">${SIMBOLO_SVG("#b8893b")}</span><span class="mt">Conhecimento, Técnica e Competência<br><small><i>aprendizado na prática</i> · ctccontabil.com.br</small></span></div>
   <h1>CERTIFICADO</h1>
   <div class="sub">de conclusão de estudos</div>
   <p class="texto">Certificamos que <span class="nome">${esc(c.aluno)}</span>

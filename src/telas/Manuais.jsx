@@ -40,7 +40,7 @@ export default function Ajuda() {
         <h1>Ajuda</h1>
         <p className="suave">Como usar o CTC, passo a passo. Ainda com dúvida? Abra um chamado em "Suporte".</p>
       </div>
-      <Manual titulo="Manual do Aluno" secoes={MANUAL_ALUNO} intro="CTC — Conhecimento Técnico na Prática" />
+      <Manual titulo="Manual do Aluno" secoes={MANUAL_ALUNO} intro="CTC — Conhecimento, Técnica e Competência" />
     </>
   );
 }
@@ -52,7 +52,7 @@ function imprimir(titulo, secoes) {
     h1 { font-size: 18pt; margin: 0 0 2mm; } .sub { color: #555; margin: 0 0 8mm; } h2 { font-size: 13pt; margin: 6mm 0 2mm; color: #7a5a23; }
     ol { margin: 0; padding-left: 7mm; } li { margin: 1.5mm 0; } .dica { border-left: 3px solid #7a5a23; padding: 1mm 3mm; margin-top: 2mm; background: #f6f1e7; }
     section { break-inside: avoid; }
-  </style></head><body><h1>CTC — ${esc(titulo)}</h1><p class="sub">CTC — Conhecimento Técnico na Prática · atualizado em ${esc(ATUALIZADO_EM)}</p>
+  </style></head><body><h1>CTC — ${esc(titulo)}</h1><p class="sub">CTC — Conhecimento, Técnica e Competência · atualizado em ${esc(ATUALIZADO_EM)}</p>
   ${secoes.map((s, i) => `<section><h2>${i + 1}. ${esc(s.titulo)}</h2><ol>${s.passos.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>${s.dica ? `<p class="dica"><b>Dica:</b> ${esc(s.dica)}</p>` : ""}</section>`).join("")}
   <script>window.onload = () => setTimeout(() => window.print(), 300);</script></body></html>`;
   const w = window.open("", "_blank");
