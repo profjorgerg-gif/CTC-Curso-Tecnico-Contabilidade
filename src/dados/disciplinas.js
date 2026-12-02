@@ -1,4 +1,6 @@
-// As 7 disciplinas do CTC, na ordem da trilha do curso.
+// As disciplinas do CTC, na ordem da trilha: as 7 do Curso Técnico em Contabilidade (etapas 1 a 7)
+// e, desde 02/12/2026, 4 disciplinas dos novos cursos de 2027 (etapas 8 a 11, marcadas com
+// "extra": não entram sozinhas no "Curso completo"; a turma as marca uma a uma).
 // Módulos revisados em 03/10/2026 a partir da comparação com as ementas oficiais
 // (sugestões aprovadas pelo professor). O conteúdo de cada módulo entra nas próximas fases.
 export const DISCIPLINAS = [
@@ -94,6 +96,32 @@ export const DISCIPLINAS = [
       "Demonstrativo de fluxo de caixa",
       "Relatório gerencial de balanço",
     ],
+  },
+  // ---- novos cursos de 2027 (matrizes em claude/Matrizes-novos-cursos-2027.md) ----
+  // ementas e módulos entram quando chegarem os PPCs (método padrão: ementa literal → módulos aprovados)
+  {
+    id: "log", etapa: 8, sigla: "LOG", nome: "Logística", extra: true,
+    origem: "Novos cursos 2027 — Técnico Integrado em Logística (1ª série, 64 h) e Técnico em Logística (Fundamentos de Logística, módulo 1, 80 h)",
+    usa: [],
+    modulos: [],
+  },
+  {
+    id: "adm", etapa: 9, sigla: "ADM", nome: "Administração", extra: true,
+    origem: "Novos cursos 2027 — Técnico Integrado em Logística (1ª série, 64 h) e Técnico em Logística (módulo 1, 64 h)",
+    usa: [],
+    modulos: [],
+  },
+  {
+    id: "geam", etapa: 10, sigla: "GEAM", nome: "Gestão de Estoques, Armazenagem e Movimentação", extra: true,
+    origem: "Novos cursos 2027 — Técnico Integrado em Logística (1ª série, 64 h) e Técnico em Logística (módulo 1, 80 h)",
+    usa: [],
+    modulos: [],
+  },
+  {
+    id: "prec", etapa: 11, sigla: "PREC", nome: "Precificação", extra: true,
+    origem: "Novos cursos 2027 — Técnico em Marketing: Formação e Gestão de Preço (módulo 1, 32 h)",
+    usa: [],
+    modulos: [],
   },
 ];
 

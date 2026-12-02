@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-01",
+  "atualizadoEm": "2026-12-02",
   "itens": [
     {
       "id": "f2-empresa",
@@ -560,6 +560,20 @@
       "item": "Aba Folha de Pagamento: fórmulas com exemplos (HTi, HE, adicionais, DSR, faltas, bases INSS/FGTS, INSS, IRRF, férias, 13º, RCT); simulador do INSS pelas duas tabelas",
       "quem": "Claude",
       "feito": true
+    },
+    {
+      "id": "nd-cadastro",
+      "fase": "Disciplinas dos novos cursos 2027 (02/12/2026)",
+      "item": "Logística, Administração, Gestão de Estoques, Armazenagem e Movimentação e Precificação na trilha (etapas 8 a 11)",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "nd-ppc",
+      "fase": "Disciplinas dos novos cursos 2027 (02/12/2026)",
+      "item": "Enviar os PPCs dos novos cursos (ementas de LOG, ADM, GEAM e PREC) para montar ementas e módulos",
+      "quem": "Professor",
+      "feito": false
     }
   ]
 }

@@ -155,7 +155,8 @@ function EscolhaDeDisciplinas({ valor, mudar, professores, eu, principalFixa }) 
     const tem = valor.disciplinas.includes(id);
     mudar({ disciplinas: tem ? valor.disciplinas.filter((d) => d !== id) : [...valor.disciplinas, id] });
   };
-  const escolherModo = (modo) => mudar({ modo, ...(modo === "curso" ? { disciplinas: DISCIPLINAS.map((d) => d.id) } : {}) });
+  // curso completo = as 7 disciplinas do Curso Técnico em Contabilidade (as dos novos cursos se marcam à parte)
+  const escolherModo = (modo) => mudar({ modo, ...(modo === "curso" ? { disciplinas: [...new Set([...DISCIPLINAS.filter((d) => !d.extra).map((d) => d.id), ...valor.disciplinas.filter((id) => DISCIPLINAS.find((d) => d.id === id)?.extra)])] } : {}) });
   const profDe = (d) => valor.professores[d]?.email || valor.atuais?.[d]?.email || eu.email;
   const mudarProf = (d, email) => {
     const p = opcoesProf.find((x) => x.email === email) || { email, nome: email };
@@ -166,7 +167,7 @@ function EscolhaDeDisciplinas({ valor, mudar, professores, eu, principalFixa }) 
       <div>
         <span className="pequeno" style={{ color: "var(--tinta-media)" }}>Como a turma vai usar o CTC</span>
         <div className="linha-form" style={{ marginTop: 8, alignItems: "stretch" }}>
-          {[["curso", "Todas as disciplinas. Cada aluno tem uma empresa do início ao fim: o Balanço final de uma disciplina vira o saldo inicial da seguinte."],
+          {[["curso", "As 7 disciplinas do Curso Técnico em Contabilidade (as dos novos cursos se marcam à parte). Cada aluno tem uma empresa do início ao fim: o Balanço final de uma disciplina vira o saldo inicial da seguinte."],
             ["avulsas", "Uma ou mais disciplinas. Em cada disciplina o aluno abre uma empresa nova."]].map(([m, txt]) => (
             <label key={m} className={`opcao-modo ${valor.modo === m ? "ativa" : ""}`}>
               <input type="radio" name="modo-turma" checked={valor.modo === m} onChange={() => escolherModo(m)} />
@@ -178,10 +179,10 @@ function EscolhaDeDisciplinas({ valor, mudar, professores, eu, principalFixa }) 
       <div>
         <span className="pequeno" style={{ color: "var(--tinta-media)" }}>Disciplinas e professor responsável por cada uma</span>
         <div className="grade-disciplinas">
-          {DISCIPLINAS.map((d) => {
+          {DISCIPLINAS.map((d, i) => {
             const marcada = valor.disciplinas.includes(d.id);
             return (
-              <div key={d.id} className="grade-linha">
+              <div key={d.id} className="grade-linha" style={d.extra && !DISCIPLINAS[i - 1]?.extra ? { borderTop: "1px solid var(--linha)", paddingTop: 10, marginTop: 4 } : undefined}>
                 <label style={{ display: "flex", gap: 8, alignItems: "center", flex: "1 1 260px" }}>
                   <input type="checkbox" checked={marcada} disabled={d.id === principalFixa} onChange={() => marcar(d.id)} />
                   <span><strong>{d.sigla}</strong> · {d.nome}{d.id === principalFixa && <span className="pequeno suave"> (principal)</span>}</span>
