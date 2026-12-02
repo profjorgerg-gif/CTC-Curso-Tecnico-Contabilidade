@@ -75,10 +75,14 @@ function CertificadosDaTurma({ sessao, real, discTurmas }) {
   const cursoFinal = curso === "outro" ? outro.trim() : curso;
   const semCh = discTurmas.filter((t) => !Number(ch[t.disciplina]));
 
-  const emitir = () => {
+  // aprovado na turma = aprovado em todas as disciplinas da turma (que você acompanha)
+  const aprovadoNaTurma = (l) => l.res.length > 0 && l.res.every((x) => x.aprovado);
+  const emitir = (automatico = false) => {
     if (!cursoFinal) return setMsg({ tipo: "erro", texto: "Escolha ou digite o curso." });
-    const escolhidos = linhas.filter((l) => marcados[l.matricula] && l.res.some((x) => x.aprovado));
-    if (!escolhidos.length) return setMsg({ tipo: "erro", texto: "Marque ao menos um aluno com disciplina aprovada." });
+    const escolhidos = automatico
+      ? linhas.filter(aprovadoNaTurma)
+      : linhas.filter((l) => marcados[l.matricula] && l.res.some((x) => x.aprovado));
+    if (!escolhidos.length) return setMsg({ tipo: "erro", texto: automatico ? "Nenhum aluno aprovado em todas as disciplinas da turma ainda." : "Marque ao menos um aluno com disciplina aprovada." });
     const usadas = new Set(escolhidos.flatMap((l) => l.res.filter((x) => x.aprovado).map((x) => x.id)));
     if ([...usadas].some((id) => !Number(ch[id]))) return setMsg({ tipo: "erro", texto: "Informe a carga horária de todas as disciplinas dos certificados." });
     gravarLocal(chaveCurso, cursoFinal); gravarLocal("ctc-cert-local", local);
@@ -88,12 +92,13 @@ function CertificadosDaTurma({ sessao, real, discTurmas }) {
         numero: numeroCertificado(real.id, l.matricula, ano),
         disciplinas: l.res.filter((x) => x.aprovado).map((x) => ({ ...x, nome: disciplinaPorId(x.id)?.nome || x.id, ch: Number(ch[x.id]), conteudo: conteudoDe(x.id) })),
       })));
-      setMsg({ texto: `${escolhidos.length} certificado(s) gerado(s). Escolha "Salvar como PDF" ou a impressora; marque "Frente e verso".` });
+      setMsg({ texto: `${automatico ? "Emissão automática da turma: " : ""}${escolhidos.length} certificado(s) gerado(s). Escolha "Salvar como PDF" ou a impressora; marque "Frente e verso".` });
     } catch (e) { setMsg({ tipo: "erro", texto: e.message }); }
   };
 
   if (!alunos) return <p className="suave">{msg.texto || "Carregando alunos e notas…"}</p>;
   const todosAprovados = linhas.filter((l) => l.res.some((x) => x.aprovado));
+  const aprovadosTurma = linhas.filter(aprovadoNaTurma).length;
 
   return (
     <>
@@ -148,20 +153,31 @@ function CertificadosDaTurma({ sessao, real, discTurmas }) {
         {semCh.length > 0 && <div className="aviso atencao pequeno">Sem carga horária: {semCh.map((t) => disciplinaPorId(t.disciplina)?.nome).join(", ")}. Digite antes de emitir.</div>}
       </section>
 
+      <section className="cartao" style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
+        <div style={{ flex: "1 1 420px" }}>
+          <h2 style={{ margin: 0 }}>Emissão automática da turma</h2>
+          <p className="pequeno suave" style={{ margin: "4px 0 0" }}>
+            Gera de uma vez os certificados de todos os alunos <b>aprovados em todas as disciplinas</b> da turma ({discTurmas.map((t) => disciplinaPorId(t.disciplina)?.sigla).join(", ")}).
+            Quem ficou reprovado em alguma disciplina fica de fora — para esses, use a seleção manual abaixo.
+          </p>
+        </div>
+        <button className="botao" disabled={!aprovadosTurma} onClick={() => emitir(true)}>Emitir para os aprovados ({aprovadosTurma})</button>
+      </section>
+
       <section className="cartao sem-padding">
         <div className="cartao-topo">
-          <h2>Alunos</h2>
+          <h2>Seleção manual</h2>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <button className="botao secundario pequeno" onClick={() => setMarcados(Object.fromEntries(todosAprovados.map((l) => [l.matricula, true])))}>Marcar todos com aprovação</button>
             <button className="botao secundario pequeno" onClick={() => setMarcados({})}>Desmarcar</button>
-            <button className="botao pequeno" onClick={emitir}>Emitir certificados ({Object.values(marcados).filter(Boolean).length})</button>
+            <button className="botao pequeno" onClick={() => emitir(false)}>Emitir certificados ({Object.values(marcados).filter(Boolean).length})</button>
           </div>
         </div>
         <div className="tabela-caixa">
           <table>
-            <thead><tr><th></th><th>Aluno</th><th>Matrícula</th>{discTurmas.map((t) => <th key={t.disciplina} title={disciplinaPorId(t.disciplina)?.nome}>{disciplinaPorId(t.disciplina)?.sigla}</th>)}<th>No certificado</th></tr></thead>
+            <thead><tr><th></th><th>Aluno</th><th>Matrícula</th>{discTurmas.map((t) => <th key={t.disciplina} title={disciplinaPorId(t.disciplina)?.nome}>{disciplinaPorId(t.disciplina)?.sigla}</th>)}<th>Situação</th><th>No certificado</th></tr></thead>
             <tbody>
-              {linhas.length === 0 && <tr><td colSpan={4 + discTurmas.length} className="suave">Nenhum aluno na turma.</td></tr>}
+              {linhas.length === 0 && <tr><td colSpan={5 + discTurmas.length} className="suave">Nenhum aluno na turma.</td></tr>}
               {linhas.map((l) => {
                 const aprov = l.res.filter((x) => x.aprovado);
                 return (
@@ -174,6 +190,7 @@ function CertificadosDaTurma({ sessao, real, discTurmas }) {
                         <span className={`selo ${x.aprovado ? "verde" : x.media == null ? "cinza" : "vermelho"}`}>{fmtNota(x.media)}{x.freq != null ? ` · ${x.freq}%` : ""}</span>
                       </td>
                     ))}
+                    <td>{aprovadoNaTurma(l) ? <span className="selo verde">Aprovado</span> : aprov.length ? <span className="selo ocre">Aprovado em parte</span> : <span className="selo cinza">Não aprovado</span>}</td>
                     <td className="pequeno">{aprov.length ? aprov.map((x) => disciplinaPorId(x.id)?.sigla).join(", ") : <span className="suave">nenhuma disciplina aprovada</span>}</td>
                   </tr>
                 );
