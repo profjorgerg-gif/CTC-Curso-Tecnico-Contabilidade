@@ -28,9 +28,8 @@ export default function Login() {
     <div className="login-dividido">
       <section className="login-apresentacao" aria-label="Sobre o CTC">
         <div className="login-marca">
-          <Simbolo className="login-simbolo" />
+          <Simbolo className="login-simbolo" titulo="CTC" />
           <div className="login-titulo">
-            <span className="login-monograma">CTC</span>
             <h1>Conhecimento Técnico na Prática</h1>
             <p>Plataforma didática dos cursos técnicos de Gestão e Negócios: teoria, prática e avaliação na mesma empresa.</p>
           </div>

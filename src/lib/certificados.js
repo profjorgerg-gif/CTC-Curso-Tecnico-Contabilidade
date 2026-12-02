@@ -91,7 +91,7 @@ function folhas(c) {
   const comFreq = c.frequencia;
   return `
 <div class="folha"><div class="moldura"></div><div class="conteudo">
-  <div class="marca"><span class="simb">${SIMBOLO_SVG("#b8893b")}</span><span class="ctc">CTC</span><span class="mt">Conhecimento Técnico na Prática<br><small>Plataforma de estudos · ctccontabil.com.br</small></span></div>
+  <div class="marca"><span class="simb">${SIMBOLO_SVG("#b8893b")}</span><span class="mt">Conhecimento Técnico na Prática<br><small>Plataforma de estudos · ctccontabil.com.br</small></span></div>
   <h1>CERTIFICADO</h1>
   <div class="sub">de conclusão de estudos</div>
   <p class="texto">Certificamos que <span class="nome">${esc(c.aluno)}</span>
