@@ -229,7 +229,7 @@ export default function App() {
       <header className="topo">
         <div className="marca">
           <Simbolo className="marca-simbolo" titulo="CTC" />
-          <span className="suave">Conhecimento Técnico na Prática</span>
+          <span className="suave">Conhecimento, Técnica e Competência</span>
         </div>
         <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
           <span className="pequeno suave">{sess.perfil?.nome || sessao.usuario.displayName}</span>

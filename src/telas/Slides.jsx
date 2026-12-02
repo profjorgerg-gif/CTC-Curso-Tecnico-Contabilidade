@@ -87,7 +87,7 @@ function Apresentacao({ ap, disciplina, aoFechar }) {
               <span className="slide-selo">CTC · {disciplina.nome}</span>
               <h2>{ap.titulo}</h2>
               {ap.subtitulo && <p>{ap.subtitulo}</p>}
-              <span className="slide-rodape-capa">CTC — Conhecimento Técnico na Prática</span>
+              <span className="slide-rodape-capa">CTC — Conhecimento, Técnica e Competência</span>
             </div>
           ) : <ConteudoSlide s={s} />}
           <span className="slide-numero">{i + 1} / {total}</span>
@@ -124,7 +124,7 @@ function ConteudoSlide({ s }) {
 function imprimir(ap, disciplina) {
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const pagina = (conteudo, notas) => `<div class="pg"><div class="sl">${conteudo}</div>${notas ? `<p class="nt"><b>Notas do professor:</b> ${esc(notas)}</p>` : ""}</div>`;
-  const capa = pagina(`<div class="capa"><small>CTC · ${esc(disciplina.nome)}</small><h1>${esc(ap.titulo)}</h1><p>${esc(ap.subtitulo || "")}</p><small>CTC — Conhecimento Técnico na Prática</small></div>`);
+  const capa = pagina(`<div class="capa"><small>CTC · ${esc(disciplina.nome)}</small><h1>${esc(ap.titulo)}</h1><p>${esc(ap.subtitulo || "")}</p><small>CTC — Conhecimento, Técnica e Competência</small></div>`);
   const corpo = ap.slides.map((s) => pagina(
     `<h2>${esc(s.titulo)}</h2>${s.pontos ? `<ul>${s.pontos.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}` +
     (s.tabela ? `<table><tr>${s.tabela.cab.map((c) => `<th>${esc(c)}</th>`).join("")}</tr>${s.tabela.linhas.map((l) => `<tr>${l.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>` : "") +

@@ -1,4 +1,4 @@
-// Símbolo do CTC — Conhecimento Técnico na Prática (aprovado em 02/12/2026): as letras C·T·C
+// Símbolo do CTC — Conhecimento, Técnica e Competência (aprovado em 02/12/2026): as letras C·T·C
 // dentro de um escudo, em traço dourado. Substitui o caduceu (símbolo da Contabilidade), para a
 // plataforma ter identidade própria em todos os cursos. O mesmo desenho está em public/favicon.svg
 // e no certificado (src/lib/certificados.js).
