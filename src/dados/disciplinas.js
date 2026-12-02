@@ -124,6 +124,12 @@ export const DISCIPLINAS = [
     usa: [],
     modulos: [],
   },
+  {
+    id: "mf", ch: 32, etapa: 12, sigla: "MF", nome: "Matemática Financeira", extra: true,
+    origem: "Técnico em Contabilidade (módulo 1, 32 h) e Técnico em Recursos Humanos (módulo 1, 64 h) — incluída em 02/12/2026",
+    usa: [],
+    modulos: [],
+  },
 ];
 
 export const disciplinaPorId = (id) => DISCIPLINAS.find((d) => d.id === id);

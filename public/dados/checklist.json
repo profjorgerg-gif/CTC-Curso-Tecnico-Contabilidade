@@ -595,6 +595,13 @@
       "item": "Nome da plataforma: CTC — Conhecimento Técnico na Prática (sem vínculo com escola/Estado fora dos planos)",
       "quem": "Claude",
       "feito": true
+    },
+    {
+      "id": "disc-mf",
+      "fase": "Trilha",
+      "item": "Matemática Financeira na trilha (etapa 12) e Precificação renomeada para Formação e Gestão de Preço (FGP)",
+      "quem": "Claude",
+      "feito": true
     }
   ]
 }
