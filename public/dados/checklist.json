@@ -574,6 +574,13 @@
       "item": "Enviar os PPCs dos novos cursos (ementas de LOG, ADM, GEAM e PREC) para montar ementas e módulos",
       "quem": "Professor",
       "feito": false
+    },
+    {
+      "id": "guia-plano-anual",
+      "fase": "Guia Pedagógico",
+      "item": "Plano Anual ao lado do Plano Semestral (modelo Planejamento Anual do CEDUP, blocos por trimestre)",
+      "quem": "Claude",
+      "feito": true
     }
   ]
 }
