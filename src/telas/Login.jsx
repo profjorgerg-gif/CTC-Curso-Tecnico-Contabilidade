@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { entrarComGoogle, traduzirErro } from "../lib/sessao";
 import { DISCIPLINAS } from "../dados/disciplinas";
-import Caduceu from "../componentes/Caduceu";
+import Simbolo from "../componentes/Simbolo";
 import { CHAVE_SAIU_INATIVO, INATIVIDADE_MIN } from "../lib/seguranca";
 
 // aviso quando a pessoa saiu sozinha por ficar parada
@@ -9,7 +9,7 @@ function saiuPorInatividade() {
   try { const v = sessionStorage.getItem(CHAVE_SAIU_INATIVO); sessionStorage.removeItem(CHAVE_SAIU_INATIVO); return !!v; } catch { return false; }
 }
 
-// Tela de entrada (opção 7 — Monograma + Trilha, com o caduceu ao lado do CTC — aprovado em 04/10/2026)
+// Tela de entrada (opção 7 — Monograma + Trilha, aprovado em 04/10/2026; desde 02/12/2026 com o escudo C·T·C no lugar do caduceu)
 export default function Login() {
   const [erro, setErro] = useState("");
   const [inativo] = useState(saiuPorInatividade);
@@ -28,7 +28,7 @@ export default function Login() {
     <div className="login-dividido">
       <section className="login-apresentacao" aria-label="Sobre o CTC">
         <div className="login-marca">
-          <Caduceu className="login-caduceu" />
+          <Simbolo className="login-simbolo" />
           <div className="login-titulo">
             <span className="login-monograma">CTC</span>
             <h1>Conhecimento Técnico na Prática</h1>

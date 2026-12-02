@@ -6,6 +6,7 @@
 import { lerNotasDaTurma, mediaDoAluno, MEDIA_MINIMA, FREQUENCIA_MINIMA, fmtNota } from "./notas";
 import { disciplinaPorId } from "../dados/disciplinas";
 import { EMENTAS } from "../dados/ementas";
+import { SIMBOLO_SVG } from "../componentes/Simbolo";
 
 export const PLATAFORMA = "CTC — Conhecimento Técnico na Prática";
 export const CURSOS = ["Técnico em Contabilidade", "Técnico em Administração", "Técnico em Logística", "Técnico em Qualidade", "Técnico em Recursos Humanos", "Técnico em Marketing"];
@@ -57,7 +58,8 @@ body { font-family: "Times New Roman", Times, serif; color:#1b1b1b; }
 .moldura::after { content:""; position:absolute; inset:2.2mm; border:0.5mm solid #b8893b; }
 .conteudo { position:absolute; inset:16mm 20mm 21mm; display:flex; flex-direction:column; }
 .marca { display:flex; align-items:center; justify-content:center; gap:5mm; margin-top:2mm }
-.marca .ctc { font-family:"Courier New", monospace; font-weight:bold; font-size:30pt; color:#b8893b; letter-spacing:2pt; border:0.6mm solid #b8893b; padding:1mm 4mm }
+.marca .simb svg { width:22mm; height:22mm; display:block }
+.marca .ctc { font-family:"Courier New", monospace; font-weight:bold; font-size:30pt; color:#b8893b; letter-spacing:2pt }
 .marca .mt { font-size:15pt; font-weight:bold; color:#1f4e5a; line-height:1.2 } .marca small { font-size:9.5pt; font-weight:normal; color:#555; letter-spacing:.5pt }
 h1 { font-size:34pt; letter-spacing:6pt; text-align:center; margin:6mm 0 0; color:#1f4e5a; }
 .sub { text-align:center; font-size:12pt; letter-spacing:2pt; color:#b8893b; margin:1mm 0 6mm; text-transform:uppercase }
@@ -89,7 +91,7 @@ function folhas(c) {
   const comFreq = c.frequencia;
   return `
 <div class="folha"><div class="moldura"></div><div class="conteudo">
-  <div class="marca"><span class="ctc">CTC</span><span class="mt">Conhecimento Técnico na Prática<br><small>Plataforma de estudos · ctccontabil.com.br</small></span></div>
+  <div class="marca"><span class="simb">${SIMBOLO_SVG("#b8893b")}</span><span class="ctc">CTC</span><span class="mt">Conhecimento Técnico na Prática<br><small>Plataforma de estudos · ctccontabil.com.br</small></span></div>
   <h1>CERTIFICADO</h1>
   <div class="sub">de conclusão de estudos</div>
   <p class="texto">Certificamos que <span class="nome">${esc(c.aluno)}</span>

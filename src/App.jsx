@@ -32,6 +32,7 @@ import { ConfirmarAluno, ConfirmarProfessor } from "./telas/Confirmacao";
 import Rodape from "./componentes/Rodape";
 import Dashboard from "./telas/Dashboard";
 import Certificacao from "./telas/Certificacao";
+import Simbolo from "./componentes/Simbolo";
 import MenuLateral, { GRUPOS } from "./componentes/MenuLateral";
 import Mesa from "./componentes/Mesa";
 import { useMesa } from "./lib/useMesa";
@@ -227,6 +228,7 @@ export default function App() {
     <>
       <header className="topo">
         <div className="marca">
+          <Simbolo className="marca-simbolo" />
           <strong>CTC</strong>
           <span className="suave">Conhecimento Técnico na Prática</span>
         </div>
