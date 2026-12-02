@@ -1,19 +1,20 @@
 // Guia Pedagógico do professor (aprovado em 04/10/2026): Slides, Plano Semestral,
-// Plano de Aula Mensal, Manual do Professor e Manual do Aluno.
+// Plano Anual (02/12/2026), Plano de Aula Mensal, Manual do Professor e Manual do Aluno.
+// Semestral e Anual ficam lado a lado: o professor usa o que vale para a disciplina.
 import { useEffect, useState } from "react";
 import { useTurmas } from "../lib/useTurmas";
 import { traduzirErro } from "../lib/sessao";
 import { disciplinaPorId } from "../dados/disciplinas";
 import { listasDaTurma } from "../lib/exercicios";
 import {
-  excluirPlano, imprimirPlano, lerPlanos, noModeloAtual, nomeDoMes, planoMensalPadrao, planoSemestralPadrao, salvarPlano,
+  anualComoBase, excluirPlano, imprimirPlano, lerPlanos, noModeloAtual, nomeDoMes, planoAnualPadrao, planoMensalPadrao, planoSemestralPadrao, salvarPlano,
 } from "../lib/planos";
 import { dataBR } from "../lib/contabil";
 import { Slides } from "./Slides";
 import { ManualDoAluno, ManualDoProfessor } from "./Manuais";
 import GuiaProfessor from "./GuiaProfessor";
 
-const ABAS = [["roteiro", "🧭 Guia do professor"], ["slides", "Slides"], ["semestral", "Plano Semestral"], ["mensal", "Sequência Didática (Plano de Aula)"], ["professor", "Manual do Professor"], ["aluno", "Manual do Aluno"]];
+const ABAS = [["roteiro", "🧭 Guia do professor"], ["slides", "Slides"], ["semestral", "Plano Semestral"], ["anual", "Plano Anual"], ["mensal", "Sequência Didática (Plano de Aula)"], ["professor", "Manual do Professor"], ["aluno", "Manual do Aluno"]];
 
 export default function Guia({ sessao, rota, ir }) {
   const aba = ABAS.some(([id]) => id === rota[0]) ? rota[0] : "roteiro";
@@ -33,7 +34,7 @@ export default function Guia({ sessao, rota, ir }) {
       </div>
       {aba === "roteiro" && <GuiaProfessor sessao={sessao} ir={ir} />}
       {aba === "slides" && <Slides sessao={sessao} />}
-      {(aba === "semestral" || aba === "mensal") && <Planos key={aba} sessao={sessao} tipo={aba} />}
+      {["semestral", "anual", "mensal"].includes(aba) && <Planos key={aba} sessao={sessao} tipo={aba} />}
       {aba === "professor" && <ManualDoProfessor />}
       {aba === "aluno" && <ManualDoAluno />}
     </>
@@ -76,6 +77,7 @@ function PlanosDaTurma({ sessao, turma, tipo }) {
       setDados(p); setListas(l);
       // planos salvos antes do modelo do CEDUP recebem os campos novos com os textos-padrão
       if (tipo === "semestral") setEditando({ id: "semestral", plano: noModeloAtual(p.semestral, planoSemestralPadrao(turma, professor, l)), novo: !p.semestral });
+      if (tipo === "anual") setEditando({ id: "anual", plano: noModeloAtual(p.anual, planoAnualPadrao(turma, professor)), novo: !p.anual });
     } catch (e) { setMsg({ tipo: "erro", texto: traduzirErro(e) }); }
   };
   useEffect(() => { carregar(); }, [turma.chave || turma.id]);
@@ -88,6 +90,18 @@ function PlanosDaTurma({ sessao, turma, tipo }) {
 
   if (!dados) return <p className="suave">{msg.texto || "Carregando os planos…"}</p>;
 
+  if (tipo === "anual") {
+    return editando && (
+      <>
+        {editando.novo && <div className="aviso pequeno">Plano ainda não salvo: os blocos vieram dos módulos da disciplina e as competências da ementa oficial. Preencha habilidades, objeto de conhecimento e trimestres, e salve.</div>}
+        {dados.semestral && <div className="aviso atencao pequeno">Esta turma já tem um Plano Semestral salvo. Use o Anual só se a disciplina for anual — os dois podem existir, a escolha é sua.</div>}
+        <FormAnual plano={editando.plano} aoSalvar={(p) => salvar("anual", p)} aoImprimir={imprimir} msg={msg} />
+      </>
+    );
+  }
+
+  // a sequência didática herda do Plano Semestral; se não houver, do Plano Anual
+  const base = dados.semestral || (dados.anual ? anualComoBase(dados.anual) : null);
   if (tipo === "semestral") {
     return editando && (
       <>
@@ -101,11 +115,12 @@ function PlanosDaTurma({ sessao, turma, tipo }) {
     if (!novoMes) return setMsg({ tipo: "erro", texto: "Escolha o mês." });
     if (dados.mensais.some((m) => m.mes === novoMes)) return setMsg({ tipo: "erro", texto: `Já existe o plano de ${nomeDoMes(novoMes)}.` });
     setMsg({});
-    setEditando({ id: `m-${novoMes}`, plano: planoMensalPadrao(turma, professor, dados.semestral, listas, novoMes), novo: true });
+    setEditando({ id: `m-${novoMes}`, plano: planoMensalPadrao(turma, professor, base, listas, novoMes), novo: true });
   };
   return (
     <>
-      {!dados.semestral && <div className="aviso atencao pequeno">Dica: salve primeiro o Plano Semestral — a sequência didática herda dele os campos comuns (objetos, habilidades, metodologia, recuperação, referências).</div>}
+      {!base && <div className="aviso atencao pequeno">Dica: salve primeiro o Plano Semestral ou o Plano Anual — a sequência didática herda dele os campos comuns (objetos, habilidades, metodologia, referências).</div>}
+      {!dados.semestral && dados.anual && <div className="aviso pequeno">As novas sequências didáticas herdam os campos comuns do Plano Anual desta turma.</div>}
       {!editando && (
         <section className="cartao sem-padding">
           <div className="cartao-topo">
@@ -126,8 +141,8 @@ function PlanosDaTurma({ sessao, turma, tipo }) {
                     <td className="mono pequeno">{dataBR(m.inicio)} a {dataBR(m.fim)}</td>
                     <td><span className={`selo ${m.status === "Pronto" ? "verde" : "ocre"}`}>{m.status}</span></td>
                     <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
-                      <button className="botao secundario pequeno" onClick={() => setEditando({ id: m.id, plano: noModeloAtual(m, planoMensalPadrao(turma, professor, dados.semestral, listas, m.mes)) })}>Editar</button>{" "}
-                      <button className="botao secundario pequeno" onClick={() => imprimir(noModeloAtual(m, planoMensalPadrao(turma, professor, dados.semestral, listas, m.mes)))}>Imprimir / PDF</button>{" "}
+                      <button className="botao secundario pequeno" onClick={() => setEditando({ id: m.id, plano: noModeloAtual(m, planoMensalPadrao(turma, professor, base, listas, m.mes)) })}>Editar</button>{" "}
+                      <button className="botao secundario pequeno" onClick={() => imprimir(noModeloAtual(m, planoMensalPadrao(turma, professor, base, listas, m.mes)))}>Imprimir / PDF</button>{" "}
                       <button className="botao perigo pequeno" onClick={async () => {
                         if (!window.confirm(`Excluir o plano de ${nomeDoMes(m.mes)}?`)) return;
                         try { await excluirPlano(turma, m.id); await carregar(); } catch (e) { setMsg({ tipo: "erro", texto: traduzirErro(e) }); }
@@ -264,6 +279,121 @@ function FormPlano({ plano, semestral, aoSalvar, aoImprimir, aoCancelar, turma, 
         <button className="botao" disabled={salvando} onClick={salvar}>{salvando ? "Salvando…" : "Salvar"}</button>
         <button className="botao secundario" onClick={() => aoImprimir(p)}>Imprimir / PDF</button>
         {aoCancelar && <button className="botao secundario" onClick={aoCancelar}>Voltar</button>}
+      </div>
+      <p className="pequeno suave" style={{ margin: 0 }}>Para gerar o PDF, escolha "Salvar como PDF" na janela de impressão do navegador (o layout já vem em paisagem). Desmarque "Cabeçalhos e rodapés" nas opções para não sair o endereço da página.</p>
+    </section>
+  );
+}
+
+// ---------------- Plano Anual (modelo "Planejamento Anual" do CEDUP) ----------------
+const CAMPOS_ANUAL_ANTES = [
+  ["objetivoGeral", "Objetivo geral do componente", 4],
+  ["competenciasBncc", "Competências gerais da BNCC", 6, "Uma competência por linha. Use **texto** para negrito."],
+  ["competenciasArea", "Competências específicas da área", 6, "Uma competência por linha. Vieram das habilidades da ementa oficial."],
+];
+const CAMPOS_ANUAL_DEPOIS = [
+  ["articulacao", "Plano de articulação com segundos professores, adaptações/adequações curriculares", 5],
+  ["projetos", "Projetos integradores", 4, "Opcional — se ficar em branco, não sai na impressão."],
+  ["metodologia", "Metodologia", 4],
+  ["observacoes", "Observações gerais", 4, "Opcional (regras de sala, atestados etc.) — se ficar em branco, não sai na impressão."],
+  ["avaliacao", "Avaliação (instrumentos possíveis)", 8],
+  ["referencias", "Referências bibliográficas", 6, "Uma referência por linha."],
+];
+
+function FormAnual({ plano, aoSalvar, aoImprimir, msg }) {
+  const [p, setP] = useState({ ...plano, blocos: plano.blocos?.length ? plano.blocos : [{ conceitos: "", habilidades: "", objeto: "", t1: true }] });
+  const [salvando, setSalvando] = useState(false);
+  const muda = (k) => (e) => setP({ ...p, [k]: e.target.value });
+  const Texto = (k, rotulo, linhas = 4, ajuda) => (
+    <div key={k} className="campo" style={{ flex: "none" }}>
+      <label htmlFor={`pa-${k}`}>{rotulo}</label>
+      <textarea id={`pa-${k}`} rows={linhas} value={p[k] || ""} onChange={muda(k)} style={{ minHeight: 0, fontFamily: "inherit" }} />
+      {ajuda && <span className="pequeno suave">{ajuda}</span>}
+    </div>
+  );
+  const Linha = (k, rotulo, largura = "1 1 220px", tipo = "text") => (
+    <div key={k} className="campo" style={{ flex: largura }}>
+      <label htmlFor={`pa-${k}`}>{rotulo}</label>
+      <input id={`pa-${k}`} type={tipo} value={p[k] || ""} onChange={muda(k)} />
+    </div>
+  );
+  const bloco = (i, k, v) => setP({ ...p, blocos: p.blocos.map((b, j) => (j === i ? { ...b, [k]: v } : b)) });
+  const mover = (i, d) => {
+    const bs = [...p.blocos]; const j = i + d;
+    if (j < 0 || j >= bs.length) return;
+    [bs[i], bs[j]] = [bs[j], bs[i]]; setP({ ...p, blocos: bs });
+  };
+  const remover = (i) => { if (window.confirm("Remover este bloco?")) setP({ ...p, blocos: p.blocos.filter((_, j) => j !== i) }); };
+  const novo = () => setP({ ...p, blocos: [...p.blocos, { conceitos: `${p.blocos.length + 1}. `, habilidades: "", objeto: "", t1: false, t2: false, t3: false }] });
+  const salvar = async () => { setSalvando(true); await aoSalvar(p); setSalvando(false); };
+  const porTri = [1, 2, 3].map((t) => p.blocos.filter((b) => b[`t${t}`]).length);
+
+  return (
+    <section className="cartao">
+      <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+        <h2>Planejamento Anual {p.periodo || ""} — {p.componente}</h2>
+        <div className="campo" style={{ flex: "0 0 160px" }}>
+          <label htmlFor="pa-status">Situação</label>
+          <select id="pa-status" value={p.status} onChange={muda("status")}><option>Pendente</option><option>Pronto</option></select>
+        </div>
+      </div>
+      <p className="pequeno suave" style={{ margin: 0 }}>Mesmo formato do modelo "Planejamento Anual" do CEDUP Hermann Hering (A4 paisagem, com o cabeçalho da escola e a tabela por trimestre). Ajuste o que precisar.</p>
+      <h3 className="pequeno" style={{ margin: 0, color: "var(--destaque)" }}>Identificação</h3>
+      <div className="linha-form">
+        {Linha("periodo", "Ano", "0 1 110px")}
+        {Linha("curso", "Curso (código e sigla)", "1 1 260px")}
+        {Linha("area", "Área(s) do conhecimento")}
+      </div>
+      <div className="linha-form">
+        {Linha("professor", "Professor(a)")}
+        {Linha("turma", "Turma(s)")}
+        {Linha("aulasSemanais", "Nº aulas semanais", "0 1 200px")}
+      </div>
+      <div className="linha-form">{Linha("componente", "Componente curricular", "1 1 400px")}</div>
+      {CAMPOS_ANUAL_ANTES.map(([k, r, n, a]) => Texto(k, r, n, a))}
+
+      <h3 className="pequeno" style={{ margin: "6px 0 0", color: "var(--destaque)" }}>Conceitos estruturantes, habilidades, objeto de conhecimento e trimestre</h3>
+      <p className="pequeno suave" style={{ margin: 0 }}>
+        Um bloco por unidade de conteúdo. Por trimestre: 1º {porTri[0]} · 2º {porTri[1]} · 3º {porTri[2]} bloco(s).
+      </p>
+      {p.blocos.map((b, i) => (
+        <div key={i} className="cartao" style={{ padding: 12, gap: 8 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            <strong className="pequeno">Bloco {i + 1}</strong>
+            <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+              <span className="pequeno suave">Trimestre:</span>
+              {[1, 2, 3].map((t) => (
+                <label key={t} className="pequeno" style={{ display: "flex", gap: 4, alignItems: "center" }}>
+                  <input type="checkbox" checked={!!b[`t${t}`]} onChange={(e) => bloco(i, `t${t}`, e.target.checked)} /> {t}º
+                </label>
+              ))}
+              <button type="button" className="botao secundario pequeno" aria-label="Subir bloco" disabled={i === 0} onClick={() => mover(i, -1)}>↑</button>
+              <button type="button" className="botao secundario pequeno" aria-label="Descer bloco" disabled={i === p.blocos.length - 1} onClick={() => mover(i, 1)}>↓</button>
+              <button type="button" className="botao perigo pequeno" onClick={() => remover(i)}>Remover</button>
+            </div>
+          </div>
+          <div className="linha-form" style={{ alignItems: "stretch" }}>
+            {[["conceitos", "Conceitos estruturantes da área"], ["habilidades", "Habilidades"], ["objeto", "Objeto de conhecimento"]].map(([k, r]) => (
+              <div key={k} className="campo" style={{ flex: "1 1 240px" }}>
+                <label htmlFor={`pa-b${i}-${k}`}>{r}</label>
+                <textarea id={`pa-b${i}-${k}`} rows={5} value={b[k] || ""} onChange={(e) => bloco(i, k, e.target.value)} style={{ minHeight: 0, fontFamily: "inherit" }} />
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div><button type="button" className="botao secundario pequeno" onClick={novo}>+ Novo bloco</button></div>
+
+      <h3 className="pequeno" style={{ margin: "6px 0 0", color: "var(--destaque)" }}>Demais seções</h3>
+      {CAMPOS_ANUAL_DEPOIS.map(([k, r, n, a]) => Texto(k, r, n, a))}
+      <div className="linha-form">
+        {Linha("local", "Local", "0 1 220px")}
+        {Linha("dataDocumento", "Data", "0 1 180px", "date")}
+      </div>
+      {msg?.texto && <div className={`aviso ${msg.tipo || ""}`} role="status">{msg.texto}</div>}
+      <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+        <button className="botao" disabled={salvando} onClick={salvar}>{salvando ? "Salvando…" : "Salvar"}</button>
+        <button className="botao secundario" onClick={() => aoImprimir(p)}>Imprimir / PDF</button>
       </div>
       <p className="pequeno suave" style={{ margin: 0 }}>Para gerar o PDF, escolha "Salvar como PDF" na janela de impressão do navegador (o layout já vem em paisagem). Desmarque "Cabeçalhos e rodapés" nas opções para não sair o endereço da página.</p>
     </section>

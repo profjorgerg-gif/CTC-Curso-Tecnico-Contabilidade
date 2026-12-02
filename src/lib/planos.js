@@ -2,7 +2,9 @@
 // formato dos modelos do CEDUP Hermann Hering enviados pelo professor em 04/10/2026
 // ("Plano Semestral Pós-Médio 2026" e "Sequência Didática Pós-Médio"): A4 paisagem,
 // cabeçalho com a bandeira de SC e o logotipo do CEDUP, coluna de títulos em salmão.
-// Firestore: turmas/{turmaId}/planos/semestral e turmas/{turmaId}/planos/m-AAAA-MM (só o professor da turma).
+// Plano Anual (02/12/2026): mesmo formato do "Planejamento Anual" do CEDUP enviado pelo professor
+// (PLAN_ANUAL_EMIEP Gestão de Pessoas): blocos de conteúdo com habilidades, objeto e trimestre.
+// Firestore: turmas/{turmaId}/planos/semestral, .../planos/anual e .../planos/m-AAAA-MM (só o professor da turma).
 // Nos textos, **trecho** sai em negrito na impressão.
 import { collection, deleteDoc, doc, getDocs, serverTimestamp, setDoc } from "./firestoreProtegido";
 import { db } from "../firebase";
@@ -33,6 +35,9 @@ export const TEXTOS = {
   adaptacoes: "As adaptações e adequações curriculares serão realizadas conforme as necessidades educacionais dos estudantes, respeitando os princípios da educação inclusiva, com flexibilização de estratégias metodológicas, instrumentos de avaliação diferenciados, uso de recursos tecnológicos, apoio pedagógico e adequação de prazos, garantindo o acesso, a permanência e a aprendizagem significativa de todos os alunos, sem prejuízo do desenvolvimento das competências previstas para o componente. Tudo em conjunto com o segundo professor e regente de turma quando necessário.",
   competenciaGeral: "Desenvolver conhecimentos e habilidades, destacando-se em Compreender a estrutura e o funcionamento das empresas e organizações, atuando nas rotinas dos vários departamentos, de modo a permitir o alcance dos objetivos organizacionais e empreendedores, de forma que se consiga acompanhar as estratégias mercadológicas e diagnosticar o retorno através do planejamento sistemático. E por fim, elaborar e interpretar relatórios, utilizando tecnologias apropriadas de informação e comunicação, compreendendo a dinâmica dos mercados, contribuindo para o crescimento empresarial sustentável agir com ética, responsabilidade e comprometimento.",
   observacaoMetodologica: "A sequência dos conteúdos foi reorganizada pedagogicamente pelo professor, considerando a ementa do Curso Técnico em Contabilidade do CEDUP Hermann Hering e a progressão lógica dos conhecimentos.",
+  articulacao: "O componente curricular {disciplina} será desenvolvido de forma articulada com os demais componentes da área de Gestão e Negócios, promovendo a integração de conhecimentos teóricos e práticos. Sempre que possível, serão planejadas atividades conjuntas, estudos de caso e situações-problema que favoreçam a interdisciplinaridade e a contextualização dos conteúdos, em diálogo com os segundos professores e com a equipe pedagógica. As adaptações e adequações curriculares serão realizadas conforme as necessidades educacionais dos estudantes, respeitando os princípios da educação inclusiva, com flexibilização de estratégias metodológicas, instrumentos de avaliação diferenciados, uso de recursos tecnológicos, apoio pedagógico e adequação de prazos, garantindo o acesso, a permanência e a aprendizagem significativa de todos os alunos, sem prejuízo do desenvolvimento das competências previstas para o componente. Tudo em conjunto com o segundo professor e regente de turma quando necessário.",
+  competenciasBncc: "**Valorizar e utilizar conhecimentos** historicamente construídos sobre o mundo do trabalho e a legislação vigente, para compreender e intervir de forma consciente e responsável nos contextos organizacionais.\n**Exercitar o pensamento crítico, lógico e analítico**, analisando situações-problema da área e tomando decisões fundamentadas.\n**Compreender e aplicar tecnologias digitais**, sistemas e ferramentas utilizadas na área, de forma ética, responsável e produtiva.\n**Comunicar-se de forma clara e adequada**, utilizando linguagem técnica própria da área, tanto em registros formais quanto em interações profissionais.\n**Atuar com responsabilidade, ética e cidadania**, respeitando direitos, deveres e a legislação, e os princípios da justiça social.\n**Trabalhar de forma colaborativa**, demonstrando organização, responsabilidade, iniciativa e respeito às normas e aos processos institucionais.",
+  avaliacaoAnual: "Possíveis instrumentos de avaliação que poderão ser utilizados ao longo do ano letivo, sendo a escolha definida pelo professor conforme o desenvolvimento e a evolução da turma.\n**1. Provas escritas:** Objetivas (múltipla escolha, verdadeiro/falso); Discursivas (questões abertas interpretativas); Interdisciplinares.\n**2. Trabalhos em grupo:** Pesquisas temáticas; Criação de maquetes, mapas mentais ou infográficos; Apresentações orais.\n**3. Portfólios:** Reunião de produções do aluno ao longo de um período (textos, relatórios, reflexões); Avaliação processual.\n**4. Auto-avaliação:** Fichas reflexivas sobre o próprio desempenho; Roda de conversa sobre aprendizados e dificuldades; Alunos avaliam colegas com base em critérios claros (apresentações, trabalhos, debates).\n**5. Seminários:** Apresentações com ou sem uso de slides; Avaliação de conteúdo, oratória, postura e trabalho em equipe.\n**6. Debates:** Temas polêmicos ou atuais; Avaliação de argumentação, escuta e respeito à opinião alheia.\n**7. Estudos de caso:** Resolução de problemas reais ou fictícios; Pode envolver escrita, discussão e proposição de soluções.\n**8. Produções textuais:** Redações (narrativas, dissertativas, resenhas, cartas, artigos); Criação de roteiros, peças teatrais ou diários de bordo.\n**9. Projetos interdisciplinares:** Envolvendo duas ou mais disciplinas; Produto final pode ser uma feira, uma exposição, um documentário etc.\n**10. Simulados:** Preparação para ENEM, vestibulares ou avaliações externas; Diagnóstico de aprendizagem.\n**11. Linha do tempo de aprendizagem:** Aluno registra o que aprendeu em cada etapa; Ferramenta visual para refletir sobre a trajetória de aprendizado.\n**12. Jogos e gamificação:** Quiz, Kahoot, jogos de tabuleiro ou desafios digitais; Avaliação lúdica de conteúdos.\n**13. Diários reflexivos:** Registros periódicos sobre o que foi aprendido e vivenciado; Incentiva metacognição.\n**14. Criação de conteúdo:** Podcasts, vídeos, blogs, posts de redes sociais educativos; Avaliação da criatividade, domínio do conteúdo e linguagem.\n**15. Prova Oral:** Instrumento avaliativo baseado na exposição verbal do aluno sobre conteúdos trabalhados em sala de aula, podendo ocorrer de forma individual ou em grupo. Avalia a compreensão conceitual, a clareza na comunicação, a capacidade de argumentação, o domínio do tema, a organização das ideias e a postura diante do público.",
   rodapeSequencia: "Art. 7º. Portaria Nº 874 de 01/04/2025 §4º- A periodicidade da postagem do plano de aula será de no máximo 30 dias, podendo, neste período, ser incluído mais de um planejamento a ser desenvolvido, de forma seqüencial, desde que um não sobreponha o outro.",
 };
 
@@ -77,11 +82,50 @@ export function planoSemestralPadrao(turma, professor, listas) {
   };
 }
 
+// Plano Anual: cada módulo da disciplina vira um bloco, distribuído pelos três trimestres
+export function planoAnualPadrao(turma, professor) {
+  const d = disciplinaPorId(turma.disciplina);
+  const e = EMENTAS[turma.disciplina];
+  const mods = d?.modulos || [];
+  const n = mods.length;
+  return {
+    tipo: "anual", status: "Pendente", periodo: ano(turma),
+    curso: ESCOLA.curso, professor: (professor || "").toUpperCase(), area: "GESTÃO & NEGÓCIO",
+    turma: turma.nome, aulasSemanais: turma.avaliacao?.aulasSemanais ? `${turma.avaliacao.aulasSemanais} aulas semanais` : "",
+    componente: (d?.nome || "").toUpperCase(),
+    objetivoGeral: d ? `Desenvolver nos estudantes competências técnicas, operacionais e comportamentais relacionadas a ${d.nome}, possibilitando a compreensão e a aplicação prática dos conteúdos na escrituração da empresa simulada de cada aluno, preparando-os para atuar de forma ética, responsável e alinhada às exigências legais e organizacionais do mercado de trabalho.` : "",
+    competenciasBncc: TEXTOS.competenciasBncc,
+    competenciasArea: (e?.habilidade || []).map((h) => (/[.!?]$/.test(h.trim()) ? h.trim() : `${h.trim()}.`)).join("\n"),
+    blocos: (n ? mods : [""]).map((m, i) => {
+      const t = n ? Math.min(3, Math.floor((i * 3) / n) + 1) : 1;
+      return { conceitos: m ? `${i + 1}. ${m}` : "", habilidades: "", objeto: "", t1: t === 1, t2: t === 2, t3: t === 3 };
+    }),
+    articulacao: TEXTOS.articulacao.replace("{disciplina}", d?.nome || "este componente"),
+    projetos: "",
+    metodologia: TEXTOS.metodologia,
+    observacoes: "",
+    avaliacao: TEXTOS.avaliacaoAnual,
+    referencias: referencias(e),
+    local: ESCOLA.municipio, dataDocumento: new Date().toLocaleDateString("sv-SE"),
+  };
+}
+
+// a sequência didática também pode herdar do Plano Anual (quando a disciplina é anual)
+export function anualComoBase(a) {
+  const blocos = a.blocos || [];
+  const juntar = (k) => blocos.map((b) => (b[k] || "").trim()).filter(Boolean).join("\n");
+  return {
+    tipo: "semestral", ementa: "", curso: a.curso, professor: a.professor, turma: a.turma, aulasSemanais: a.aulasSemanais, disciplina: a.componente,
+    objetoConhecimento: juntar("objeto") || a.objetivoGeral, habilidades: juntar("habilidades") || a.competenciasArea,
+    bases: juntar("conceitos"), metodologia: a.metodologia, adaptacoes: a.articulacao, referencias: a.referencias,
+  };
+}
+
 // planos salvos antes do modelo do CEDUP (04/10/2026) tinham outros campos (instrumentos em lista,
 // textos antigos): são convertidos para o modelo novo, mantendo só a identificação
 export function noModeloAtual(salvo, padrao) {
   if (!salvo) return padrao;
-  const atual = salvo.tipo === "semestral" ? "ementa" in salvo : "competenciaGeral" in salvo;
+  const atual = salvo.tipo === "anual" ? true : salvo.tipo === "semestral" ? "ementa" in salvo : "competenciaGeral" in salvo;
   if (atual) {
     const r = { ...padrao, ...salvo };
     for (const k of Object.keys(padrao)) if (typeof padrao[k] === "string" && typeof r[k] !== "string") r[k] = padrao[k];
@@ -119,6 +163,7 @@ export async function lerPlanos(turma) {
   const todos = s.docs.map((d) => ({ id: d.id, ...d.data() }));
   return {
     semestral: todos.find((p) => p.id === `semestral${sufixo(turma)}`) || null,
+    anual: todos.find((p) => p.id === `anual${sufixo(turma)}`) || null,
     mensais: todos.filter((p) => p.tipo === "mensal" && daDisciplina(turma, p)).sort((a, b) => a.mes.localeCompare(b.mes)),
   };
 }
@@ -128,7 +173,8 @@ export async function salvarPlano(turma, id, dados) {
   const suf = sufixo(turma);
   const idReal = suf && !id.endsWith(suf) ? `${id}${suf}` : id;
   await setDoc(doc(db, "turmas", turma.id, "planos", idReal), { ...resto, disciplina: turma.disciplina || null, atualizadoEm: serverTimestamp() });
-  auditar("Salvou plano", `${dados.tipo === "semestral" ? "Plano Semestral" : `Sequência didática ${nomeDoMes(dados.mes)}`} — ${turma.nome}`);
+  const nome = dados.tipo === "semestral" ? "Plano Semestral" : dados.tipo === "anual" ? "Plano Anual" : `Sequência didática ${nomeDoMes(dados.mes)}`;
+  auditar("Salvou plano", `${nome} — ${turma.nome}`);
 }
 
 export async function excluirPlano(turma, id) {
@@ -140,9 +186,93 @@ export async function excluirPlano(turma, id) {
 const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const negrito = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 const texto = (t) => String(t ?? "").split("\n").map((l) => l.trim()).filter(Boolean).map((l) => `<p>${negrito(l)}</p>`).join("") || "<p>&nbsp;</p>";
+const dataExtenso = (iso) => (iso ? `${iso.slice(8, 10)} de ${MESES[Number(iso.slice(5, 7)) - 1]} de ${iso.slice(0, 4)}` : "");
 const dataCurta = (iso) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(2, 4)}` : "");
 
+const ESTILO = `
+  /* margem zero: o navegador não imprime data, título e "about:blank" no topo e no rodapé;
+     as margens da folha vêm da moldura (página) abaixo, repetida em todas as folhas */
+  @page { size: A4 landscape; margin: 0; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table.moldura { width: 100%; border-collapse: collapse; table-layout: auto; }
+  table.moldura > thead > tr > td, table.moldura > tfoot > tr > td { border: 0; padding: 0; height: 11mm; }
+  table.moldura > tbody > tr > td { border: 0; padding: 0 14mm; }
+  @media screen { body { background: #888; } .folha { background: #fff; width: 297mm; margin: 0 auto; } }
+  * { box-sizing: border-box; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 11pt; color: #000; margin: 0; }
+  .cab { display: grid; grid-template-columns: 34mm 1fr 34mm; align-items: center; text-align: center; font-weight: bold; font-size: 11pt; line-height: 1.25; }
+  .cab .esq { display: flex; flex-direction: column; align-items: center; gap: 1mm; }
+  .cab .esq img.gov { width: 22mm; } .cab .esq img.band { width: 25mm; } .cab img.cedup { width: 32mm; }
+  .cab p { margin: 0; text-align: center; line-height: 1.25; } .cab .menor { font-size: 10pt; } .cab a { color: #00e; }
+  h1 { font-size: 11pt; text-align: center; margin: 4mm 0 0; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  th, td { border: 1px solid #000; padding: 1.6mm 2mm; vertical-align: top; text-align: left; }
+  th { background: #FBD4B4 !important; font-weight: bold; overflow-wrap: break-word; }
+  td p { margin: 0 0 1.4mm; text-align: justify; line-height: 1.5; } td p:last-child { margin-bottom: 0; }
+  td.datas p { text-align: left; }
+  .local { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; margin-top: 1mm; }
+  .rodape { font-family: "Times New Roman", serif; font-size: 9pt; margin-top: 2mm; }
+  table.anual { margin-top: 3mm; } table.anual + table.anual { margin-top: 0; border-top: 0; }
+  table.anual th.c { text-align: center; vertical-align: middle; } table.anual td.tri { text-align: center; vertical-align: middle; font-weight: bold; }
+  table.anual th.faixa { text-align: center; } table.anual td p { text-align: justify; } table.anual tr.bl td p { text-align: left; }
+  table.anual tr { page-break-inside: avoid; }
+`;
+
+const cabecalho = (raiz, comGov) => `<div class="cab">
+  <div class="esq">${comGov ? `<img class="gov" src="${raiz}/img/governo-sc.jpg" alt="">` : ""}<img class="band" src="${raiz}/img/bandeira-sc.jpg" alt=""></div>
+  <div>${ESCOLA.linhas.map((l) => `<p>${esc(l)}</p>`).join("")}<p class="menor">${esc(ESCOLA.endereco)}</p><p class="menor">Email: <a>${esc(ESCOLA.email)}</a>&nbsp; Fone: ${esc(ESCOLA.fone)}</p></div>
+  <div><img class="cedup" src="${raiz}/img/cedup-hermann-hering.jpg" alt=""></div>
+</div>`;
+
+function abrirImpressao(nomeArquivo, conteudo) {
+  const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(nomeArquivo.replace(/\//g, "."))}</title>
+<style>${ESTILO}</style></head><body><div class="folha"><table class="moldura"><thead><tr><td></td></tr></thead><tfoot><tr><td></td></tr></tfoot><tbody><tr><td>
+${conteudo}
+</td></tr></tbody></table></div>
+<script>window.onload = () => setTimeout(() => window.print(), 400);</script>
+</body></html>`;
+  const w = window.open("", "_blank");
+  if (!w) throw new Error("O navegador bloqueou a janela de impressão. Permita pop-ups para o CTC e tente de novo.");
+  w.document.open(); w.document.write(html); w.document.close();
+}
+
+// Planejamento Anual no formato do modelo do CEDUP
+function imprimirAnual(p) {
+  const raiz = window.location.origin;
+  const linha = (rotulo, conteudo) => `<tr><th>${rotulo}</th><td colspan="6">${conteudo}</td></tr>`;
+  const faixa = (rotulo, conteudo) => `<tr><th colspan="6" class="faixa">${rotulo}</th></tr><tr><td colspan="6">${conteudo}</td></tr>`;
+  const x = (v) => `<td class="tri">${v ? "X" : ""}</td>`;
+  const blocos = (p.blocos || []).filter((b) => b.conceitos || b.habilidades || b.objeto).map((b) =>
+    `<tr class="bl"><td colspan="2">${texto(b.conceitos)}</td><td>${texto(b.habilidades)}</td><td>${texto(b.objeto)}</td>${x(b.t1)}${x(b.t2)}${x(b.t3)}</tr>`).join("");
+  const conteudo = `${cabecalho(raiz, true)}
+<h1>PLANEJAMENTO ANUAL – ${esc(p.periodo)}<br>CURSO: ${esc(p.curso)}</h1>
+<table class="anual"><colgroup><col style="width:17%"><col style="width:13%"><col style="width:27%"><col style="width:28%"><col style="width:5%"><col style="width:5%"><col style="width:5%"></colgroup>
+  ${linha("Professor(a):", `<b>${esc(p.professor)}</b>`)}
+  ${linha("Área(s) do Conhecimento:", `<b>${esc(p.area)}</b>`)}
+  ${linha("Turma(s):", `<b>${esc(p.turma)}</b>`)}
+  ${linha("Nº aulas semanais:", `<b>${esc(p.aulasSemanais)}</b>`)}
+  ${linha("COMPONENTE CURRICULAR", `<b>${esc(p.componente)}</b>`)}
+  ${linha("OBJETIVO GERAL DO COMPONENTE", texto(p.objetivoGeral))}
+  ${linha("COMPETÊNCIAS GERAIS DA BNCC", texto(p.competenciasBncc))}
+  ${linha("COMPETÊNCIAS ESPECÍFICAS DA ÁREA", texto(p.competenciasArea))}
+  <tr><th colspan="2" rowspan="2" class="c">CONCEITOS ESTRUTURANTES DA ÁREA</th><th rowspan="2" class="c">HABILIDADES</th><th rowspan="2" class="c">OBJETO DE CONHECIMENTO</th><th colspan="3" class="c">TRIMESTRE</th></tr>
+  <tr><th class="c">1º</th><th class="c">2º</th><th class="c">3º</th></tr>
+  ${blocos}
+</table>
+<table class="anual"><colgroup><col></colgroup>
+  ${faixa("PLANO DE ARTICULAÇÃO COM SEGUNDOS PROFESSORES, ADAPTAÇÕES/ADEQUAÇÕES CURRICULARES", texto(p.articulacao))}
+  ${p.projetos?.trim() ? faixa("PROJETOS INTEGRADORES", texto(p.projetos)) : ""}
+  ${faixa("METODOLOGIA", texto(p.metodologia))}
+  ${p.observacoes?.trim() ? faixa("OBSERVAÇÕES GERAIS", texto(p.observacoes)) : ""}
+  ${faixa("AVALIAÇÃO", texto(p.avaliacao))}
+  ${faixa("REFERÊNCIAS BIBLIOGRÁFICAS", texto(p.referencias))}
+</table>
+<p class="local">${esc(p.local)}, ${esc(dataExtenso(p.dataDocumento))}.</p>`;
+  abrirImpressao(`Plano Anual ${p.periodo} - ${p.componente} - ${p.turma}`, conteudo);
+}
+
 export function imprimirPlano(p) {
+  if (p.tipo === "anual") return imprimirAnual(p);
   const semestral = p.tipo === "semestral";
   const raiz = window.location.origin;
   const linha = (rotulo, conteudo) => `<tr><th>${rotulo}</th><td colspan="3">${conteudo}</td></tr>`;
@@ -183,43 +313,8 @@ export function imprimirPlano(p) {
   const nomeArquivo = semestral
     ? `Plano Semestral ${p.periodo} - ${p.disciplina} - ${p.turma}`
     : `SD - ${p.componente} - ${dataBR(p.inicio)} a ${dataBR(p.fim)}`;
-  const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(nomeArquivo.replace(/\//g, "."))}</title>
-<style>
-  /* margem zero: o navegador não imprime data, título e "about:blank" no topo e no rodapé;
-     as margens da folha vêm da moldura (página) abaixo, repetida em todas as folhas */
-  @page { size: A4 landscape; margin: 0; }
-  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  table.moldura { width: 100%; border-collapse: collapse; table-layout: auto; }
-  table.moldura > thead > tr > td, table.moldura > tfoot > tr > td { border: 0; padding: 0; height: 11mm; }
-  table.moldura > tbody > tr > td { border: 0; padding: 0 14mm; }
-  @media screen { body { background: #888; } .folha { background: #fff; width: 297mm; margin: 0 auto; } }
-  * { box-sizing: border-box; }
-  body { font-family: "Times New Roman", Times, serif; font-size: 11pt; color: #000; margin: 0; }
-  .cab { display: grid; grid-template-columns: 34mm 1fr 34mm; align-items: center; text-align: center; font-weight: bold; font-size: 11pt; line-height: 1.25; }
-  .cab .esq { display: flex; flex-direction: column; align-items: center; gap: 1mm; }
-  .cab .esq img.gov { width: 22mm; } .cab .esq img.band { width: 25mm; } .cab img.cedup { width: 32mm; }
-  .cab p { margin: 0; text-align: center; line-height: 1.25; } .cab .menor { font-size: 10pt; } .cab a { color: #00e; }
-  h1 { font-size: 11pt; text-align: center; margin: 4mm 0 0; }
-  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  th, td { border: 1px solid #000; padding: 1.6mm 2mm; vertical-align: top; text-align: left; }
-  th { background: #FBD4B4 !important; font-weight: bold; overflow-wrap: break-word; }
-  td p { margin: 0 0 1.4mm; text-align: justify; line-height: 1.5; } td p:last-child { margin-bottom: 0; }
-  td.datas p { text-align: left; }
-  .local { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; margin-top: 1mm; }
-  .rodape { font-family: "Times New Roman", serif; font-size: 9pt; margin-top: 2mm; }
-</style></head><body><div class="folha"><table class="moldura"><thead><tr><td></td></tr></thead><tfoot><tr><td></td></tr></tfoot><tbody><tr><td>
-<div class="cab">
-  <div class="esq">${semestral ? "" : `<img class="gov" src="${raiz}/img/governo-sc.jpg" alt="">`}<img class="band" src="${raiz}/img/bandeira-sc.jpg" alt=""></div>
-  <div>${ESCOLA.linhas.map((l) => `<p>${esc(l)}</p>`).join("")}<p class="menor">${esc(ESCOLA.endereco)}</p><p class="menor">Email: <a>${esc(ESCOLA.email)}</a>&nbsp; Fone: ${esc(ESCOLA.fone)}</p></div>
-  <div><img class="cedup" src="${raiz}/img/cedup-hermann-hering.jpg" alt=""></div>
-</div>
+  abrirImpressao(nomeArquivo, `${cabecalho(raiz, !semestral)}
 <h1>${titulo}</h1>
 <table><colgroup><col style="width:20%"><col style="width:46%"><col style="width:12%"><col style="width:22%"></colgroup>${corpo}</table>
-${semestral ? `<p class="local">${esc(p.local)}, ${esc(dataBR(p.dataDocumento))}.</p>` : `<p class="rodape">${negrito(TEXTOS.rodapeSequencia)}</p>`}
-</td></tr></tbody></table></div>
-<script>window.onload = () => setTimeout(() => window.print(), 400);</script>
-</body></html>`;
-  const w = window.open("", "_blank");
-  if (!w) throw new Error("O navegador bloqueou a janela de impressão. Permita pop-ups para o CTC e tente de novo.");
-  w.document.open(); w.document.write(html); w.document.close();
+${semestral ? `<p class="local">${esc(p.local)}, ${esc(dataBR(p.dataDocumento))}.</p>` : `<p class="rodape">${negrito(TEXTOS.rodapeSequencia)}</p>`}`);
 }

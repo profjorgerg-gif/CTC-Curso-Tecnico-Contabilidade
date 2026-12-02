@@ -20,7 +20,7 @@ const FASES = [
       { destino: "turmas", nome: "Turmas e matrículas", texto: "Criar a turma e colar a lista \"Nome, matrícula\" dos alunos." },
       { destino: "sec:parametros", nome: "Parâmetros da turma", texto: "Fixar o que vale para todos (ex.: PEPS), o nível de ajuda e os tributos nas operações." },
       { destino: "banco/questoes", nome: "Banco de questões", texto: "Conferir se os bancos dos módulos estão importados (o administrador importa)." },
-      { destino: "guia/semestral", nome: "Planos da SED/SC", texto: "Plano Semestral e Sequência Didática, já preenchidos com a ementa." },
+      { destino: "guia/semestral", nome: "Planos da SED/SC", texto: "Plano Semestral, Plano Anual e Sequência Didática, já preenchidos com a ementa." },
       { destino: "teste", nome: "Ver como aluno", texto: "Percorrer a trilha com a conta de teste antes da primeira aula." },
     ],
   },
