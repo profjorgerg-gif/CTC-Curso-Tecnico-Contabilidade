@@ -36,7 +36,15 @@ export default function VideoAulas({ disciplina, chave, titulo = "Vídeo-aulas",
   };
   const excluir = (v) => { if (window.confirm(`Excluir o vídeo "${v.titulo}"? (o vídeo continua no YouTube/Drive; sai só do CTC)`)) gravar(lista.filter((x) => x.id !== v.id), `excluiu "${v.titulo}" (módulo ${chave})`); };
 
-  if (!lista.length && !admin) return null;
+  // o espaço aparece sempre, mesmo vazio, para professor e aluno saberem onde os vídeos vão ficar
+  if (!lista.length && !admin) {
+    return (
+      <section className="cartao" aria-label={titulo}>
+        <h2 style={{ margin: 0 }}>▶ {titulo}</h2>
+        <p className="suave pequeno" style={{ margin: 0 }}>Ainda não há vídeo-aulas aqui. Quando forem publicadas, aparecem neste espaço.</p>
+      </section>
+    );
+  }
   return (
     <section className="cartao" aria-label={titulo}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
