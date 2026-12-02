@@ -602,6 +602,20 @@
       "item": "Matemática Financeira na trilha (etapa 12) e Precificação renomeada para Formação e Gestão de Preço (FGP)",
       "quem": "Claude",
       "feito": true
+    },
+    {
+      "id": "videoaulas",
+      "fase": "Disciplinas",
+      "item": "Espaço de vídeo-aulas por disciplina e módulo (YouTube/Google Drive; só o administrador cadastra)",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "regras-videoaulas",
+      "fase": "Disciplinas",
+      "item": "Fazer backup e colar no Console as regras do Firestore de 02/12/2026 (vídeo-aulas)",
+      "quem": "Professor",
+      "feito": false
     }
   ]
 }
