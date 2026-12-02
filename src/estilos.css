@@ -54,7 +54,7 @@ a { color: var(--destaque); }
   border-top: 4px solid var(--verde);
 }
 .marca { display: flex; align-items: center; gap: 10px; }
-.marca-simbolo { width: 30px; height: 30px; flex: none; }
+.marca-simbolo { width: 38px; height: 38px; flex: none; }
 .marca strong { font-family: var(--mono); font-size: 22px; color: var(--destaque); }
 .pagina { min-height: 100vh; display: flex; flex-direction: column; }
 .corpo { flex: 1; display: flex; flex-wrap: wrap; align-items: stretch; }
@@ -165,13 +165,9 @@ tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
   padding: clamp(18px, 4.5vh, 48px) clamp(24px, 5vw, 72px); display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 3vh, 28px);
 }
 .login-marca { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 32px); }
-.login-simbolo { height: clamp(96px, 20vh, 170px); width: auto; flex: none; }
+.login-simbolo { height: clamp(110px, 22vh, 190px); width: auto; flex: none; }
 .login-titulo { display: flex; flex-direction: column; gap: 4px; }
-.login-monograma {
-  font-family: var(--mono); font-weight: 600; color: var(--destaque);
-  font-size: clamp(52px, min(9vw, 12vh), 128px); line-height: 0.9; letter-spacing: -0.04em;
-}
-.login-titulo h1 { font-size: clamp(18px, min(2vw, 3.2vh), 26px); margin: 0; }
+.login-titulo h1 { font-size: clamp(22px, min(2.6vw, 4vh), 34px); margin: 0; }
 .login-titulo p { color: var(--tinta-media); font-size: clamp(14px, 2vh, 16px); margin-top: 4px; }
 .login-trilha { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .login-trilha li { display: flex; align-items: center; gap: 16px; padding: clamp(2px, 0.7vh, 7px) 0; font-size: clamp(14px, 2.1vh, 16px); }

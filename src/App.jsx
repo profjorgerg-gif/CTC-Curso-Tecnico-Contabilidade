@@ -228,8 +228,7 @@ export default function App() {
     <>
       <header className="topo">
         <div className="marca">
-          <Simbolo className="marca-simbolo" />
-          <strong>CTC</strong>
+          <Simbolo className="marca-simbolo" titulo="CTC" />
           <span className="suave">Conhecimento Técnico na Prática</span>
         </div>
         <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
