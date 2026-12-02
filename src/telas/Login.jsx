@@ -10,6 +10,13 @@ function saiuPorInatividade() {
 }
 
 // Tela de entrada (opção 7 — Monograma + Trilha, aprovado em 04/10/2026; desde 02/12/2026 com o escudo C·T·C no lugar do caduceu)
+// os três pilares do nome (aprovados em 02/12/2026)
+export const PILARES = [
+  ["C", "Conhecimento", "o saber", "conceitos, regras, a teoria."],
+  ["T", "Técnica", "o saber fazer", "o procedimento, o passo a passo."],
+  ["C", "Competência", "o saber agir", "juntar conhecimento e técnica para resolver uma situação real."],
+];
+
 export default function Login() {
   const [erro, setErro] = useState("");
   const [inativo] = useState(saiuPorInatividade);
@@ -35,6 +42,12 @@ export default function Login() {
             <p>Plataforma didática dos cursos técnicos de Gestão e Negócios: teoria, prática e avaliação na mesma empresa.</p>
           </div>
         </div>
+
+        <ul className="login-pilares" aria-label="O que significa CTC">
+          {PILARES.map(([l, nome, saber, texto]) => (
+            <li key={l}><span className="login-pilar-letra">{l}</span><div><strong>{nome}</strong> <em>{saber}</em><span>{texto}</span></div></li>
+          ))}
+        </ul>
 
         <ol className="login-trilha">
           {DISCIPLINAS.map((d) => (
