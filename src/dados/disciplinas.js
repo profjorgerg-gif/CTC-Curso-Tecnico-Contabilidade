@@ -3,9 +3,10 @@
 // "extra": não entram sozinhas no "Curso completo"; a turma as marca uma a uma).
 // Módulos revisados em 03/10/2026 a partir da comparação com as ementas oficiais
 // (sugestões aprovadas pelo professor). O conteúdo de cada módulo entra nas próximas fases.
+// "ch" = carga horária da matriz do PPC (sugestão no certificado; o professor ajusta).
 export const DISCIPLINAS = [
   {
-    id: "cb", etapa: 1, sigla: "CB", nome: "Contabilidade Básica",
+    id: "cb", ch: 64, etapa: 1, sigla: "CB", nome: "Contabilidade Básica",
     origem: "SECCHH — Sistema de Escrituração Contábil",
     usa: ["Plano de Contas", "Débito/Crédito"],
     modulos: [
@@ -25,7 +26,7 @@ export const DISCIPLINAS = [
     ],
   },
   {
-    id: "rh", etapa: 2, sigla: "RH", nome: "Recursos Humanos",
+    id: "rh", ch: 64, etapa: 2, sigla: "RH", nome: "Recursos Humanos",
     origem: "Nova — base na ementa oficial",
     usa: ["INSS", "IRRF", "Folha"],
     modulos: [
@@ -39,13 +40,13 @@ export const DISCIPLINAS = [
     ],
   },
   {
-    id: "admf", etapa: 3, sigla: "ADMF", nome: "Administração Financeira",
+    id: "admf", ch: 32, etapa: 3, sigla: "ADMF", nome: "Administração Financeira",
     origem: "Plataforma Administração Financeira (aguardando os arquivos)",
     usa: [],
     modulos: [],
   },
   {
-    id: "ct", etapa: 4, sigla: "CT", nome: "Contabilidade Tributária",
+    id: "ct", ch: 64, etapa: 4, sigla: "CT", nome: "Contabilidade Tributária",
     origem: "Nova — base na ementa oficial e no motor fiscal do Simulador de NF",
     usa: ["CFOP", "NCM", "IBS/CBS"],
     modulos: [
@@ -59,7 +60,7 @@ export const DISCIPLINAS = [
     ],
   },
   {
-    id: "ci", etapa: 5, sigla: "CI", nome: "Contabilidade Intermediária",
+    id: "ci", ch: 64, etapa: 5, sigla: "CI", nome: "Contabilidade Intermediária",
     origem: "Projeto CI + Unidade II",
     usa: ["Plano de Contas", "CFOP", "NCM"],
     modulos: [
@@ -73,7 +74,7 @@ export const DISCIPLINAS = [
     ],
   },
   {
-    id: "ca", etapa: 6, sigla: "CA", nome: "Contabilidade Avançada",
+    id: "ca", ch: 32, etapa: 6, sigla: "CA", nome: "Contabilidade Avançada",
     origem: "Plataforma CA (versão publicada)",
     usa: ["Plano de Contas"],
     modulos: [
@@ -85,7 +86,7 @@ export const DISCIPLINAS = [
     ],
   },
   {
-    id: "agb", etapa: 7, sigla: "AGB", nome: "Análise Gerencial de Balanço",
+    id: "agb", ch: 32, etapa: 7, sigla: "AGB", nome: "Análise Gerencial de Balanço",
     origem: "Nova — usa a DRE e o Balanço que o aluno já montou",
     usa: ["Plano de Contas"],
     modulos: [

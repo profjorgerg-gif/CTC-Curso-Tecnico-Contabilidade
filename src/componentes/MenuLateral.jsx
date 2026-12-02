@@ -7,7 +7,7 @@ import { aguardandoMim, listarChamados } from "../lib/suporte";
 
 export const GRUPOS = [
   { itens: ["inicio"] },
-  { rotulo: "hoje", itens: ["turmas", "dashboard", "suporte"] },
+  { rotulo: "hoje", itens: ["turmas", "dashboard", "certificacao", "suporte"] },
   { rotulo: "preparar e consultar", itens: ["disciplinas", "guia", "banco"] },
   { id: "ferramentas", rotulo: "ferramentas", recolhivel: true, itens: ["backup", "teste"] },
   { id: "administracao", rotulo: "administração", recolhivel: true, itens: ["auditoria", "autorizados", "checklist"] },

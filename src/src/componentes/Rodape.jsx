@@ -3,7 +3,7 @@ export default function Rodape() {
   return (
     <footer className="rodape">
       <strong>© 2026 JLC. Todos os direitos reservados.</strong>
-      <span>Plataforma didática desenvolvida para utilização em Curso Técnico em Contabilidade.</span>
+      <span>CTC — Conhecimento Técnico na Prática · plataforma didática para cursos técnicos de Gestão e Negócios.</span>
     </footer>
   );
 }

@@ -31,8 +31,8 @@ export default function Login() {
           <Caduceu className="login-caduceu" />
           <div className="login-titulo">
             <span className="login-monograma">CTC</span>
-            <h1>Curso Técnico em Contabilidade</h1>
-            <p>Plataforma didática do curso: teoria, prática e avaliação na mesma empresa.</p>
+            <h1>Conhecimento Técnico na Prática</h1>
+            <p>Plataforma didática dos cursos técnicos de Gestão e Negócios: teoria, prática e avaliação na mesma empresa.</p>
           </div>
         </div>
 
