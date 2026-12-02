@@ -5,11 +5,10 @@ export const ATUALIZADO_EM = "15/11/2026";
 
 export const MANUAL_PROFESSOR = [
   { id: "ctc", titulo: "O que é o CTC", passos: [
-    "CTC — Conhecimento, Técnica e Competência: aprendizado na prática. São três etapas, uma levando à outra.",
-    "Conhecimento é o saber: conceitos, regras, a teoria. Ex.: saber o que é o INSS e como funciona a tabela.",
-    "Técnica é o saber fazer: o procedimento, o passo a passo. Ex.: calcular o INSS de um salário.",
-    "Competência é o saber agir: juntar o conhecimento e a técnica para resolver uma situação real, com autonomia e responsabilidade. Ex.: fechar a folha de uma empresa, conferir e corrigir.",
-  ], dica: "No CTC, cada aluno aprende (conhecimento), pratica (técnica) e resolve (competência) na sua própria empresa simulada." },
+    "Conhecimento é o saber: conceitos, regras, a teoria.",
+    "Técnica é o saber fazer: o procedimento, o passo a passo.",
+    "Competência é o saber agir: juntar o conhecimento e a técnica para resolver uma situação real, com autonomia e responsabilidade.",
+  ] },
   { id: "entrada", titulo: "Entrar no CTC", passos: [
     "Acesse ctccontabil.com.br e clique em \"Entrar com o Google\", usando a conta cadastrada pelo administrador.",
     "No primeiro acesso, crie a sua senha do CTC. Nas próximas entradas, digite essa senha depois de escolher a conta Google.",
@@ -139,11 +138,10 @@ export const MANUAL_PROFESSOR = [
 
 export const MANUAL_ALUNO = [
   { id: "ctc", titulo: "O que é o CTC", passos: [
-    "CTC — Conhecimento, Técnica e Competência: aprendizado na prática. São três etapas, uma levando à outra.",
-    "Conhecimento é o saber: conceitos, regras, a teoria. Ex.: saber o que é o INSS e como funciona a tabela.",
-    "Técnica é o saber fazer: o procedimento, o passo a passo. Ex.: calcular o INSS de um salário.",
-    "Competência é o saber agir: juntar o conhecimento e a técnica para resolver uma situação real, com autonomia e responsabilidade. Ex.: fechar a folha de uma empresa, conferir e corrigir.",
-  ], dica: "No CTC, cada aluno aprende (conhecimento), pratica (técnica) e resolve (competência) na sua própria empresa simulada." },
+    "Conhecimento é o saber: conceitos, regras, a teoria.",
+    "Técnica é o saber fazer: o procedimento, o passo a passo.",
+    "Competência é o saber agir: juntar o conhecimento e a técnica para resolver uma situação real, com autonomia e responsabilidade.",
+  ] },
   { id: "entrada", titulo: "Primeiro acesso e entrada", passos: [
     "Acesse ctccontabil.com.br e entre com a sua conta Google.",
     "No primeiro acesso, digite a sua matrícula: ela fica ligada à sua conta. Nas próximas entradas, confirme a matrícula.",

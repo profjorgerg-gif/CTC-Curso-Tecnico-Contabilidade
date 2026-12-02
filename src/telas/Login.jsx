@@ -14,7 +14,7 @@ function saiuPorInatividade() {
 export const PILARES = [
   ["C", "Conhecimento", "o saber", "conceitos, regras, a teoria."],
   ["T", "Técnica", "o saber fazer", "o procedimento, o passo a passo."],
-  ["C", "Competência", "o saber agir", "juntar conhecimento e técnica para resolver uma situação real."],
+  ["C", "Competência", "o saber agir", "juntar o conhecimento e a técnica para resolver uma situação real, com autonomia e responsabilidade."],
 ];
 
 export default function Login() {
@@ -45,7 +45,7 @@ export default function Login() {
 
         <ul className="login-pilares" aria-label="O que significa CTC">
           {PILARES.map(([l, nome, saber, texto]) => (
-            <li key={l}><span className="login-pilar-letra">{l}</span><div><strong>{nome}</strong> <em>{saber}</em><span>{texto}</span></div></li>
+            <li key={nome}><span className="login-pilar-letra">{l}</span><div><strong>{nome}</strong> é <em>{saber}</em>: {texto}</div></li>
           ))}
         </ul>
 
