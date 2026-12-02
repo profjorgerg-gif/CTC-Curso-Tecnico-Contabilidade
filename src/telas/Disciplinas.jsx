@@ -16,6 +16,8 @@ import { estudado, marcarEstudado, passoDo, situacaoDoAluno } from "../lib/trilh
 import { somenteLeitura } from "../lib/visualizacao";
 import { registrarProgresso } from "../lib/progresso";
 import { idEmpresa } from "../lib/empresas";
+import VideoAulas from "../componentes/VideoAulas";
+import { GERAL, chaveModulo, lerVideos } from "../lib/videoaulas";
 
 // Ementa oficial do componente curricular (texto literal do documento da SED/SC)
 function Ementa({ e }) {
@@ -65,6 +67,15 @@ export default function Disciplinas({ sessao, papel, ir, rota }) {
     situacaoDoAluno(turmaDaDisc, sessao.perfil?.matricula, plano, atual.id, atual.modulos.length).then(setSituacao).catch(() => setSituacao(null));
   }, [turmaDaDisc?.id, !!plano, rota[1]]);
 
+  // vídeo-aulas da disciplina (todas as turmas veem os mesmos; só o administrador cadastra)
+  const admin = papel === "admin";
+  const [videos, setVideos] = useState({});
+  useEffect(() => {
+    setVideos({});
+    if (atual) lerVideos(atual.id).then(setVideos).catch(() => setVideos({}));
+  }, [atual?.id]);
+  const nVideos = (n) => (videos[chaveModulo(n)] || []).length;
+
   // módulo aberto: teoria (rota disciplinas/{id}/m01)
   const nModulo = atual && /^m\d+$/.test(rota[1] || "") ? Number(rota[1].slice(1)) : null;
   const teoria = nModulo ? teoriaDo(atual.id, nModulo) : null;
@@ -77,9 +88,25 @@ export default function Disciplinas({ sessao, papel, ir, rota }) {
           <h1>{teoria.titulo}</h1>
           <p className="suave">{teoria.resumo}</p>
         </div>
+        <VideoAulas key={`${atual.id}-${nModulo}`} disciplina={atual} chave={chaveModulo(nModulo)} todos={videos} aoMudar={setVideos} admin={admin} />
         <Teoria teoria={teoria} />
         {praticasDo(atual.id, nModulo).map((ex) => (ex.tipo === "balanco-sucessivo" ? <BalancoSucessivo key={ex.id} ex={ex} /> : ex.tipo === "razonetes" ? <Razonetes key={ex.id} ex={ex} /> : ex.tipo === "ficha-estoque" ? <FichaEstoque key={ex.id} ex={ex} /> : ex.tipo === "balancete" ? <BalanceteExercicio key={ex.id} ex={ex} /> : ex.tipo === "montar-dre" ? <MontarDreExercicio key={ex.id} ex={ex} /> : ex.tipo === "montar-linhas" ? <MontarLinhasExercicio key={ex.id} ex={ex} /> : null))}
         <ProximoPasso disciplina={atual} n={nModulo} papel={papel} ir={ir} empresaId={turmaDaDisc && sessao.perfil?.matricula ? idEmpresa(turmaDaDisc, sessao.perfil.matricula) : null} />
+      </>
+    );
+  }
+
+  // módulo ainda sem teoria, mas com vídeos (ou o administrador cadastrando)
+  if (atual && nModulo && !teoria && (nVideos(nModulo) > 0 || admin) && (papel !== "aluno" || minhas.has(atual.id))) {
+    return (
+      <>
+        <button className="botao secundario pequeno" style={{ alignSelf: "flex-start" }} onClick={() => ir("disciplinas", atual.id)}>← {atual.nome}</button>
+        <div>
+          <span className="mono pequeno suave">{atual.sigla} · MÓDULO {chaveModulo(nModulo)}</span>
+          <h1>{atual.modulos[nModulo - 1] || `Módulo ${chaveModulo(nModulo)}`}</h1>
+          <p className="suave">O texto deste módulo ainda está em preparação; por enquanto, as vídeo-aulas.</p>
+        </div>
+        <VideoAulas key={`${atual.id}-${nModulo}`} disciplina={atual} chave={chaveModulo(nModulo)} todos={videos} aoMudar={setVideos} admin={admin} />
       </>
     );
   }
@@ -94,6 +121,7 @@ export default function Disciplinas({ sessao, papel, ir, rota }) {
           <h1>{atual.nome}</h1>
         </div>
         {EMENTAS[atual.id] && <Ementa e={EMENTAS[atual.id]} />}
+        <VideoAulas key={`${atual.id}-geral`} disciplina={atual} chave={GERAL} titulo="Vídeos gerais da disciplina" todos={videos} aoMudar={setVideos} admin={admin} />
         <section className="cartao sem-padding">
           <div className="cartao-topo"><h2>Módulos</h2></div>
           {atual.modulos.length === 0 && <p className="suave" style={{ padding: 18 }}>Módulos ainda não definidos — aguardando a ementa.</p>}
@@ -105,9 +133,17 @@ export default function Disciplinas({ sessao, papel, ir, rota }) {
                   <span className="mono" style={{ color: "var(--destaque)", fontWeight: 600, minWidth: 28 }}>{String(i + 1).padStart(2, "0")}</span>
                   <span style={{ flex: 1, display: "flex", flexDirection: "column", gap: 4 }}>
                     {m}
-                    {tem && situacao?.[i + 1] && <SeloTrilha s={situacao[i + 1]} />}
+                    {(tem && situacao?.[i + 1]) || nVideos(i + 1) > 0 ? (
+                      <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                        {tem && situacao?.[i + 1] && <SeloTrilha s={situacao[i + 1]} />}
+                        {nVideos(i + 1) > 0 && <span className="selo azul">▶ Vídeo-aulas ({nVideos(i + 1)})</span>}
+                      </span>
+                    ) : null}
                   </span>
-                  {tem ? <button className="botao pequeno" onClick={() => ir("disciplinas", atual.id, `m${String(i + 1).padStart(2, "0")}`)}>Estudar</button> : <span className="selo cinza">Em preparação</span>}
+                  {tem ? <button className="botao pequeno" onClick={() => ir("disciplinas", atual.id, `m${chaveModulo(i + 1)}`)}>Estudar</button>
+                    : nVideos(i + 1) > 0 ? <button className="botao pequeno" onClick={() => ir("disciplinas", atual.id, `m${chaveModulo(i + 1)}`)}>▶ Assistir</button>
+                    : admin ? <span style={{ display: "flex", gap: 6, alignItems: "center" }}><span className="selo cinza">Em preparação</span><button className="botao secundario pequeno" onClick={() => ir("disciplinas", atual.id, `m${chaveModulo(i + 1)}`)}>+ Vídeos</button></span>
+                    : <span className="selo cinza">Em preparação</span>}
                 </li>
               );
             })}

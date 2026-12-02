@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // ============================================================================
-// CTC — Regras de segurança do Firestore — versão de 15/11/2026
+// CTC — Regras de segurança do Firestore — versão de 02/12/2026 (vídeo-aulas)
 // (Fase 1 + Backup + Suporte numerado + Auditoria + Empresas + Confirmação de acesso + Escrituração +
 //  Parametrização + Listas + Conta de teste + Lixeira + Devolução de tarefa + Turma com várias
 //  disciplinas e professor responsável por disciplina)
@@ -213,6 +213,13 @@ service cloud.firestore {
     match /config/{docId} {
       allow read: if confirmado();
       allow write: if souProfessor() && (docId == 'planoContas' || souAdmin());
+    }
+
+    // vídeo-aulas por disciplina e módulo (02/12/2026): só títulos e links do YouTube/Drive;
+    // todos os usuários confirmados assistem, só o administrador cadastra
+    match /videoaulas/{disciplinaId} {
+      allow read: if confirmado();
+      allow write: if souAdmin();
     }
 
     // histórico de alterações: ninguém altera nem apaga um registro
