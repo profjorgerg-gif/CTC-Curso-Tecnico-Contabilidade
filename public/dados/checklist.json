@@ -571,7 +571,7 @@
     {
       "id": "nd-ppc",
       "fase": "Disciplinas dos novos cursos 2027 (02/12/2026)",
-      "item": "Enviar os PPCs dos novos cursos (ementas de LOG, ADM, GEAM e PREC) para montar ementas e módulos",
+      "item": "Enviar os PPCs dos novos cursos (ementas de LOG, ADM, GEAM e FGP) para montar ementas e módulos",
       "quem": "Professor",
       "feito": false
     },
@@ -593,6 +593,13 @@
       "id": "nome-plataforma",
       "fase": "Identidade",
       "item": "Nome da plataforma: CTC — Conhecimento Técnico na Prática (sem vínculo com escola/Estado fora dos planos)",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "disc-mf",
+      "fase": "Trilha",
+      "item": "Matemática Financeira na trilha (etapa 12) e Precificação renomeada para Formação e Gestão de Preço (FGP)",
       "quem": "Claude",
       "feito": true
     }

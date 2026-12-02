@@ -119,8 +119,14 @@ export const DISCIPLINAS = [
     modulos: [],
   },
   {
-    id: "prec", etapa: 11, sigla: "PREC", nome: "Precificação", extra: true,
+    id: "prec", etapa: 11, sigla: "FGP", nome: "Formação e Gestão de Preço", extra: true, // antes "Precificação" (nome da matriz do Técnico em Marketing, 02/12/2026)
     origem: "Novos cursos 2027 — Técnico em Marketing: Formação e Gestão de Preço (módulo 1, 32 h)",
+    usa: [],
+    modulos: [],
+  },
+  {
+    id: "mf", ch: 32, etapa: 12, sigla: "MF", nome: "Matemática Financeira", extra: true,
+    origem: "Técnico em Contabilidade (módulo 1, 32 h) e Técnico em Recursos Humanos (módulo 1, 64 h) — incluída em 02/12/2026",
     usa: [],
     modulos: [],
   },
