@@ -17,6 +17,7 @@ import { somenteLeitura } from "../lib/visualizacao";
 import { registrarProgresso } from "../lib/progresso";
 import { idEmpresa } from "../lib/empresas";
 import VideoAulas from "../componentes/VideoAulas";
+import { ComoMinistrar } from "../componentes/Tutoriais";
 import { GERAL, chaveModulo, lerVideos } from "../lib/videoaulas";
 
 // Ementa oficial do componente curricular (texto literal do documento da SED/SC)
@@ -88,6 +89,7 @@ export default function Disciplinas({ sessao, papel, ir, rota }) {
           <h1>{teoria.titulo}</h1>
           <p className="suave">{teoria.resumo}</p>
         </div>
+        {papel !== "aluno" && <ComoMinistrar disciplina={atual} n={nModulo} titulo={atual.modulos[nModulo - 1]} />}
         <VideoAulas key={`${atual.id}-${nModulo}`} disciplina={atual} chave={chaveModulo(nModulo)} todos={videos} aoMudar={setVideos} admin={admin} />
         <Teoria teoria={teoria} />
         {praticasDo(atual.id, nModulo).map((ex) => (ex.tipo === "balanco-sucessivo" ? <BalancoSucessivo key={ex.id} ex={ex} /> : ex.tipo === "razonetes" ? <Razonetes key={ex.id} ex={ex} /> : ex.tipo === "ficha-estoque" ? <FichaEstoque key={ex.id} ex={ex} /> : ex.tipo === "balancete" ? <BalanceteExercicio key={ex.id} ex={ex} /> : ex.tipo === "montar-dre" ? <MontarDreExercicio key={ex.id} ex={ex} /> : ex.tipo === "montar-linhas" ? <MontarLinhasExercicio key={ex.id} ex={ex} /> : null))}

@@ -1,0 +1,128 @@
+// PROTÓTIPO (04/12/2026) — tutoriais em vídeo: botão "▶ Tutorial", player em janela e central de tutoriais.
+import { useState } from "react";
+import { MANUAL_ALUNO, MANUAL_PROFESSOR } from "../dados/manuais";
+import { tutoriaisDe } from "../dados/tutoriais";
+
+const secaoDoManual = (t) => (t.papel === "aluno" ? MANUAL_ALUNO : MANUAL_PROFESSOR).find((s) => s.id === t.manual);
+
+export function PlayerTutorial({ tutorial, aoFechar }) {
+  const s = secaoDoManual(tutorial);
+  return (
+    <div className="tut-fundo" role="dialog" aria-modal="true" aria-label={tutorial.titulo} onClick={aoFechar}>
+      <div className="tut-janela" onClick={(e) => e.stopPropagation()}>
+        <div className="tut-topo">
+          <div><span className="mono pequeno suave">TUTORIAL · {tutorial.duracao}</span><h2 style={{ margin: 0 }}>{tutorial.titulo}</h2></div>
+          <button className="botao secundario pequeno" onClick={aoFechar}>Fechar ✕</button>
+        </div>
+        {tutorial.arquivo ? (
+          <video className="tut-video" src={`/tutoriais/${tutorial.arquivo}`} controls autoPlay />
+        ) : (
+          <div className="tut-video tut-producao">
+            <span className="tut-play">▶</span>
+            <strong>Vídeo em produção</strong>
+            <span className="pequeno">Gravado pelo robô na tela do CTC, com narração da voz de IA. Enquanto isso, o roteiro está abaixo.</span>
+          </div>
+        )}
+        {s && (
+          <div>
+            <h3 className="pequeno" style={{ margin: "0 0 6px", color: "var(--destaque)" }}>Roteiro do vídeo (do manual)</h3>
+            <ol style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 4 }}>{s.passos.map((p) => <li key={p} className="pequeno">{p}</li>)}</ol>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function BotaoTutorial({ tutorial, rotulo = "▶ Tutorial", className = "botao secundario pequeno" }) {
+  const [aberto, setAberto] = useState(false);
+  if (!tutorial) return null;
+  return (
+    <>
+      <button type="button" className={`${className} botao-tutorial`} title={`Tutorial em vídeo: ${tutorial.titulo}`} onClick={() => setAberto(true)}>{rotulo}</button>
+      {aberto && <PlayerTutorial tutorial={tutorial} aoFechar={() => setAberto(false)} />}
+    </>
+  );
+}
+
+// "Comece aqui" no Início
+export function ComeceAqui({ papel }) {
+  const lista = tutoriaisDe(papel).filter((t) => t.grupo === "Comece aqui");
+  const [aberto, setAberto] = useState(null);
+  return (
+    <section className="cartao tut-comece">
+      <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
+        <span className="tut-play grande">▶</span>
+        <div style={{ flex: "1 1 300px" }}>
+          <h2 style={{ margin: 0 }}>Comece aqui</h2>
+          <p className="suave pequeno" style={{ margin: "4px 0 0" }}>{papel === "aluno" ? "Assista antes da primeira aula: como o CTC funciona e como entrar." : "O CTC do professor em poucos minutos: o que fazer, em que ordem e onde."}</p>
+        </div>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          {lista.map((t) => <button key={t.id} className="botao pequeno" onClick={() => setAberto(t)}>▶ {(x => x[0].toUpperCase() + x.slice(1))(t.titulo.replace("Comece aqui: ", ""))} · {t.duracao}</button>)}
+        </div>
+      </div>
+      {aberto && <PlayerTutorial tutorial={aberto} aoFechar={() => setAberto(null)} />}
+    </section>
+  );
+}
+
+// Central de tutoriais (Ajuda do aluno / Guia Pedagógico do professor)
+export function CentralTutoriais({ papel, comConteudo = false }) {
+  const lista = tutoriaisDe(papel);
+  const grupos = [...new Set(lista.map((t) => t.grupo))];
+  const [aberto, setAberto] = useState(null);
+  const prontos = lista.filter((t) => t.arquivo).length;
+  return (
+    <>
+      <section className="cartao">
+        <h2 style={{ margin: 0 }}>Tutoriais em vídeo</h2>
+        <p className="suave pequeno" style={{ margin: 0 }}>
+          Vídeos curtos sobre como usar cada tela, na ordem do menu. {prontos} de {lista.length} prontos — os demais mostram o roteiro enquanto o vídeo é produzido.
+        </p>
+      </section>
+      {grupos.map((g) => (
+        <section key={g} className="cartao sem-padding">
+          <div className="cartao-topo"><h2>{g}</h2></div>
+          <ul className="tut-lista">
+            {lista.filter((t) => t.grupo === g).map((t, i) => (
+              <li key={t.id}>
+                <button type="button" onClick={() => setAberto(t)}>
+                  <span className="tut-play">▶</span>
+                  <span style={{ flex: 1 }}>{t.titulo}</span>
+                  <span className="pequeno suave">{t.duracao}</span>
+                  <span className={`selo ${t.arquivo ? "verde" : "cinza"}`}>{t.arquivo ? "Pronto" : "Em produção"}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      {comConteudo && (
+        <section className="cartao">
+          <h2 style={{ margin: 0 }}>Vídeos de conteúdo</h2>
+          <p className="suave pequeno" style={{ margin: 0 }}>
+            <b>Vídeo-aulas para os alunos</b> ficam em cada módulo (Disciplinas → disciplina → módulo). <b>Como ministrar o módulo</b> — vídeo só para o professor, com a sequência da aula, os pontos de atenção e os erros mais comuns dos alunos — fica no mesmo lugar, numa seção que o aluno não vê, e também na aba Slides.
+          </p>
+        </section>
+      )}
+      {aberto && <PlayerTutorial tutorial={aberto} aoFechar={() => setAberto(null)} />}
+    </>
+  );
+}
+
+// "Como ministrar este módulo" — só o professor vê (página do módulo)
+export function ComoMinistrar({ disciplina, n, titulo }) {
+  return (
+    <section className="cartao tut-ministrar" aria-label="Como ministrar este módulo">
+      <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+        <h2 style={{ margin: 0 }}>🎓 Para o professor: como ministrar este módulo</h2>
+        <span className="selo ocre">só o professor vê</span>
+      </div>
+      <div className="tut-video tut-producao" style={{ maxWidth: 420 }}>
+        <span className="tut-play">▶</span>
+        <strong>{disciplina.sigla} · Módulo {String(n).padStart(2, "0")} — {titulo}</strong>
+        <span className="pequeno">Vídeo em produção: sequência sugerida da aula, exemplos para o quadro, pontos de atenção e os erros mais comuns dos alunos neste módulo.</span>
+      </div>
+    </section>
+  );
+}

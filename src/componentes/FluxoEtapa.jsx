@@ -4,6 +4,10 @@
 // navegador, por pessoa). Caixas: você faz · o CTC faz · o professor faz · atenção.
 import { useEffect, useState } from "react";
 import { auth } from "../firebase";
+import { BotaoTutorial } from "./Tutoriais";
+import { TUTORIAIS } from "../dados/tutoriais";
+const RELATORIOS = ["razao", "estoque", "balancete", "dre", "are", "dlpa", "balanco"];
+const tutorialDaEtapa = (etapa) => TUTORIAIS.find((t) => t.papel === "aluno" && (t.etapa === (RELATORIOS.includes(etapa) ? "relatorios" : etapa) || (!t.etapa && t.tela === etapa)));
 
 const COR = {
   al: ["var(--verde-claro)", "var(--verde)"],
@@ -185,7 +189,10 @@ export default function FluxoEtapa({ etapa }) {
     <section className="cartao" style={{ gap: 8, padding: "10px 16px" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
         <strong style={{ fontSize: 14 }}>🧭 Como funciona esta etapa — {fluxo.titulo}</strong>
-        <button type="button" className="botao secundario pequeno" aria-expanded={aberto} onClick={() => setAberto(!aberto)}>{aberto ? "Fechar" : "Abrir"}</button>
+        <span style={{ display: "flex", gap: 6 }}>
+          <BotaoTutorial tutorial={tutorialDaEtapa(etapa)} rotulo="▶ Ver em vídeo" />
+          <button type="button" className="botao secundario pequeno" aria-expanded={aberto} onClick={() => setAberto(!aberto)}>{aberto ? "Fechar" : "Abrir"}</button>
+        </span>
       </div>
       {aberto && (
         <div>

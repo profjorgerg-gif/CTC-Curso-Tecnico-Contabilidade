@@ -33,6 +33,8 @@ import Rodape from "./componentes/Rodape";
 import Dashboard from "./telas/Dashboard";
 import Certificacao from "./telas/Certificacao";
 import Simbolo from "./componentes/Simbolo";
+import { BotaoTutorial } from "./componentes/Tutoriais";
+import { tutorialDaTela } from "./dados/tutoriais";
 import MenuLateral, { GRUPOS } from "./componentes/MenuLateral";
 import Mesa from "./componentes/Mesa";
 import { useMesa } from "./lib/useMesa";
@@ -234,6 +236,7 @@ export default function App() {
         <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
           <span className="pequeno suave">{sess.perfil?.nome || sessao.usuario.displayName}</span>
           <span className={`selo ${ver ? "azul" : teste ? "ocre" : "verde"}`}>{ver ? "Visualizando" : teste ? "Conta de teste" : NOME_PAPEL[papel]}</span>
+          <BotaoTutorial key={pagina} tutorial={tutorialDaTela(papel, pagina)} rotulo="▶ Tutorial desta tela" />
           {podeMesa && <button className="botao secundario pequeno botao-mesa" title="Abrir as telas em janelas flutuantes, lado a lado" onClick={() => { mesaIniciada.current = false; mesa.limpar(); setModoMesa(true); }}>🗔 Mesa</button>}
           <button className="botao secundario pequeno" onClick={sair}>Sair</button>
         </div>
