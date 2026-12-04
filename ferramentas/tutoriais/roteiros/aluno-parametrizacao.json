@@ -1,0 +1,27 @@
+{
+  "titulo": "Parametrização",
+  "falas": [
+    "Olá, turma! Neste vídeo vocês vão fazer a parametrização da empresa, que é a escolha das regras contábeis dela.",
+    "Cliquem em Parametrização. Façam isso antes do primeiro lançamento.",
+    "Primeiro, confiram o exercício social: a data de início e a de fim.",
+    "Depois, o regime: competência ou caixa. Leiam a explicação de cada opção antes de escolher.",
+    "Em seguida, o sistema de inventário: permanente ou periódico.",
+    "E o método de estoque: PEPS ou Média Ponderada. Ele define o custo das mercadorias vendidas.",
+    "Escolham também a apuração do resultado: mensal, trimestral ou anual.",
+    "Por fim, os dados do contador: o nome e um CRC fictício.",
+    "Se o professor fixou algum parâmetro para a turma, ele aparece travado. É só seguir.",
+    "Cliquem em Confirmar parametrização. Atenção: depois do primeiro lançamento ela trava, e só o professor pode liberar."
+  ],
+  "falas_voz": [
+    "Olá, turma! Neste vídeo vocês vão fazer a parametrização da empresa, que é a escolha das regras contábeis dela.",
+    "Cliquem em Parametrização. Façam isso antes do primeiro lançamento.",
+    "Primeiro, confiram o exercício social: a data de início e a de fim.",
+    "Depois, o regime: competência ou caixa. Leiam a explicação de cada opção antes de escolher.",
+    "Em seguida, o sistema de inventário: permanente ou periódico.",
+    "E o método de estoque: péps ou Média Ponderada. Ele define o custo das mercadorias vendidas.",
+    "Escolham também a apuração do resultado: mensal, trimestral ou anual.",
+    "Por fim, os dados do contador: o nome e um cê-érre-cê fictício.",
+    "Se o professor fixou algum parâmetro para a turma, ele aparece travado. É só seguir.",
+    "Cliquem em Confirmar parametrização. Atenção: depois do primeiro lançamento ela trava, e só o professor pode liberar."
+  ]
+}

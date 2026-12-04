@@ -1,0 +1,27 @@
+{
+  "titulo": "Razão, estoque, balancete e demonstrações",
+  "falas": [
+    "Olá, turma! Neste vídeo vocês vão conhecer os relatórios da escrituração.",
+    "No Razão por conta, escolham uma conta e vejam cada movimento e o saldo depois de cada um. Comparem com o razonete do caderno.",
+    "No Controle de estoque fica a ficha das mercadorias, pelo método da empresa, e o comparativo entre os métodos.",
+    "No Balancete, confiram: o total dos débitos igual ao dos créditos, e os saldos devedores iguais aos credores.",
+    "Atenção: o balancete fecha mesmo com uma conta errada. Confiram as contas, não só os totais.",
+    "Na DRE, vocês montam cada linha primeiro. O CTC confere, e o que estiver errado fica com borda vermelha.",
+    "No Encerramento, zerem as contas de resultado contra a ARE e transfiram o resultado para o Patrimônio Líquido.",
+    "Depois do encerramento, ficam disponíveis a DLPA e o Balanço Patrimonial.",
+    "No Balanço, o CTC confere a equação: Ativo igual a Passivo mais Patrimônio Líquido.",
+    "Achou erro em algum relatório? Corrijam em Lançamentos: tudo se atualiza sozinho."
+  ],
+  "falas_voz": [
+    "Olá, turma! Neste vídeo vocês vão conhecer os relatórios da escrituração.",
+    "No Razão por conta, escolham uma conta e vejam cada movimento e o saldo depois de cada um. Comparem com o razonete do caderno.",
+    "No Controle de estoque fica a ficha das mercadorias, pelo método da empresa, e o comparativo entre os métodos.",
+    "No Balancete, confiram: o total dos débitos igual ao dos créditos, e os saldos devedores iguais aos credores.",
+    "Atenção: o balancete fecha mesmo com uma conta errada. Confiram as contas, não só os totais.",
+    "Na dê-erre-é, vocês montam cada linha primeiro. O cê-tê-cê confere, e o que estiver errado fica com borda vermelha.",
+    "No Encerramento, zerem as contas de resultado contra a a-érre-é e transfiram o resultado para o Patrimônio Líquido.",
+    "Depois do encerramento, ficam disponíveis a dê-éle-pê-á e o Balanço Patrimonial.",
+    "No Balanço, o cê-tê-cê confere a equação: Ativo igual a Passivo mais Patrimônio Líquido.",
+    "Achou erro em algum relatório? Corrijam em Lançamentos: tudo se atualiza sozinho."
+  ]
+}

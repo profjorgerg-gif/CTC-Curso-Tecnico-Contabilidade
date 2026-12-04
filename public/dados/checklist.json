@@ -634,7 +634,7 @@
     {
       "id": "tutoriais-producao",
       "fase": "Tutoriais",
-      "item": "Produzir os vídeos: Comece aqui do aluno, trilha da CB, Comece aqui do professor",
+      "item": "Produzir os vídeos: Comece aqui do aluno ✓, trilha da CB ✓ (empresa, parametrização, saldos, lançamentos, relatórios, questionários), Comece aqui do professor",
       "quem": "Claude",
       "feito": false
     },
@@ -642,6 +642,13 @@
       "id": "tutoriais-aluno-1-2",
       "fase": "Tutoriais",
       "item": "Vídeos do aluno: Comece aqui e Primeiro acesso",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "tutoriais-trilha-cb",
+      "fase": "Tutoriais",
+      "item": "Vídeos da trilha da CB do aluno (6)",
       "quem": "Claude",
       "feito": true
     }
