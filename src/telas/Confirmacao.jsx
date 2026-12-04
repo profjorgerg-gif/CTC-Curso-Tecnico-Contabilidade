@@ -1,5 +1,6 @@
 // Etapa extra depois do Google: senha (professor/admin) ou matrícula (aluno)
 import { useEffect, useState } from "react";
+import Simbolo from "../componentes/Simbolo";
 import { sair, traduzirErro, NOME_PAPEL } from "../lib/sessao";
 import {
   confirmarMatricula, confirmarSenha, conferirSenhaNova, criarSenha, lerSituacaoSenha,
@@ -11,7 +12,7 @@ function Caixa({ titulo, usuario, papel, children }) {
     <div className="tela-login">
       <div className="caixa-login">
         <div>
-          <div className="logo">CTC</div>
+          <Simbolo className="caixa-simbolo" titulo="CTC" />
           <h1 style={{ fontSize: 20, marginTop: 10 }}>{titulo}</h1>
           <p className="suave pequeno">{usuario.email} · {NOME_PAPEL[papel]}</p>
         </div>

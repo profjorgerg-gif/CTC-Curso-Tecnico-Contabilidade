@@ -9,8 +9,8 @@
 
 export const TUTORIAIS = [
   // ---------- aluno (ordem do menu do aluno) ----------
-  { id: "a-comece", papel: "aluno", tela: "inicio", grupo: "Comece aqui", titulo: "Comece aqui: o CTC em 3 minutos", duracao: "3 min", manual: "ctc", arquivo: null },
-  { id: "a-entrada", papel: "aluno", tela: "inicio", grupo: "Comece aqui", titulo: "Primeiro acesso e senha do CTC", duracao: "2 min", manual: "entrada", arquivo: null },
+  { id: "a-comece", papel: "aluno", tela: "inicio", grupo: "Comece aqui", titulo: "Comece aqui: o CTC em 3 minutos", duracao: "2 min", manual: "ctc", arquivo: "aluno-comece-aqui.mp4" },
+  { id: "a-entrada", papel: "aluno", tela: "inicio", grupo: "Comece aqui", titulo: "Primeiro acesso ao CTC", duracao: "1 min", manual: "entrada", arquivo: "aluno-primeiro-acesso.mp4" },
   { id: "a-disciplinas", papel: "aluno", tela: "disciplinas", grupo: "Estudar", titulo: "Minhas disciplinas: estudar um módulo", duracao: "2 min", manual: "questionarios", arquivo: null },
   { id: "a-empresa", papel: "aluno", tela: "empresa", grupo: "Minha empresa", titulo: "Minha empresa: cadastro", duracao: "2 min", manual: "empresa", arquivo: null },
   { id: "a-parametrizacao", papel: "aluno", tela: "parametrizacao", grupo: "Minha empresa", titulo: "Parametrização", duracao: "3 min", manual: "parametrizacao", arquivo: null },

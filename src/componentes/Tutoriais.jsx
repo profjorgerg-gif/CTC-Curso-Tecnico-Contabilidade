@@ -15,7 +15,7 @@ export function PlayerTutorial({ tutorial, aoFechar }) {
           <button className="botao secundario pequeno" onClick={aoFechar}>Fechar ✕</button>
         </div>
         {tutorial.arquivo ? (
-          <video className="tut-video" src={`/tutoriais/${tutorial.arquivo}`} controls autoPlay />
+          <video className="tut-video" src={`/tutoriais/${tutorial.arquivo}`} poster={`/tutoriais/${tutorial.arquivo.replace(/\.mp4$/, ".jpg")}`} controls autoPlay playsInline preload="metadata" />
         ) : (
           <div className="tut-video tut-producao">
             <span className="tut-play">▶</span>

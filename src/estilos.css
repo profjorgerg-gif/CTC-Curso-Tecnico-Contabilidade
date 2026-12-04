@@ -437,3 +437,4 @@ tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
 .tut-lista li button:hover { background: rgba(201,154,82,.06); }
 .tut-comece { border-color: var(--destaque); }
 .tut-ministrar { border-style: dashed; border-color: var(--destaque); }
+.caixa-simbolo { width: 56px; height: 56px; display: block; }
