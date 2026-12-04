@@ -627,9 +627,9 @@
     {
       "id": "tutoriais-voz",
       "fase": "Tutoriais",
-      "item": "Informar onde é gerada a voz do Alex (liberar o domínio nas Capacidades ou enviar o áudio) para produzir os vídeos",
+      "item": "Voz do Alex: kit de tutoriais enviado pelo professor (Kokoro pm_alex, roda aqui sem serviço externo)",
       "quem": "Professor",
-      "feito": false
+      "feito": true
     },
     {
       "id": "tutoriais-producao",
@@ -637,6 +637,13 @@
       "item": "Produzir os vídeos: Comece aqui do aluno, trilha da CB, Comece aqui do professor",
       "quem": "Claude",
       "feito": false
+    },
+    {
+      "id": "tutoriais-aluno-1-2",
+      "fase": "Tutoriais",
+      "item": "Vídeos do aluno: Comece aqui e Primeiro acesso",
+      "quem": "Claude",
+      "feito": true
     }
   ]
 }

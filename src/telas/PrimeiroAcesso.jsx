@@ -1,5 +1,6 @@
 // Primeiro acesso do aluno: vincula a matrícula (da lista do professor) à conta Google
 import { useState } from "react";
+import Simbolo from "../componentes/Simbolo";
 import { auditar } from "../lib/auditoria";
 import { confirmarMatricula } from "../lib/seguranca";
 import { doc, getDoc, serverTimestamp, writeBatch } from "firebase/firestore";
@@ -57,7 +58,7 @@ export default function PrimeiroAcesso({ usuario, aoConcluir }) {
     <div className="tela-login">
       <div className="caixa-login">
         <div>
-          <div className="logo">CTC</div>
+          <Simbolo className="caixa-simbolo" titulo="CTC" />
           <h1 style={{ fontSize: 18, marginTop: 10 }}>Primeiro acesso</h1>
           <p className="suave pequeno">Conta Google: {usuario.email}</p>
         </div>
