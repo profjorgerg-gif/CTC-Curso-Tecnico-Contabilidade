@@ -58,7 +58,7 @@ class Robo:
         return self.pg.get_by_text(t, exact=exact).locator("visible=true").first
 
 
-async def gravar(out, dur, seed, preparar, segs_fn, cookie_confirmado=True, logado=True):
+async def gravar(out, dur, seed, preparar, segs_fn, cookie_confirmado=True, logado=True, extra_ls=None):
     os.makedirs(out, exist_ok=True)
     prof = os.path.join(out, "perfil_chrome")
     shutil.rmtree(prof, ignore_errors=True)
@@ -83,6 +83,8 @@ async def gravar(out, dur, seed, preparar, segs_fn, cookie_confirmado=True, loga
             if (logado) localStorage.setItem('mockuser', JSON.stringify(u));
             if (ck) document.cookie = `ctc-confirmado-AL1=${Date.now() + 3600e3}; path=/`;
         }""", [seed, logado, cookie_confirmado])
+        if extra_ls:
+            await pg.evaluate("d => { for (const [k, v] of Object.entries(d)) localStorage.setItem(k, v); }", extra_ls)
         r = Robo(pg)
         await preparar(r)
         await pg.evaluate("__blackOn()")

@@ -1,0 +1,27 @@
+{
+  "titulo": "Minha empresa: cadastro",
+  "falas": [
+    "Olá, turma! Neste vídeo vocês vão completar o cadastro da empresa de vocês no CTC.",
+    "Cliquem em Minha empresa. Cada aluno tem a sua própria empresa em cada turma.",
+    "No alto, o quadro Como funciona esta etapa mostra o caminho. Ele abre sozinho na primeira visita.",
+    "Confiram a razão social e o nome fantasia. Vocês podem mudar para o nome que quiserem.",
+    "O CNPJ é fictício. Se o campo estiver vazio, usem o botão Gerar.",
+    "Em Ramo, digitem o que a empresa vende ou faz, por exemplo: loja de materiais de escritório.",
+    "Confiram o município e a UF.",
+    "Agora o capital social. Ele é a base dos saldos iniciais. Neste exemplo, cinquenta mil reais.",
+    "Cliquem em Salvar cadastro. Sem salvar, o que vocês digitaram não vai para a empresa.",
+    "Pronto: com o cadastro completo, a Parametrização e a Escrituração ficam liberadas. No próximo vídeo, a Parametrização."
+  ],
+  "falas_voz": [
+    "Olá, turma! Neste vídeo vocês vão completar o cadastro da empresa de vocês no cê-tê-cê.",
+    "Cliquem em Minha empresa. Cada aluno tem a sua própria empresa em cada turma.",
+    "No alto, o quadro Como funciona esta etapa mostra o caminho. Ele abre sozinho na primeira visita.",
+    "Confiram a razão social e o nome fantasia. Vocês podem mudar para o nome que quiserem.",
+    "O cê-ene-pê-jota é fictício. Se o campo estiver vazio, usem o botão Gerar.",
+    "Em Ramo, digitem o que a empresa vende ou faz, por exemplo: loja de materiais de escritório.",
+    "Confiram o município e a u-éfe.",
+    "Agora o capital social. Ele é a base dos saldos iniciais. Neste exemplo, cinquenta mil reais.",
+    "Cliquem em Salvar cadastro. Sem salvar, o que vocês digitaram não vai para a empresa.",
+    "Pronto: com o cadastro completo, a Parametrização e a Escrituração ficam liberadas. No próximo vídeo, a Parametrização."
+  ]
+}

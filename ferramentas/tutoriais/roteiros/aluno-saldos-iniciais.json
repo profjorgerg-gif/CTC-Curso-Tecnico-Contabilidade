@@ -1,0 +1,25 @@
+{
+  "titulo": "Saldos iniciais",
+  "falas": [
+    "Olá, turma! Neste vídeo vocês vão fazer o lançamento de abertura da empresa: os saldos iniciais.",
+    "Em Escrituração, a primeira aba é Saldos iniciais.",
+    "A ideia é simples: os sócios colocaram o capital na empresa. Então creditamos o Capital Subscrito pelo valor do capital social.",
+    "E debitamos as contas do Ativo onde esse dinheiro entrou, como Caixa e Bancos.",
+    "Neste exemplo: dez mil reais em Caixa e quarenta mil em Bancos, que somam os cinquenta mil do capital.",
+    "Para achar uma conta, digitem o código ou o nome no campo de busca.",
+    "O CTC soma os dois lados. O total devedor precisa ser igual ao total credor.",
+    "O botão Salvar saldos iniciais só libera quando os dois lados fecham.",
+    "Pronto! Os saldos entram no Razão, no Balancete e no Balanço. No próximo vídeo, os lançamentos."
+  ],
+  "falas_voz": [
+    "Olá, turma! Neste vídeo vocês vão fazer o lançamento de abertura da empresa: os saldos iniciais.",
+    "Em Escrituração, a primeira aba é Saldos iniciais.",
+    "A ideia é simples: os sócios colocaram o capital na empresa. Então creditamos o Capital Subscrito pelo valor do capital social.",
+    "E debitamos as contas do Ativo onde esse dinheiro entrou, como Caixa e Bancos.",
+    "Neste exemplo: dez mil reais em Caixa e quarenta mil em Bancos, que somam os cinquenta mil do capital.",
+    "Para achar uma conta, digitem o código ou o nome no campo de busca.",
+    "O cê-tê-cê soma os dois lados. O total devedor precisa ser igual ao total credor.",
+    "O botão Salvar saldos iniciais só libera quando os dois lados fecham.",
+    "Pronto! Os saldos entram no Razão, no Balancete e no Balanço. No próximo vídeo, os lançamentos."
+  ]
+}
