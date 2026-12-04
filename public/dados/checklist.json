@@ -616,6 +616,27 @@
       "item": "Fazer backup e colar no Console as regras do Firestore de 02/12/2026 (vídeo-aulas)",
       "quem": "Professor",
       "feito": true
+    },
+    {
+      "id": "tutoriais-estrutura",
+      "fase": "Tutoriais",
+      "item": "Estrutura dos tutoriais em vídeo (botão por tela, Comece aqui, central na Ajuda e no Guia, Como ministrar por módulo)",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "tutoriais-voz",
+      "fase": "Tutoriais",
+      "item": "Informar onde é gerada a voz do Alex (liberar o domínio nas Capacidades ou enviar o áudio) para produzir os vídeos",
+      "quem": "Professor",
+      "feito": false
+    },
+    {
+      "id": "tutoriais-producao",
+      "fase": "Tutoriais",
+      "item": "Produzir os vídeos: Comece aqui do aluno, trilha da CB, Comece aqui do professor",
+      "quem": "Claude",
+      "feito": false
     }
   ]
 }

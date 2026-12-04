@@ -1,4 +1,4 @@
-// PROTÓTIPO (04/12/2026) — tutoriais em vídeo: botão "▶ Tutorial", player em janela e central de tutoriais.
+// Tutoriais em vídeo (aprovado em 04/12/2026): botão "▶ Tutorial", player em janela e central de tutoriais.
 import { useState } from "react";
 import { MANUAL_ALUNO, MANUAL_PROFESSOR } from "../dados/manuais";
 import { tutoriaisDe } from "../dados/tutoriais";

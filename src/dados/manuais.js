@@ -71,6 +71,12 @@ export const MANUAL_PROFESSOR = [
     "Funil da trilha, notas (distribuição, média por avaliação e recuperação), entregas por lista (com \"quem falta\"), erros mais comuns da turma (para a aula de revisão) e atividade das últimas 8 semanas.",
     "\"Imprimir\" sai em papel branco com o cabeçalho da escola; \"Exportar .csv\" gera a planilha com uma linha por aluno. \"Comparar turmas\" põe as suas turmas lado a lado. O dashboard só lê: nada é gravado.",
   ] },
+  { id: "tutoriais", titulo: "Tutoriais em vídeo", passos: [
+    "\"▶ Tutorial desta tela\" (no topo) abre o vídeo da tela em que você está. A lista completa fica em Guia Pedagógico → Tutoriais, na ordem das fases do Guia (preparar, acompanhar, corrigir e orientar, fechar).",
+    "No Início, \"Comece aqui\" mostra o CTC do professor em poucos minutos.",
+    "Em cada módulo, \"Para o professor: como ministrar este módulo\" (o aluno não vê) traz a sequência da aula, os pontos de atenção e os erros mais comuns.",
+    "Vídeo ainda \"Em produção\": o player mostra o roteiro (os passos deste manual) até o vídeo ficar pronto.",
+  ] },
   { id: "videoaulas", titulo: "Vídeo-aulas", passos: [
     "Cada disciplina tem um espaço de \"Vídeos gerais da disciplina\" e cada módulo tem a sua seção \"Vídeo-aulas\" (Disciplinas → disciplina → módulo).",
     "Só o administrador cadastra: publique o vídeo no YouTube (como \"não listado\") ou no Google Drive (\"qualquer pessoa com o link\"), clique em \"+ Adicionar vídeo\" e cole o link, com um título e, se quiser, uma descrição.",
@@ -147,6 +153,10 @@ export const MANUAL_ALUNO = [
     "Conhecimento é o saber: conceitos, regras, a teoria.",
     "Técnica é o saber fazer: o procedimento, o passo a passo.",
     "Competência é o saber agir: juntar o conhecimento e a técnica para resolver uma situação real, com autonomia e responsabilidade.",
+  ] },
+  { id: "tutoriais", titulo: "Tutoriais em vídeo", passos: [
+    "No Início, \"Comece aqui\": assista antes da primeira aula. Em Ajuda → Tutoriais em vídeo estão todos, na ordem do menu.",
+    "\"▶ Tutorial desta tela\" (no topo) e \"▶ Ver em vídeo\" (no quadro \"Como funciona esta etapa\") abrem o vídeo da tela em que você está.",
   ] },
   { id: "videos", titulo: "Vídeo-aulas", passos: [
     "Em Minhas disciplinas → disciplina, os módulos com vídeo mostram o selo \"▶ Vídeo-aulas\". Ao abrir o módulo, os vídeos ficam no alto da página, antes do texto.",

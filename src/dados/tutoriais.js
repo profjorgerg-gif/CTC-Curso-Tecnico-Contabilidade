@@ -1,4 +1,4 @@
-// PROTÓTIPO (04/12/2026) — catálogo de tutoriais em vídeo do CTC.
+// Tutoriais em vídeo (aprovado em 04/12/2026) — catálogo de tutoriais em vídeo do CTC.
 // Três tipos:
 //   "uso"      = como usar uma tela (funcionalidade/operação) — gravado por robô, voz de IA, curto (1–4 min)
 //   "conteudo" = vídeo-aula do módulo para o aluno (já existe: Disciplinas → módulo → Vídeo-aulas)
