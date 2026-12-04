@@ -2,6 +2,7 @@
 // Plano Anual (02/12/2026), Plano de Aula Mensal, Manual do Professor e Manual do Aluno.
 // Semestral e Anual ficam lado a lado: o professor usa o que vale para a disciplina.
 import { useEffect, useState } from "react";
+import { CentralTutoriais } from "../componentes/Tutoriais";
 import { useTurmas } from "../lib/useTurmas";
 import { traduzirErro } from "../lib/sessao";
 import { disciplinaPorId } from "../dados/disciplinas";
@@ -14,7 +15,7 @@ import { Slides } from "./Slides";
 import { ManualDoAluno, ManualDoProfessor } from "./Manuais";
 import GuiaProfessor from "./GuiaProfessor";
 
-const ABAS = [["roteiro", "🧭 Guia do professor"], ["slides", "Slides"], ["semestral", "Plano Semestral"], ["anual", "Plano Anual"], ["mensal", "Sequência Didática (Plano de Aula)"], ["professor", "Manual do Professor"], ["aluno", "Manual do Aluno"]];
+const ABAS = [["roteiro", "🧭 Guia do professor"], ["tutoriais", "▶ Tutoriais"], ["slides", "Slides"], ["semestral", "Plano Semestral"], ["anual", "Plano Anual"], ["mensal", "Sequência Didática (Plano de Aula)"], ["professor", "Manual do Professor"], ["aluno", "Manual do Aluno"]];
 
 export default function Guia({ sessao, rota, ir }) {
   const aba = ABAS.some(([id]) => id === rota[0]) ? rota[0] : "roteiro";
@@ -37,6 +38,7 @@ export default function Guia({ sessao, rota, ir }) {
       {["semestral", "anual", "mensal"].includes(aba) && <Planos key={aba} sessao={sessao} tipo={aba} />}
       {aba === "professor" && <ManualDoProfessor />}
       {aba === "aluno" && <ManualDoAluno />}
+      {aba === "tutoriais" && <CentralTutoriais papel="professor" comConteudo />}
     </>
   );
 }

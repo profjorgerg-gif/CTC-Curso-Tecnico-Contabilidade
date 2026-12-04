@@ -1,5 +1,7 @@
 // Manual do Professor e Manual do Aluno (Guia Pedagógico; o do aluno também em "Ajuda").
+import { useState } from "react";
 import { ATUALIZADO_EM, MANUAL_ALUNO, MANUAL_PROFESSOR } from "../dados/manuais";
+import { CentralTutoriais } from "../componentes/Tutoriais";
 
 function Manual({ titulo, secoes, intro }) {
   return (
@@ -34,13 +36,18 @@ export const ManualDoAluno = () => <Manual titulo="Manual do Aluno" secoes={MANU
 
 // "Ajuda" no menu do aluno
 export default function Ajuda() {
+  const [aba, setAba] = useState("videos");
   return (
     <>
       <div>
         <h1>Ajuda</h1>
-        <p className="suave">Como usar o CTC, passo a passo. Ainda com dúvida? Abra um chamado em "Suporte".</p>
+        <p className="suave">Como usar o CTC: em vídeo ou passo a passo. Ainda com dúvida? Abra um chamado em "Suporte".</p>
       </div>
-      <Manual titulo="Manual do Aluno" secoes={MANUAL_ALUNO} intro="CTC — Conhecimento, Técnica e Competência" />
+      <div className="abas" role="tablist">
+        {[["videos", "▶ Tutoriais em vídeo"], ["manual", "Manual do Aluno"]].map(([id, r]) => <button key={id} role="tab" aria-selected={aba === id} className={aba === id ? "ativo" : ""} onClick={() => setAba(id)}>{r}</button>)}
+      </div>
+      {aba === "videos" && <CentralTutoriais papel="aluno" />}
+      {aba === "manual" && <Manual titulo="Manual do Aluno" secoes={MANUAL_ALUNO} intro="CTC — Conhecimento, Técnica e Competência" />}
     </>
   );
 }

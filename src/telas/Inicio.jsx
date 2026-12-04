@@ -4,6 +4,7 @@ import { useTurmas } from "../lib/useTurmas";
 import { lerUltimoBackup } from "../lib/backup";
 import { UltimoBackup } from "./Backup";
 import PainelProfessor from "./PainelProfessor";
+import { ComeceAqui } from "../componentes/Tutoriais";
 
 const INTRO = {
   aluno: "Aqui ficam as suas disciplinas, as turmas em que você está matriculado e as consultas ao Banco de Dados do curso.",
@@ -23,6 +24,7 @@ export default function Inicio({ sessao, papel, ir }) {
         <p className="suave" style={{ maxWidth: 680 }}>{INTRO[papel]}</p>
       </div>
 
+      <ComeceAqui papel={papel} />
       {papel === "admin" && <AvisoBackup ir={ir} />}
       {papel !== "aluno" && <PainelProfessor sessao={sessao} ir={ir} />}
 
