@@ -1,0 +1,29 @@
+{
+  "titulo": "Suporte e devolução de tarefa",
+  "falas": [
+    "Neste vídeo você vai responder os chamados dos alunos e devolver uma tarefa com orientação.",
+    "No menu, abra Suporte. Os chamados dos alunos das suas turmas chegam aqui, com número.",
+    "Use os filtros para ver os que aguardam resposta, os respondidos e os encerrados. Exportar todos junta os chamados num arquivo de texto.",
+    "Clique no chamado para abrir a conversa com o aluno.",
+    "Escreva a resposta. Em Respostas rápidas, você insere um modelo pronto, e Guardar como resposta rápida salva o seu texto para usar de novo.",
+    "Clique em Responder. O aluno vê a resposta no Suporte dele.",
+    "Se o aluno precisa refazer algo, use Devolver tarefa. Marque o que reabrir só para ele: uma lista, um questionário ou o encerramento do exercício.",
+    "Ele recebe a orientação por um chamado. O mesmo botão existe no Relatório de orientação.",
+    "Cada chamado pode ser impresso, baixado em texto ou copiado. Quando resolver, clique em Encerrar chamado.",
+    "Problemas do sistema, de acesso ou sugestões: abra um chamado para o administrador.",
+    "Pronto! Com isso você fecha o acompanhamento da turma. Bom trabalho!"
+  ],
+  "falas_voz": [
+    "Neste vídeo você vai responder os chamados dos alunos e devolver uma tarefa com orientação.",
+    "No menu, abra Suporte. Os chamados dos alunos das suas turmas chegam aqui, com número.",
+    "Use os filtros para ver os que aguardam resposta, os respondidos e os encerrados. Exportar todos junta os chamados num arquivo de texto.",
+    "Clique no chamado para abrir a conversa com o aluno.",
+    "Escreva a resposta. Em Respostas rápidas, você insere um modelo pronto, e Guardar como resposta rápida salva o seu texto para usar de novo.",
+    "Clique em Responder. O aluno vê a resposta no Suporte dele.",
+    "Se o aluno precisa refazer algo, use Devolver tarefa. Marque o que reabrir só para ele: uma lista, um questionário ou o encerramento do exercício.",
+    "Ele recebe a orientação por um chamado. O mesmo botão existe no Relatório de orientação.",
+    "Cada chamado pode ser impresso, baixado em texto ou copiado. Quando resolver, clique em Encerrar chamado.",
+    "Problemas do sistema, de acesso ou sugestões: abra um chamado para o administrador.",
+    "Pronto! Com isso você fecha o acompanhamento da turma. Bom trabalho!"
+  ]
+}
