@@ -1,0 +1,27 @@
+{
+  "titulo": "Ver como aluno",
+  "falas": [
+    "Neste vídeo você vai usar Ver como aluno para conferir o CTC pelos olhos do aluno.",
+    "No menu, em Ferramentas, abra Ver como aluno. A tela tem duas partes: Experimentar e Visualizar um aluno.",
+    "Em Experimentar, cada turma sua tem uma Conta de teste do professor, com matrícula fictícia. Clique em Entrar com a conta de teste.",
+    "Agora você usa o CTC como aluno: a trilha, a empresa, a parametrização, a escrituração, os questionários e as notas. Pode gravar à vontade.",
+    "A faixa amarela no topo lembra que você está na conta de teste. Ela não entra na lista de alunos, nas notas, no acompanhamento nem no backup.",
+    "Para voltar, clique em Sair da conta de teste. E Zerar dados de teste apaga tudo o que a conta de teste fez na turma.",
+    "Na segunda parte, Visualizar um aluno, escolha a turma e o aluno e clique em Visualizar como este aluno.",
+    "O CTC mostra exatamente o que aquele aluno vê, com uma faixa azul no topo. É somente leitura: nada é gravado, e os dados dele não mudam.",
+    "A visualização fica registrada na Auditoria. Para voltar, clique em Encerrar visualização.",
+    "Pronto! Use a conta de teste antes da primeira aula e a visualização quando um aluno pedir ajuda."
+  ],
+  "falas_voz": [
+    "Neste vídeo você vai usar Ver como aluno para conferir o cê-tê-cê pelos olhos do aluno.",
+    "No menu, em Ferramentas, abra Ver como aluno. A tela tem duas partes: Experimentar e Visualizar um aluno.",
+    "Em Experimentar, cada turma sua tem uma Conta de teste do professor, com matrícula fictícia. Clique em Entrar com a conta de teste.",
+    "Agora você usa o cê-tê-cê como aluno: a trilha, a empresa, a parametrização, a escrituração, os questionários e as notas. Pode gravar à vontade.",
+    "A faixa amarela no topo lembra que você está na conta de teste. Ela não entra na lista de alunos, nas notas, no acompanhamento nem no backup.",
+    "Para voltar, clique em Sair da conta de teste. E Zerar dados de teste apaga tudo o que a conta de teste fez na turma.",
+    "Na segunda parte, Visualizar um aluno, escolha a turma e o aluno e clique em Visualizar como este aluno.",
+    "O cê-tê-cê mostra exatamente o que aquele aluno vê, com uma faixa azul no topo. É somente leitura: nada é gravado, e os dados dele não mudam.",
+    "A visualização fica registrada na Auditoria. Para voltar, clique em Encerrar visualização.",
+    "Pronto! Use a conta de teste antes da primeira aula e a visualização quando um aluno pedir ajuda."
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-02",
+  "atualizadoEm": "2026-12-08",
   "itens": [
     {
       "id": "f2-empresa",
@@ -634,8 +634,57 @@
     {
       "id": "tutoriais-producao",
       "fase": "Tutoriais",
-      "item": "Produzir os vídeos: os 12 do aluno ✓ e o Comece aqui do professor ✓; faltam os demais do professor (14) e os de Como ministrar",
+      "item": "Produzir os vídeos: os 12 do aluno ✓, o Comece aqui do professor ✓ e o bloco 1 do professor ✓ (verificação de 08/12/2026 lista o que falta abaixo)",
       "quem": "Claude",
+      "feito": false
+    },
+    {
+      "id": "tutoriais-prof-bloco1",
+      "fase": "Tutoriais",
+      "item": "Vídeos do professor, bloco 1 — Preparar a turma: Turmas e matrículas, Parâmetros, Planos, Ver como aluno",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "tutoriais-prof-bloco2",
+      "fase": "Tutoriais",
+      "item": "Vídeos do professor, bloco 2 — Durante o semestre: Exercícios, Dashboard, Relatório de orientação, Notas, Suporte",
+      "quem": "Claude",
+      "feito": false
+    },
+    {
+      "id": "tutoriais-prof-bloco3",
+      "fase": "Tutoriais",
+      "item": "Vídeos do professor, bloco 3 — Fechamento e ferramentas: Certificação, Banco de Dados, Backup, Vídeo-aulas, Mesa",
+      "quem": "Claude",
+      "feito": false
+    },
+    {
+      "id": "tutoriais-aluno-extra",
+      "fase": "Tutoriais",
+      "item": "Vídeos do aluno: Minhas turmas e Consultas",
+      "quem": "Claude",
+      "feito": false
+    },
+    {
+      "id": "tutoriais-pratica",
+      "fase": "Tutoriais",
+      "item": "Tutoriais de prática por disciplina: RH (folha, INSS, IRRF), CB módulo 02 (Plano de Contas), depois CT, CI, CA e AGB",
+      "quem": "Claude",
+      "feito": false
+    },
+    {
+      "id": "tutoriais-como-ministrar",
+      "fase": "Tutoriais",
+      "item": "Vídeos \"Como ministrar\" por módulo (49: CB 12, RH 7, CT 7, CI 12, CA 5, AGB 6)",
+      "quem": "Claude",
+      "feito": false
+    },
+    {
+      "id": "videoaulas-cadastro",
+      "fase": "Tutoriais",
+      "item": "Cadastrar as vídeo-aulas de conteúdo (links do YouTube ou Google Drive) nas disciplinas e módulos",
+      "quem": "Professor",
       "feito": false
     },
     {

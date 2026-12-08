@@ -1,0 +1,31 @@
+{
+  "titulo": "Criar a turma e matricular os alunos",
+  "falas": [
+    "Neste vídeo você vai criar uma turma no CTC e matricular os alunos.",
+    "No menu, abra Turmas e matrículas. Informe o nome da turma e o semestre.",
+    "Agora escolha como a turma vai usar o CTC. No Curso completo, cada aluno tem uma empresa do início ao fim, e o Balanço de uma disciplina vira o saldo inicial da seguinte.",
+    "Em Disciplinas avulsas, você marca uma ou mais disciplinas, e em cada uma o aluno abre uma empresa nova.",
+    "Para cada disciplina marcada, escolha o professor responsável. Cada professor lança listas, notas e parâmetros só das disciplinas dele.",
+    "Agora cole a lista de alunos: uma linha por aluno, com o nome completo, uma vírgula e a matrícula. Neste exemplo, usamos alunos fictícios.",
+    "Clique em Criar turma. Pronto: a turma aparece na lista. Clique nela para abrir a página da turma.",
+    "Na página da turma, a barra Disciplina em foco troca a disciplina das seções: acompanhamento, parâmetros, exercícios, notas e empresas.",
+    "Aqui você também inclui ou retira alunos. E, se um aluno entrar com a conta Google errada, use Desvincular conta para liberar a matrícula.",
+    "Só entra no CTC quem está na lista. No primeiro acesso, o aluno digita a matrícula, e ela fica ligada à conta Google dele.",
+    "Atenção: excluir a turma apaga também as empresas, as listas, as notas e os planos dela. Faça um backup antes.",
+    "Pronto! Turma criada e alunos matriculados. No próximo vídeo, os parâmetros da turma."
+  ],
+  "falas_voz": [
+    "Neste vídeo você vai criar uma turma no cê-tê-cê e matricular os alunos.",
+    "No menu, abra Turmas e matrículas. Informe o nome da turma e o semestre.",
+    "Agora escolha como a turma vai usar o cê-tê-cê. No Curso completo, cada aluno tem uma empresa do início ao fim, e o Balanço de uma disciplina vira o saldo inicial da seguinte.",
+    "Em Disciplinas avulsas, você marca uma ou mais disciplinas, e em cada uma o aluno abre uma empresa nova.",
+    "Para cada disciplina marcada, escolha o professor responsável. Cada professor lança listas, notas e parâmetros só das disciplinas dele.",
+    "Agora cole a lista de alunos: uma linha por aluno, com o nome completo, uma vírgula e a matrícula. Neste exemplo, usamos alunos fictícios.",
+    "Clique em Criar turma. Pronto: a turma aparece na lista. Clique nela para abrir a página da turma.",
+    "Na página da turma, a barra Disciplina em foco troca a disciplina das seções: acompanhamento, parâmetros, exercícios, notas e empresas.",
+    "Aqui você também inclui ou retira alunos. E, se um aluno entrar com a conta Google errada, use Desvincular conta para liberar a matrícula.",
+    "Só entra no cê-tê-cê quem está na lista. No primeiro acesso, o aluno digita a matrícula, e ela fica ligada à conta Google dele.",
+    "Atenção: excluir a turma apaga também as empresas, as listas, as notas e os planos dela. Faça um backup antes.",
+    "Pronto! Turma criada e alunos matriculados. No próximo vídeo, os parâmetros da turma."
+  ]
+}
