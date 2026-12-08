@@ -1,0 +1,27 @@
+{
+  "titulo": "Parâmetros e lançamentos da turma",
+  "falas": [
+    "Neste vídeo você vai definir os parâmetros e os lançamentos da turma.",
+    "Abra a página da turma e confira a disciplina em foco. Depois, clique em Definir parâmetros.",
+    "Marque Fixar nos parâmetros que devem valer para todos os alunos, por exemplo, o método de estoque PEPS. Os que ficarem sem marcar, cada aluno escolhe. Clique em Salvar parâmetros da turma.",
+    "Depois do primeiro lançamento, a parametrização do aluno trava. Se precisar liberar, use Destravar parâmetros no quadro Empresas dos alunos.",
+    "Agora, o quadro Lançamentos da turma. Escolha o nível de ajuda. Livre: o aluno monta tudo sozinho.",
+    "Estrutura, que é o padrão: o CTC mostra as linhas e os efeitos da operação. Completo: o CTC também sugere as contas.",
+    "Cada lista de exercícios pode ter o seu próprio nível. Sugestão: Completo nos primeiros exercícios de sala, Estrutura na prática e Livre nas avaliações.",
+    "Por último, Considerar tributos nas operações: Não na CB. Sim a partir de CI e CT, quando compra e venda passam a incluir ICMS, PIS e COFINS, ou o Simples Nacional.",
+    "Clique em Salvar. Os alunos já passam a ver na parametrização deles o que você fixou.",
+    "Pronto! A turma está configurada. No próximo vídeo, os planos de ensino."
+  ],
+  "falas_voz": [
+    "Neste vídeo você vai definir os parâmetros e os lançamentos da turma.",
+    "Abra a página da turma e confira a disciplina em foco. Depois, clique em Definir parâmetros.",
+    "Marque Fixar nos parâmetros que devem valer para todos os alunos, por exemplo, o método de estoque pê-é-pê-ésse. Os que ficarem sem marcar, cada aluno escolhe. Clique em Salvar parâmetros da turma.",
+    "Depois do primeiro lançamento, a parametrização do aluno trava. Se precisar liberar, use Destravar parâmetros no quadro Empresas dos alunos.",
+    "Agora, o quadro Lançamentos da turma. Escolha o nível de ajuda. Livre: o aluno monta tudo sozinho.",
+    "Estrutura, que é o padrão: o cê-tê-cê mostra as linhas e os efeitos da operação. Completo: o cê-tê-cê também sugere as contas.",
+    "Cada lista de exercícios pode ter o seu próprio nível. Sugestão: Completo nos primeiros exercícios de sala, Estrutura na prática e Livre nas avaliações.",
+    "Por último, Considerar tributos nas operações: Não na cê-bê. Sim a partir de cê-í e cê-tê, quando compra e venda passam a incluir í-cê-éme-ésse, pis e cofins, ou o Simples Nacional.",
+    "Clique em Salvar. Os alunos já passam a ver na parametrização deles o que você fixou.",
+    "Pronto! A turma está configurada. No próximo vídeo, os planos de ensino."
+  ]
+}
