@@ -24,10 +24,10 @@ export const TUTORIAIS = [
 
   // ---------- professor (ordem do Guia do professor: preparar, acompanhar, corrigir, fechar) ----------
   { id: "p-comece", papel: "professor", tela: "inicio", grupo: "Comece aqui", titulo: "Comece aqui: o CTC do professor", duracao: "3 min", manual: "painel", arquivo: "professor-comece-aqui.mp4" },
-  { id: "p-turmas", papel: "professor", tela: "turmas", grupo: "1. Preparar a turma", titulo: "Criar a turma e matricular os alunos", duracao: "3 min", manual: "turmas", arquivo: null },
-  { id: "p-parametros", papel: "professor", tela: "turmas", grupo: "1. Preparar a turma", titulo: "Parâmetros e lançamentos da turma", duracao: "3 min", manual: "parametros", arquivo: null },
-  { id: "p-planos", papel: "professor", tela: "guia", grupo: "1. Preparar a turma", titulo: "Planos: Semestral, Anual e Sequência Didática", duracao: "4 min", manual: "guia", arquivo: null },
-  { id: "p-teste", papel: "professor", tela: "teste", grupo: "1. Preparar a turma", titulo: "Ver como aluno", duracao: "2 min", manual: "teste", arquivo: null },
+  { id: "p-turmas", papel: "professor", tela: "turmas", grupo: "1. Preparar a turma", titulo: "Criar a turma e matricular os alunos", duracao: "2 min", manual: "turmas", arquivo: "professor-turmas.mp4" },
+  { id: "p-parametros", papel: "professor", tela: "turmas", grupo: "1. Preparar a turma", titulo: "Parâmetros e lançamentos da turma", duracao: "1 min", manual: "parametros", arquivo: "professor-parametros.mp4" },
+  { id: "p-planos", papel: "professor", tela: "guia", grupo: "1. Preparar a turma", titulo: "Planos: Semestral, Anual e Sequência Didática", duracao: "2 min", manual: "guia", arquivo: "professor-planos.mp4" },
+  { id: "p-teste", papel: "professor", tela: "teste", grupo: "1. Preparar a turma", titulo: "Ver como aluno", duracao: "1 min", manual: "teste", arquivo: "professor-ver-como-aluno.mp4" },
   { id: "p-acompanhamento", papel: "professor", tela: "dashboard", grupo: "2. Acompanhar", titulo: "Dashboard e acompanhamento da turma", duracao: "3 min", manual: "dashboard", arquivo: null },
   { id: "p-mesa", papel: "professor", tela: "inicio", grupo: "2. Acompanhar", titulo: "Mesa: várias telas lado a lado", duracao: "2 min", manual: "mesa", arquivo: null },
   { id: "p-exercicios", papel: "professor", tela: "turmas", grupo: "3. Corrigir e orientar", titulo: "Exercícios: de sala, avaliativos e recuperação", duracao: "4 min", manual: "exercicios", arquivo: null },
