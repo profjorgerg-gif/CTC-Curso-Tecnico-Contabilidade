@@ -131,3 +131,24 @@ export function ComoMinistrar({ disciplina, n, titulo }) {
     </section>
   );
 }
+
+// Vídeos do CTC ligados a um módulo: cartões com capa; abrem no mesmo player dos tutoriais
+export function TutoriaisDoModulo({ lista }) {
+  const [aberto, setAberto] = useState(null);
+  if (!lista.length) return null;
+  return (
+    <section className="cartao" aria-label="Tutoriais do CTC para a prática deste módulo">
+      <h2 style={{ margin: 0 }}>▶ Tutoriais do CTC para a prática deste módulo ({lista.length})</h2>
+      <p className="suave pequeno" style={{ margin: 0 }}>Como fazer no CTC o que este módulo ensina, na sua empresa.</p>
+      <div className="tut-cartoes">
+        {lista.map((t) => (
+          <button key={t.id} type="button" className="tut-cartao" onClick={() => setAberto(t)}>
+            <span className="tut-capa" style={{ backgroundImage: `url(/tutoriais/${t.arquivo.replace(/\.mp4$/, ".jpg")})` }}><span className="tut-play">▶</span></span>
+            <span className="tut-cartao-texto"><strong>{t.titulo}</strong><span className="pequeno suave">{t.duracao}</span></span>
+          </button>
+        ))}
+      </div>
+      {aberto && <PlayerTutorial tutorial={aberto} aoFechar={() => setAberto(null)} />}
+    </section>
+  );
+}
