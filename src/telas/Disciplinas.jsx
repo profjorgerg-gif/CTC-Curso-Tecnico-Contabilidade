@@ -17,7 +17,8 @@ import { somenteLeitura } from "../lib/visualizacao";
 import { registrarProgresso } from "../lib/progresso";
 import { idEmpresa } from "../lib/empresas";
 import VideoAulas from "../componentes/VideoAulas";
-import { ComoMinistrar } from "../componentes/Tutoriais";
+import { ComoMinistrar, TutoriaisDoModulo } from "../componentes/Tutoriais";
+import { tutoriaisDaDisciplina, tutoriaisDoModulo } from "../dados/tutoriais";
 import { GERAL, chaveModulo, lerVideos } from "../lib/videoaulas";
 
 // Ementa oficial do componente curricular (texto literal do documento da SED/SC)
@@ -91,6 +92,7 @@ export default function Disciplinas({ sessao, papel, ir, rota }) {
         </div>
         {papel !== "aluno" && <ComoMinistrar disciplina={atual} n={nModulo} titulo={atual.modulos[nModulo - 1]} />}
         <VideoAulas key={`${atual.id}-${nModulo}`} disciplina={atual} chave={chaveModulo(nModulo)} todos={videos} aoMudar={setVideos} admin={admin} />
+        <TutoriaisDoModulo lista={tutoriaisDoModulo(atual.id, nModulo)} />
         <Teoria teoria={teoria} />
         {praticasDo(atual.id, nModulo).map((ex) => (ex.tipo === "balanco-sucessivo" ? <BalancoSucessivo key={ex.id} ex={ex} /> : ex.tipo === "razonetes" ? <Razonetes key={ex.id} ex={ex} /> : ex.tipo === "ficha-estoque" ? <FichaEstoque key={ex.id} ex={ex} /> : ex.tipo === "balancete" ? <BalanceteExercicio key={ex.id} ex={ex} /> : ex.tipo === "montar-dre" ? <MontarDreExercicio key={ex.id} ex={ex} /> : ex.tipo === "montar-linhas" ? <MontarLinhasExercicio key={ex.id} ex={ex} /> : null))}
         <ProximoPasso disciplina={atual} n={nModulo} papel={papel} ir={ir} empresaId={turmaDaDisc && sessao.perfil?.matricula ? idEmpresa(turmaDaDisc, sessao.perfil.matricula) : null} />
@@ -122,6 +124,7 @@ export default function Disciplinas({ sessao, papel, ir, rota }) {
           <span className="mono pequeno suave">ETAPA {atual.etapa} · {atual.sigla}</span>
           <h1>{atual.nome}</h1>
         </div>
+        <ResumoVideos disc={atual} videos={videos} ir={ir} />
         {EMENTAS[atual.id] && <Ementa e={EMENTAS[atual.id]} />}
         <VideoAulas key={`${atual.id}-geral`} disciplina={atual} chave={GERAL} titulo="Vídeos gerais da disciplina" todos={videos} aoMudar={setVideos} admin={admin} />
         <section className="cartao sem-padding">
@@ -135,10 +138,11 @@ export default function Disciplinas({ sessao, papel, ir, rota }) {
                   <span className="mono" style={{ color: "var(--destaque)", fontWeight: 600, minWidth: 28 }}>{String(i + 1).padStart(2, "0")}</span>
                   <span style={{ flex: 1, display: "flex", flexDirection: "column", gap: 4 }}>
                     {m}
-                    {(tem && situacao?.[i + 1]) || nVideos(i + 1) > 0 ? (
+                    {(tem && situacao?.[i + 1]) || nVideos(i + 1) > 0 || tutoriaisDoModulo(atual.id, i + 1).length > 0 ? (
                       <span style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                         {tem && situacao?.[i + 1] && <SeloTrilha s={situacao[i + 1]} />}
                         {nVideos(i + 1) > 0 && <span className="selo azul">▶ Vídeo-aulas ({nVideos(i + 1)})</span>}
+                        {tutoriaisDoModulo(atual.id, i + 1).length > 0 && <span className="selo azul">▶ Tutoriais do CTC ({tutoriaisDoModulo(atual.id, i + 1).length})</span>}
                       </span>
                     ) : null}
                   </span>
@@ -187,6 +191,25 @@ export default function Disciplinas({ sessao, papel, ir, rota }) {
         ))}
       </div>
     </>
+  );
+}
+
+// identificação dos vídeos da disciplina (no alto da página da disciplina)
+function ResumoVideos({ disc, videos }) {
+  const tut = tutoriaisDaDisciplina(disc.id);
+  const aulas = Object.values(videos || {}).reduce((s, l) => s + l.length, 0);
+  const modsTut = disc.modulos.map((_, i) => i + 1).filter((n) => tutoriaisDoModulo(disc.id, n).length);
+  return (
+    <section className="cartao" style={{ flexDirection: "row", gap: 16, alignItems: "center", flexWrap: "wrap", padding: "12px 18px" }} aria-label="Vídeos desta disciplina">
+      <span className="tut-play">▶</span>
+      <span style={{ flex: "1 1 300px" }}>
+        <strong>Vídeos desta disciplina</strong>
+        <span className="pequeno suave" style={{ display: "block" }}>
+          {tut.length} tutorial(is) do CTC{modsTut.length ? ` (módulos ${modsTut.map((n) => String(n).padStart(2, "0")).join(", ")})` : ""} · {aulas} vídeo-aula(s).
+          {" "}Em cada módulo, os vídeos ficam no alto da página; na lista abaixo, o selo ▶ mostra onde há vídeo.
+        </span>
+      </span>
+    </section>
   );
 }
 

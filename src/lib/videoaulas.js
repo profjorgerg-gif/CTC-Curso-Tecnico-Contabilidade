@@ -3,7 +3,7 @@
 // o CTC guarda só título e link. Só o administrador cadastra; todos os usuários confirmados assistem.
 // Firestore: videoaulas/{disciplinaId} = { modulos: { "00": [vídeos gerais], "01": [...], ... }, atualizadoEm }
 //   vídeo = { id, titulo, url, descricao }
-import { doc, getDoc, serverTimestamp, setDoc } from "./firestoreProtegido";
+import { collection, doc, getDoc, getDocs, serverTimestamp, setDoc } from "./firestoreProtegido";
 import { db } from "../firebase";
 import { auditar } from "./auditoria";
 
@@ -32,3 +32,11 @@ export async function salvarVideos(disciplinaId, modulos, resumo) {
 }
 
 export const novoIdVideo = () => `v${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+
+// quantos vídeo-aulas cada disciplina tem (para a trilha do Início) — { cb: 3, rh: 0, ... }
+export async function contarVideoaulas() {
+  const s = await getDocs(collection(db, "videoaulas"));
+  const r = {};
+  s.forEach((d) => { r[d.id] = Object.values(d.data().modulos || {}).reduce((t, l) => t + l.length, 0); });
+  return r;
+}

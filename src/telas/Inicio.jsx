@@ -5,6 +5,8 @@ import { lerUltimoBackup } from "../lib/backup";
 import { UltimoBackup } from "./Backup";
 import PainelProfessor from "./PainelProfessor";
 import { ComeceAqui } from "../componentes/Tutoriais";
+import { tutoriaisDaDisciplina } from "../dados/tutoriais";
+import { contarVideoaulas } from "../lib/videoaulas";
 
 const INTRO = {
   aluno: "Aqui ficam as suas disciplinas, as turmas em que você está matriculado e as consultas ao Banco de Dados do curso.",
@@ -16,6 +18,9 @@ export default function Inicio({ sessao, papel, ir }) {
   const { turmas, carregando, erro } = useTurmas(sessao);
   const minhas = new Set(turmas.map((t) => t.disciplina));
   const primeiroNome = (sessao.perfil?.nome || sessao.usuario.displayName || "").split(" ")[0];
+  const [aulas, setAulas] = useState({});
+  useEffect(() => { contarVideoaulas().then(setAulas).catch(() => setAulas({})); }, []);
+  const nVid = (id) => tutoriaisDaDisciplina(id).length + (aulas[id] || 0);
 
   return (
     <>
@@ -48,6 +53,7 @@ export default function Inicio({ sessao, papel, ir }) {
                 <span className="sigla">{d.sigla}</span>
                 <span style={{ fontSize: 14, fontWeight: 500, lineHeight: 1.3 }}>{d.nome}</span>
                 <span className={`selo ${status[1]}`} style={{ alignSelf: "flex-start" }}>{carregando ? "…" : status[0]}</span>
+                {nVid(d.id) > 0 && <span className="selo azul" style={{ alignSelf: "flex-start" }}>▶ {nVid(d.id)} vídeo(s)</span>}
               </button>
             );
           })}

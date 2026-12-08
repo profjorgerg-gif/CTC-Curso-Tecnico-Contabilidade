@@ -58,7 +58,7 @@ class Robo:
         return self.pg.get_by_text(t, exact=exact).locator("visible=true").first
 
 
-async def gravar(out, dur, seed, preparar, segs_fn, cookie_confirmado=True, logado=True, extra_ls=None):
+async def gravar(out, dur, seed, preparar, segs_fn, cookie_confirmado=True, logado=True, extra_ls=None, usuario=None):
     os.makedirs(out, exist_ok=True)
     prof = os.path.join(out, "perfil_chrome")
     shutil.rmtree(prof, ignore_errors=True)
@@ -76,13 +76,13 @@ async def gravar(out, dur, seed, preparar, segs_fn, cookie_confirmado=True, loga
         pg = ctx.pages[0]
         pg.set_default_timeout(12000)
         await pg.goto(URL)
-        await pg.evaluate("""([d, logado, ck]) => {
+        await pg.evaluate("""([d, logado, ck, uu]) => {
             localStorage.clear(); localStorage.setItem('mockdb', JSON.stringify(d));
-            const u = { uid: 'AL1', email: 'ana.demo@gmail.com', displayName: 'Ana Clara Souza' };
+            const u = uu || { uid: 'AL1', email: 'ana.demo@gmail.com', displayName: 'Ana Clara Souza' };
             localStorage.setItem('mockpopup', JSON.stringify(u));
             if (logado) localStorage.setItem('mockuser', JSON.stringify(u));
-            if (ck) document.cookie = `ctc-confirmado-AL1=${Date.now() + 3600e3}; path=/`;
-        }""", [seed, logado, cookie_confirmado])
+            if (ck) document.cookie = `ctc-confirmado-${u.uid}=${Date.now() + 3600e3}; path=/`;
+        }""", [seed, logado, cookie_confirmado, usuario])
         if extra_ls:
             await pg.evaluate("d => { for (const [k, v] of Object.entries(d)) localStorage.setItem(k, v); }", extra_ls)
         r = Robo(pg)
