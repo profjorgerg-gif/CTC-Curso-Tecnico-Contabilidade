@@ -634,7 +634,7 @@
     {
       "id": "tutoriais-producao",
       "fase": "Tutoriais",
-      "item": "Produzir os vídeos: os 12 do aluno ✓, o Comece aqui do professor ✓ e o bloco 1 do professor ✓ (verificação de 08/12/2026 lista o que falta abaixo)",
+      "item": "Produzir os vídeos: os 12 do aluno ✓, o Comece aqui do professor ✓ e os blocos 1 e 2 do professor ✓ (verificação de 08/12/2026 lista o que falta abaixo)",
       "quem": "Claude",
       "feito": false
     },
@@ -650,7 +650,7 @@
       "fase": "Tutoriais",
       "item": "Vídeos do professor, bloco 2 — Durante o semestre: Exercícios, Dashboard, Relatório de orientação, Notas, Suporte",
       "quem": "Claude",
-      "feito": false
+      "feito": true
     },
     {
       "id": "tutoriais-prof-bloco3",

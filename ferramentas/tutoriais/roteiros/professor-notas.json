@@ -1,0 +1,27 @@
+{
+  "titulo": "Notas e boletim",
+  "falas": [
+    "Neste vídeo você vai lançar as notas da turma e publicar o boletim.",
+    "Na página da turma, desça até Notas da turma. A média mínima é 6,0 e a frequência mínima é 75%.",
+    "As listas avaliativas entram aqui quando você clica em Fechar e lançar notas, no quadro de exercícios.",
+    "Avaliações feitas fora do CTC, como prova, seminário ou trabalho, entram pelo botão Avaliação manual.",
+    "Informe as aulas semanais. O CTC confere o número mínimo de instrumentos e quantos já têm recuperação paralela.",
+    "Digite a frequência de cada aluno, para a situação considerar os 75% mínimos. Vale sempre a maior nota entre o instrumento e a sua recuperação.",
+    "Marque publicar nas avaliações que os alunos podem ver e clique em Salvar e publicar para os alunos. Eles veem tudo em Minhas notas.",
+    "Exportar .csv leva as notas para o diário de classe.",
+    "No fim do semestre, Encerrar o semestre troca a situação para Aprovado ou Reprovado. Publique de novo para os alunos verem.",
+    "Pronto! Notas lançadas e boletim publicado. No próximo vídeo, o Suporte."
+  ],
+  "falas_voz": [
+    "Neste vídeo você vai lançar as notas da turma e publicar o boletim.",
+    "Na página da turma, desça até Notas da turma. A média mínima é seis e a frequência mínima é setenta e cinco por cento.",
+    "As listas avaliativas entram aqui quando você clica em Fechar e lançar notas, no quadro de exercícios.",
+    "Avaliações feitas fora do cê-tê-cê, como prova, seminário ou trabalho, entram pelo botão Avaliação manual.",
+    "Informe as aulas semanais. O cê-tê-cê confere o número mínimo de instrumentos e quantos já têm recuperação paralela.",
+    "Digite a frequência de cada aluno, para a situação considerar os setenta e cinco por cento mínimos. Vale sempre a maior nota entre o instrumento e a sua recuperação.",
+    "Marque publicar nas avaliações que os alunos podem ver e clique em Salvar e publicar para os alunos. Eles veem tudo em Minhas notas.",
+    "Exportar  cê-ésse-vê leva as notas para o diário de classe.",
+    "No fim do semestre, Encerrar o semestre troca a situação para Aprovado ou Reprovado. Publique de novo para os alunos verem.",
+    "Pronto! Notas lançadas e boletim publicado. No próximo vídeo, o Suporte."
+  ]
+}

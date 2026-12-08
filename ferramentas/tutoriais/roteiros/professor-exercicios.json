@@ -1,0 +1,31 @@
+{
+  "titulo": "Exercícios: de sala, avaliativos e recuperação",
+  "falas": [
+    "Neste vídeo você vai montar listas de exercícios para a turma: de sala, avaliativas e de recuperação.",
+    "Abra a página da turma e desça até Exercícios da turma. Além dos 8 fatos orientados, você gera listas de escrituração ou de questões teóricas.",
+    "Clique em Lista de escrituração. Dê um título e escolha a finalidade: Exercício de sala, para praticar, ou Exercício avaliativo, que compõe a nota.",
+    "Escolha também a ajuda nos lançamentos e, se quiser, o prazo.",
+    "Depois, a quantidade de fatos, a faixa de valores, o período e os tipos de operação: compras, vendas com a baixa do CMV, pagamentos, despesas e outros.",
+    "Clique em Gerar os fatos. O CTC monta a lista com o gabarito. Revise e clique em Enviar para a turma.",
+    "No exercício de sala, o aluno vê a correção na hora: Confere ou Diferente. Não gera nota.",
+    "No avaliativo, a correção fica oculta até você clicar em Liberar resultado. E, depois do prazo, a lista não aceita mais lançamentos.",
+    "Ao final, Fechar e lançar notas calcula a nota de cada aluno, acertos divididos pelo total, vezes dez, e grava no quadro de notas.",
+    "Gerar recuperação monta uma lista parecida só para quem ficou abaixo de 6,0. A nota entra como recuperação, e vale a maior.",
+    "Do mesmo jeito, Lista de questões teóricas sorteia questões do banco por módulo. E a Lista-modelo de regime de competência já vem pronta, com 11 fatos e gabarito.",
+    "Pronto! Agora você já sabe montar as listas da turma. No próximo vídeo, o Dashboard."
+  ],
+  "falas_voz": [
+    "Neste vídeo você vai montar listas de exercícios para a turma: de sala, avaliativas e de recuperação.",
+    "Abra a página da turma e desça até Exercícios da turma. Além dos 8 fatos orientados, você gera listas de escrituração ou de questões teóricas.",
+    "Clique em Lista de escrituração. Dê um título e escolha a finalidade: Exercício de sala, para praticar, ou Exercício avaliativo, que compõe a nota.",
+    "Escolha também a ajuda nos lançamentos e, se quiser, o prazo.",
+    "Depois, a quantidade de fatos, a faixa de valores, o período e os tipos de operação: compras, vendas com a baixa do cê-eme-vê, pagamentos, despesas e outros.",
+    "Clique em Gerar os fatos. O cê-tê-cê monta a lista com o gabarito. Revise e clique em Enviar para a turma.",
+    "No exercício de sala, o aluno vê a correção na hora: Confere ou Diferente. Não gera nota.",
+    "No avaliativo, a correção fica oculta até você clicar em Liberar resultado. E, depois do prazo, a lista não aceita mais lançamentos.",
+    "Ao final, Fechar e lançar notas calcula a nota de cada aluno, acertos divididos pelo total, vezes dez, e grava no quadro de notas.",
+    "Gerar recuperação monta uma lista parecida só para quem ficou abaixo de seis. A nota entra como recuperação, e vale a maior.",
+    "Do mesmo jeito, Lista de questões teóricas sorteia questões do banco por módulo. E a Lista-modelo de regime de competência já vem pronta, com 11 fatos e gabarito.",
+    "Pronto! Agora você já sabe montar as listas da turma. No próximo vídeo, o Dashboard."
+  ]
+}

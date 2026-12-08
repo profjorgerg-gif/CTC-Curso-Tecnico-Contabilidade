@@ -1,0 +1,29 @@
+{
+  "titulo": "Dashboard e acompanhamento da turma",
+  "falas": [
+    "Neste vídeo você vai acompanhar a turma pelo Dashboard e pelo Acompanhamento.",
+    "No menu, em Hoje, abra Dashboard da turma. Escolha a turma no topo. Atualizar relê os livros, as listas e as notas.",
+    "Os números do topo mostram os alunos ativos na semana, a média e a frequência, as entregas no prazo, os alunos em risco e o que aguarda você.",
+    "Em Precisa de atenção agora, os alunos aparecem do mais urgente ao menos, com os motivos. Abrir relatório leva direto ao relatório do aluno.",
+    "O Funil da trilha mostra quantos alunos concluíram cada etapa. A queda entre uma barra e a seguinte mostra onde a turma emperra.",
+    "Em Entregas por lista, você vê o andamento de cada lista e quem falta.",
+    "Os Erros mais comuns da turma ajudam a planejar a aula de revisão. E a Atividade das últimas 8 semanas mostra se a turma trabalha ao longo do mês ou só perto do prazo.",
+    "Imprimir sai em papel branco, e Exportar .csv gera a planilha com uma linha por aluno. O dashboard só lê: nada é gravado.",
+    "Para o detalhe de cada aluno, abra a página da turma, no quadro Acompanhamento da turma. Verde é feito, ocre é em andamento ou com diferença, cinza é não começou.",
+    "Use os filtros Só quem está atrasado e Só quem tem diferenças. E clique no nome do aluno para abrir a escrituração dele.",
+    "Pronto! Dashboard para a visão geral, Acompanhamento para o detalhe. No próximo vídeo, o Relatório de orientação."
+  ],
+  "falas_voz": [
+    "Neste vídeo você vai acompanhar a turma pelo Dashboard e pelo Acompanhamento.",
+    "No menu, em Hoje, abra Dashboard da turma. Escolha a turma no topo. Atualizar relê os livros, as listas e as notas.",
+    "Os números do topo mostram os alunos ativos na semana, a média e a frequência, as entregas no prazo, os alunos em risco e o que aguarda você.",
+    "Em Precisa de atenção agora, os alunos aparecem do mais urgente ao menos, com os motivos. Abrir relatório leva direto ao relatório do aluno.",
+    "O Funil da trilha mostra quantos alunos concluíram cada etapa. A queda entre uma barra e a seguinte mostra onde a turma emperra.",
+    "Em Entregas por lista, você vê o andamento de cada lista e quem falta.",
+    "Os Erros mais comuns da turma ajudam a planejar a aula de revisão. E a Atividade das últimas 8 semanas mostra se a turma trabalha ao longo do mês ou só perto do prazo.",
+    "Imprimir sai em papel branco, e Exportar  cê-ésse-vê gera a planilha com uma linha por aluno. O dashboard só lê: nada é gravado.",
+    "Para o detalhe de cada aluno, abra a página da turma, no quadro Acompanhamento da turma. Verde é feito, ocre é em andamento ou com diferença, cinza é não começou.",
+    "Use os filtros Só quem está atrasado e Só quem tem diferenças. E clique no nome do aluno para abrir a escrituração dele.",
+    "Pronto! Dashboard para a visão geral, Acompanhamento para o detalhe. No próximo vídeo, o Relatório de orientação."
+  ]
+}
