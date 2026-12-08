@@ -47,7 +47,8 @@ export function BotaoTutorial({ tutorial, rotulo = "▶ Tutorial", className = "
 
 // "Comece aqui" no Início
 export function ComeceAqui({ papel }) {
-  const lista = tutoriaisDe(papel).filter((t) => t.grupo === "Comece aqui");
+  const lista = tutoriaisDe(papel).filter((t) => t.grupo === "Comece aqui" && t.arquivo);
+  if (!lista.length) return null;
   const [aberto, setAberto] = useState(null);
   return (
     <section className="cartao tut-comece">
@@ -68,7 +69,9 @@ export function ComeceAqui({ papel }) {
 
 // Central de tutoriais (Ajuda do aluno / Guia Pedagógico do professor)
 export function CentralTutoriais({ papel, comConteudo = false }) {
-  const lista = tutoriaisDe(papel);
+  const proprios = tutoriaisDe(papel);
+  // o professor também vê os tutoriais do aluno (para indicar à turma)
+  const lista = papel === "aluno" ? proprios : [...proprios, ...tutoriaisDe("aluno").map((t) => ({ ...t, grupo: `Tutoriais do aluno · ${t.grupo}` }))];
   const grupos = [...new Set(lista.map((t) => t.grupo))];
   const [aberto, setAberto] = useState(null);
   const prontos = lista.filter((t) => t.arquivo).length;
@@ -77,20 +80,20 @@ export function CentralTutoriais({ papel, comConteudo = false }) {
       <section className="cartao">
         <h2 style={{ margin: 0 }}>Tutoriais em vídeo</h2>
         <p className="suave pequeno" style={{ margin: 0 }}>
-          Vídeos curtos sobre como usar cada tela, na ordem do menu. {prontos} de {lista.length} prontos — os demais mostram o roteiro enquanto o vídeo é produzido.
+          Vídeos curtos sobre como usar cada tela, na ordem do menu. {prontos} de {lista.length} já estão prontos; os marcados "Em produção" entram aqui assim que forem gravados.
         </p>
       </section>
       {grupos.map((g) => (
         <section key={g} className="cartao sem-padding">
           <div className="cartao-topo"><h2>{g}</h2></div>
           <ul className="tut-lista">
-            {lista.filter((t) => t.grupo === g).map((t, i) => (
+            {lista.filter((t) => t.grupo === g).map((t) => (
               <li key={t.id}>
-                <button type="button" onClick={() => setAberto(t)}>
+                <button type="button" disabled={!t.arquivo} onClick={() => setAberto(t)} style={t.arquivo ? {} : { cursor: "default", opacity: 0.55 }}>
                   <span className="tut-play">▶</span>
                   <span style={{ flex: 1 }}>{t.titulo}</span>
                   <span className="pequeno suave">{t.duracao}</span>
-                  <span className={`selo ${t.arquivo ? "verde" : "cinza"}`}>{t.arquivo ? "Pronto" : "Em produção"}</span>
+                  <span className={`selo ${t.arquivo ? "verde" : "cinza"}`}>{t.arquivo ? "Assistir" : "Em produção"}</span>
                 </button>
               </li>
             ))}
@@ -101,7 +104,7 @@ export function CentralTutoriais({ papel, comConteudo = false }) {
         <section className="cartao">
           <h2 style={{ margin: 0 }}>Vídeos de conteúdo</h2>
           <p className="suave pequeno" style={{ margin: 0 }}>
-            <b>Vídeo-aulas para os alunos</b> ficam em cada módulo (Disciplinas → disciplina → módulo). <b>Como ministrar o módulo</b> — vídeo só para o professor, com a sequência da aula, os pontos de atenção e os erros mais comuns dos alunos — fica no mesmo lugar, numa seção que o aluno não vê, e também na aba Slides.
+            <b>Vídeo-aulas para os alunos</b> ficam em cada módulo (Disciplinas → disciplina → módulo). <b>Como ministrar o módulo</b> — vídeo só para o professor, com a sequência da aula, os pontos de atenção e os erros mais comuns dos alunos — fica no mesmo lugar, numa seção que o aluno não vê.
           </p>
         </section>
       )}
@@ -133,13 +136,13 @@ export function ComoMinistrar({ disciplina, n, titulo }) {
 }
 
 // Vídeos do CTC ligados a um módulo: cartões com capa; abrem no mesmo player dos tutoriais
-export function TutoriaisDoModulo({ lista }) {
+export function TutoriaisDoModulo({ lista, titulo = "Tutoriais do CTC para a prática deste módulo", texto = "Como fazer no CTC o que este módulo ensina, na sua empresa." }) {
   const [aberto, setAberto] = useState(null);
   if (!lista.length) return null;
   return (
-    <section className="cartao" aria-label="Tutoriais do CTC para a prática deste módulo">
-      <h2 style={{ margin: 0 }}>▶ Tutoriais do CTC para a prática deste módulo ({lista.length})</h2>
-      <p className="suave pequeno" style={{ margin: 0 }}>Como fazer no CTC o que este módulo ensina, na sua empresa.</p>
+    <section className="cartao" aria-label={titulo}>
+      <h2 style={{ margin: 0 }}>▶ {titulo} ({lista.length})</h2>
+      <p className="suave pequeno" style={{ margin: 0 }}>{texto}</p>
       <div className="tut-cartoes">
         {lista.map((t) => (
           <button key={t.id} type="button" className="tut-cartao" onClick={() => setAberto(t)}>

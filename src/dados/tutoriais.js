@@ -11,16 +11,16 @@ export const TUTORIAIS = [
   // ---------- aluno (ordem do menu do aluno) ----------
   { id: "a-comece", modulos: { cb: [1] }, papel: "aluno", tela: "inicio", grupo: "Comece aqui", titulo: "Comece aqui: o CTC em 3 minutos", duracao: "2 min", manual: "ctc", arquivo: "aluno-comece-aqui.mp4" },
   { id: "a-entrada", papel: "aluno", tela: "inicio", grupo: "Comece aqui", titulo: "Primeiro acesso ao CTC", duracao: "1 min", manual: "entrada", arquivo: "aluno-primeiro-acesso.mp4" },
-  { id: "a-disciplinas", papel: "aluno", tela: "disciplinas", grupo: "Estudar", titulo: "Minhas disciplinas: estudar um módulo", duracao: "2 min", manual: "questionarios", arquivo: null },
+  { id: "a-disciplinas", modulos: { cb: [1] }, papel: "aluno", tela: "disciplinas", grupo: "Estudar", titulo: "Minhas disciplinas: estudar um módulo", duracao: "1 min", manual: "questionarios", arquivo: "aluno-minhas-disciplinas.mp4" },
   { id: "a-empresa", modulos: { cb: [1] }, papel: "aluno", tela: "empresa", grupo: "Minha empresa", titulo: "Minha empresa: cadastro", duracao: "1 min", manual: "empresa", arquivo: "aluno-minha-empresa.mp4" },
   { id: "a-parametrizacao", modulos: { cb: [1, 6] }, papel: "aluno", tela: "parametrizacao", grupo: "Minha empresa", titulo: "Parametrização", duracao: "1 min", manual: "parametrizacao", arquivo: "aluno-parametrizacao.mp4" },
   { id: "a-saldos", modulos: { cb: [4] }, papel: "aluno", tela: "escrituracao", etapa: "saldos", grupo: "Escrituração", titulo: "Saldos iniciais", duracao: "1 min", manual: "saldos", arquivo: "aluno-saldos-iniciais.mp4" },
   { id: "a-lancamentos", modulos: { cb: [3, 5, 6, 7] }, papel: "aluno", tela: "escrituracao", etapa: "lancamentos", grupo: "Escrituração", titulo: "Lançamentos (Livro Diário)", duracao: "1 min", manual: "lancamentos", arquivo: "aluno-lancamentos.mp4" },
-  { id: "a-roteiros", papel: "aluno", tela: "escrituracao", etapa: "roteiro", grupo: "Escrituração", titulo: "Fatos orientados e listas do professor", duracao: "3 min", manual: "roteiros", arquivo: null },
+  { id: "a-roteiros", modulos: { cb: [7] }, papel: "aluno", tela: "escrituracao", etapa: "roteiro", grupo: "Escrituração", titulo: "Fatos orientados e listas do professor", duracao: "1 min", manual: "roteiros", arquivo: "aluno-fatos-orientados.mp4" },
   { id: "a-relatorios", modulos: { cb: [5, 6, 8, 9, 10, 11, 12] }, papel: "aluno", tela: "escrituracao", etapa: "relatorios", grupo: "Escrituração", titulo: "Razão, estoque, balancete e demonstrações", duracao: "1 min", manual: "relatorios", arquivo: "aluno-relatorios.mp4" },
   { id: "a-questionarios", modulos: { cb: [3] }, papel: "aluno", tela: "questionarios", grupo: "Estudar", titulo: "Questionários", duracao: "1 min", manual: "questionarios", arquivo: "aluno-questionarios.mp4" },
-  { id: "a-notas", papel: "aluno", tela: "notas", grupo: "Acompanhar", titulo: "Minhas notas", duracao: "1 min", manual: "notas", arquivo: null },
-  { id: "a-suporte", papel: "aluno", tela: "suporte", grupo: "Acompanhar", titulo: "Suporte: abrir um chamado", duracao: "1 min", manual: "suporte", arquivo: null },
+  { id: "a-notas", papel: "aluno", tela: "notas", grupo: "Acompanhar", titulo: "Minhas notas", duracao: "1 min", manual: "notas", arquivo: "aluno-minhas-notas.mp4" },
+  { id: "a-suporte", papel: "aluno", tela: "suporte", grupo: "Acompanhar", titulo: "Suporte: abrir um chamado", duracao: "1 min", manual: "suporte", arquivo: "aluno-suporte.mp4" },
 
   // ---------- professor (ordem do Guia do professor: preparar, acompanhar, corrigir, fechar) ----------
   { id: "p-comece", papel: "professor", tela: "inicio", grupo: "Comece aqui", titulo: "Comece aqui: o CTC do professor", duracao: "3 min", manual: "painel", arquivo: "professor-comece-aqui.mp4" },
@@ -41,9 +41,14 @@ export const TUTORIAIS = [
 ];
 
 export const tutoriaisDe = (papel) => TUTORIAIS.filter((t) => t.papel === (papel === "aluno" ? "aluno" : "professor"));
+// tutorial da tela atual: só os que já têm vídeo; o professor, sem vídeo próprio para a tela,
+// vê o do aluno da mesma tela (ex.: Disciplinas, Suporte)
 export const tutorialDaTela = (papel, tela, etapa) => {
-  const lista = tutoriaisDe(papel).filter((t) => t.tela === tela);
-  return (etapa && lista.find((t) => t.etapa === etapa)) || lista.find((t) => !t.etapa) || lista[0] || null;
+  const achar = (lista) => {
+    const l = lista.filter((t) => t.tela === tela && t.arquivo);
+    return (etapa && l.find((t) => t.etapa === etapa)) || l.find((t) => !t.etapa) || l[0] || null;
+  };
+  return achar(tutoriaisDe(papel)) || (papel !== "aluno" ? achar(tutoriaisDe("aluno")) : null);
 };
 
 // tutoriais (com vídeo pronto) ligados a um módulo da disciplina — aparecem na lista de módulos e na página do módulo

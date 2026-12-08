@@ -1,0 +1,19 @@
+{
+  "titulo": "Minhas notas",
+  "falas": [
+    "Olá, turma! Neste vídeo vocês vão ver onde acompanhar as notas.",
+    "Cliquem em Minhas notas. Ali aparecem as notas que o professor publicou em cada turma.",
+    "Para cada avaliação, aparece a nota. Quando houver recuperação, vale a maior nota.",
+    "Embaixo ficam a média e a frequência.",
+    "Para ser aprovado: média igual ou maior que seis e frequência igual ou maior que setenta e cinco por cento.",
+    "A nota só aparece depois que o professor publicar. Se faltar alguma, falem com ele pelo Suporte."
+  ],
+  "falas_voz": [
+    "Olá, turma! Neste vídeo vocês vão ver onde acompanhar as notas.",
+    "Cliquem em Minhas notas. Ali aparecem as notas que o professor publicou em cada turma.",
+    "Para cada avaliação, aparece a nota. Quando houver recuperação, vale a maior nota.",
+    "Embaixo ficam a média e a frequência.",
+    "Para ser aprovado: média igual ou maior que seis e frequência igual ou maior que setenta e cinco por cento.",
+    "A nota só aparece depois que o professor publicar. Se faltar alguma, falem com ele pelo Suporte."
+  ]
+}

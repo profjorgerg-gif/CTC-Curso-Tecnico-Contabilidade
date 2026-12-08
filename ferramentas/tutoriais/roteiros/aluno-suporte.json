@@ -1,0 +1,23 @@
+{
+  "titulo": "Suporte: abrir um chamado",
+  "falas": [
+    "Olá, turma! Neste vídeo vocês vão ver como pedir ajuda pelo Suporte.",
+    "Cliquem em Suporte e escolham o tipo do chamado.",
+    "Escolham para quem: o professor da turma, para dúvidas de conteúdo, exercícios, escrituração e notas; ou o administrador, para acesso e erro no sistema.",
+    "Em Relacionado a, digam onde está a dúvida, por exemplo: Módulo 05, aba DRE.",
+    "Escrevam a mensagem e cliquem em Abrir chamado. Cada chamado recebe um número.",
+    "A resposta aparece no próprio chamado, aqui no Suporte.",
+    "Quando o professor devolver uma tarefa para refazer, chega um chamado com a orientação, e a lista fica reaberta até a data indicada.",
+    "Ao terminar, respondam o chamado. Pronto!"
+  ],
+  "falas_voz": [
+    "Olá, turma! Neste vídeo vocês vão ver como pedir ajuda pelo Suporte.",
+    "Cliquem em Suporte e escolham o tipo do chamado.",
+    "Escolham para quem: o professor da turma, para dúvidas de conteúdo, exercícios, escrituração e notas; ou o administrador, para acesso e erro no sistema.",
+    "Em Relacionado a, digam onde está a dúvida, por exemplo: Módulo 05, aba DRE.",
+    "Escrevam a mensagem e cliquem em Abrir chamado. Cada chamado recebe um número.",
+    "A resposta aparece no próprio chamado, aqui no Suporte.",
+    "Quando o professor devolver uma tarefa para refazer, chega um chamado com a orientação, e a lista fica reaberta até a data indicada.",
+    "Ao terminar, respondam o chamado. Pronto!"
+  ]
+}

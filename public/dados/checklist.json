@@ -634,7 +634,7 @@
     {
       "id": "tutoriais-producao",
       "fase": "Tutoriais",
-      "item": "Produzir os vídeos: Comece aqui do aluno ✓, trilha da CB ✓, Comece aqui do professor ✓; faltam Minhas disciplinas, Fatos orientados e listas, Minhas notas e Suporte (aluno) e os demais do professor",
+      "item": "Produzir os vídeos: os 12 do aluno ✓ e o Comece aqui do professor ✓; faltam os demais do professor (14) e os de Como ministrar",
       "quem": "Claude",
       "feito": false
     },
@@ -656,6 +656,13 @@
       "id": "videos-por-modulo",
       "fase": "Tutoriais",
       "item": "Vídeos identificados na trilha, na disciplina e nos módulos (tutoriais do CTC ligados a cada módulo + vídeo-aulas)",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "tutoriais-aluno-12",
+      "fase": "Tutoriais",
+      "item": "Os 12 tutoriais do aluno prontos; botões de tutorial só aparecem quando há vídeo pronto",
       "quem": "Claude",
       "feito": true
     }

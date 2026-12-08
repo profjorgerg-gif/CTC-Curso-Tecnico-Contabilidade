@@ -7,7 +7,7 @@ import { auth } from "../firebase";
 import { BotaoTutorial } from "./Tutoriais";
 import { TUTORIAIS } from "../dados/tutoriais";
 const RELATORIOS = ["razao", "estoque", "balancete", "dre", "are", "dlpa", "balanco"];
-const tutorialDaEtapa = (etapa) => TUTORIAIS.find((t) => t.papel === "aluno" && (t.etapa === (RELATORIOS.includes(etapa) ? "relatorios" : etapa) || (!t.etapa && t.tela === etapa)));
+const tutorialDaEtapa = (etapa) => TUTORIAIS.find((t) => t.papel === "aluno" && t.arquivo && (t.etapa === (RELATORIOS.includes(etapa) ? "relatorios" : etapa) || (!t.etapa && t.tela === etapa)));
 
 const COR = {
   al: ["var(--verde-claro)", "var(--verde)"],
