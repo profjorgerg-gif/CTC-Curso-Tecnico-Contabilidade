@@ -194,22 +194,14 @@ export default function Disciplinas({ sessao, papel, ir, rota }) {
   );
 }
 
-// identificação dos vídeos da disciplina (no alto da página da disciplina)
+// vídeos da disciplina (no alto da página da disciplina): os tutoriais do CTC, para assistir aqui mesmo
 function ResumoVideos({ disc, videos }) {
   const tut = tutoriaisDaDisciplina(disc.id);
   const aulas = Object.values(videos || {}).reduce((s, l) => s + l.length, 0);
-  const modsTut = disc.modulos.map((_, i) => i + 1).filter((n) => tutoriaisDoModulo(disc.id, n).length);
+  if (!tut.length) return null;
   return (
-    <section className="cartao" style={{ flexDirection: "row", gap: 16, alignItems: "center", flexWrap: "wrap", padding: "12px 18px" }} aria-label="Vídeos desta disciplina">
-      <span className="tut-play">▶</span>
-      <span style={{ flex: "1 1 300px" }}>
-        <strong>Vídeos desta disciplina</strong>
-        <span className="pequeno suave" style={{ display: "block" }}>
-          {tut.length} tutorial(is) do CTC{modsTut.length ? ` (módulos ${modsTut.map((n) => String(n).padStart(2, "0")).join(", ")})` : ""} · {aulas} vídeo-aula(s).
-          {" "}Em cada módulo, os vídeos ficam no alto da página; na lista abaixo, o selo ▶ mostra onde há vídeo.
-        </span>
-      </span>
-    </section>
+    <TutoriaisDoModulo lista={tut} titulo="Vídeos desta disciplina"
+      texto={`Tutoriais do CTC para a prática da disciplina${aulas ? ` · ${aulas} vídeo-aula(s) nos módulos` : ""}. Clique para assistir. Na lista de módulos abaixo, o selo ▶ mostra em quais módulos cada vídeo aparece.`} />
   );
 }
 
