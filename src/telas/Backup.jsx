@@ -98,8 +98,8 @@ function BackupTurma({ sessao, ehAdmin }) {
     <section className="cartao">
       <h2>Backup da turma</h2>
       <p className="suave pequeno">
-        Baixa a turma escolhida com a lista de alunos e a situação de cada matrícula. A partir da Fase 2, inclui
-        também o trabalho de cada aluno. {ehAdmin ? "" : "Se for preciso restaurar, o administrador faz isso a partir do backup completo."}
+        Baixa a turma escolhida: a lista de alunos e a situação de cada matrícula, as empresas e os lançamentos de
+        cada aluno, as listas, as respostas, as notas e os planos. {ehAdmin ? "" : "Se for preciso restaurar, o administrador faz isso a partir do backup completo."}
       </p>
       {erro && <div className="aviso erro">{erro}</div>}
       {!carregando && turmas.length === 0 && <div className="aviso atencao">Você ainda não tem turmas.</div>}
