@@ -1,0 +1,29 @@
+{
+  "titulo": "Certificação",
+  "falas": [
+    "Neste vídeo você vai emitir os certificados de conclusão dos alunos aprovados.",
+    "No menu, em Hoje, abra Certificação e escolha a turma.",
+    "Em Dados do certificado, escolha o curso: Contabilidade, Administração, Logística, Qualidade, Recursos Humanos, Marketing ou outro. Uma mesma disciplina pode fazer parte de cursos diferentes.",
+    "Confira o período, quem assina, o local e a data. Mostrar a frequência no verso é opcional.",
+    "A carga horária de cada disciplina vem da matriz do curso. Ajuste se, no curso escolhido, for diferente.",
+    "Na lista, cada disciplina mostra a média e a frequência do aluno. Só entram no certificado as disciplinas aprovadas: média 6,0 e frequência de 75%.",
+    "Emitir para os aprovados gera de uma vez os certificados de todos os alunos aprovados em todas as disciplinas da turma.",
+    "Na Seleção manual, marque os alunos e clique em Emitir certificados. Ela serve também para certificar só as disciplinas aprovadas de quem reprovou em alguma.",
+    "Sai um certificado por aluno, em A4 deitado. Na frente, o texto. No verso, as disciplinas, a carga horária, a nota, a frequência e o conteúdo programático.",
+    "Na janela de impressão, marque Frente e verso, virando pela borda longa, ou salve em PDF. O certificado é da plataforma CTC, sem vínculo com escola ou órgão público.",
+    "Pronto! Nada é gravado: o número do certificado é sempre o mesmo para o mesmo aluno na turma."
+  ],
+  "falas_voz": [
+    "Neste vídeo você vai emitir os certificados de conclusão dos alunos aprovados.",
+    "No menu, em Hoje, abra Certificação e escolha a turma.",
+    "Em Dados do certificado, escolha o curso: Contabilidade, Administração, Logística, Qualidade, Recursos Humanos, Marketing ou outro. Uma mesma disciplina pode fazer parte de cursos diferentes.",
+    "Confira o período, quem assina, o local e a data. Mostrar a frequência no verso é opcional.",
+    "A carga horária de cada disciplina vem da matriz do curso. Ajuste se, no curso escolhido, for diferente.",
+    "Na lista, cada disciplina mostra a média e a frequência do aluno. Só entram no certificado as disciplinas aprovadas: média seis e frequência de setenta e cinco por cento.",
+    "Emitir para os aprovados gera de uma vez os certificados de todos os alunos aprovados em todas as disciplinas da turma.",
+    "Na Seleção manual, marque os alunos e clique em Emitir certificados. Ela serve também para certificar só as disciplinas aprovadas de quem reprovou em alguma.",
+    "Sai um certificado por aluno, em á quatro deitado. Na frente, o texto. No verso, as disciplinas, a carga horária, a nota, a frequência e o conteúdo programático.",
+    "Na janela de impressão, marque Frente e verso, virando pela borda longa, ou salve em pê-dê-éfe. O certificado é da plataforma cê-tê-cê, sem vínculo com escola ou órgão público.",
+    "Pronto! Nada é gravado: o número do certificado é sempre o mesmo para o mesmo aluno na turma."
+  ]
+}

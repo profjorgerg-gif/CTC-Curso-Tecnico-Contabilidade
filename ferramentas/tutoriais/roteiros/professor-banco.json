@@ -1,0 +1,31 @@
+{
+  "titulo": "Banco de Dados: questões, INSS, IRRF e folha",
+  "falas": [
+    "Neste vídeo você vai conhecer o Banco de Dados, a base consultada por todas as disciplinas.",
+    "No menu, em Preparar e consultar, abra Banco de Dados. Cada aba é uma consulta.",
+    "No Plano de Contas estão as contas com código, natureza, tipo e a demonstração para onde vão. O professor pode corrigir, e cada alteração fica no histórico.",
+    "CFOP, NCM e IBS/CBS são consultas de apoio para as operações com tributos.",
+    "Na aba INSS, a tabela de 2026 com as faixas progressivas, a parcela a deduzir e a fórmula de cada faixa.",
+    "Mais abaixo, o Simulador do INSS. Digite um salário e veja o cálculo faixa a faixa e pela parcela a deduzir. As duas formas dão o mesmo resultado.",
+    "Na aba IRRF, a tabela mensal, a dedução por dependente, o desconto simplificado e a redução da Lei 15.270. O simulador mostra a base, o imposto pela tabela e a redução.",
+    "Na aba Folha de Pagamento, as fórmulas da folha: hora de trabalho, horas extras, adicionais, DSR, faltas, bases do INSS e do FGTS, férias, 13º e rescisão.",
+    "Cada fórmula vem com um exemplo resolvido: a fórmula, a substituição e o resultado. Bom para usar em aula, junto com os alunos.",
+    "No Banco de questões ficam as questões teóricas por módulo, com gabarito e explicação. Só professores veem; os alunos recebem as questões nas listas, sem o gabarito.",
+    "O administrador importa o arquivo do banco e atualiza as tabelas de INSS e IRRF no início de cada ano. Tudo fica no Histórico de alterações.",
+    "Pronto! No próximo vídeo, o Backup."
+  ],
+  "falas_voz": [
+    "Neste vídeo você vai conhecer o Banco de Dados, a base consultada por todas as disciplinas.",
+    "No menu, em Preparar e consultar, abra Banco de Dados. Cada aba é uma consulta.",
+    "No Plano de Contas estão as contas com código, natureza, tipo e a demonstração para onde vão. O professor pode corrigir, e cada alteração fica no histórico.",
+    "cê-fópi, ene-cê-éme e í-bê-ésse e cê-bê-ésse são consultas de apoio para as operações com tributos.",
+    "Na aba í-ene-ésse-ésse, a tabela de 2026 com as faixas progressivas, a parcela a deduzir e a fórmula de cada faixa.",
+    "Mais abaixo, o Simulador do í-ene-ésse-ésse. Digite um salário e veja o cálculo faixa a faixa e pela parcela a deduzir. As duas formas dão o mesmo resultado.",
+    "Na aba í-erre-erre-éfe, a tabela mensal, a dedução por dependente, o desconto simplificado e a redução da Lei 15.270. O simulador mostra a base, o imposto pela tabela e a redução.",
+    "Na aba Folha de Pagamento, as fórmulas da folha: hora de trabalho, horas extras, adicionais, dê-ésse-érre, faltas, bases do í-ene-ésse-ésse e do éfe-gê-tê-ésse, férias, décimo terceiro e rescisão.",
+    "Cada fórmula vem com um exemplo resolvido: a fórmula, a substituição e o resultado. Bom para usar em aula, junto com os alunos.",
+    "No Banco de questões ficam as questões teóricas por módulo, com gabarito e explicação. Só professores veem; os alunos recebem as questões nas listas, sem o gabarito.",
+    "O administrador importa o arquivo do banco e atualiza as tabelas de í-ene-ésse-ésse e í-erre-erre-éfe no início de cada ano. Tudo fica no Histórico de alterações.",
+    "Pronto! No próximo vídeo, o Backup."
+  ]
+}

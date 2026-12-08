@@ -1,0 +1,27 @@
+{
+  "titulo": "Mesa: várias telas lado a lado",
+  "falas": [
+    "Neste vídeo você vai usar a Mesa para trabalhar com várias telas ao mesmo tempo.",
+    "Na barra superior, clique em Mesa. As telas passam a abrir em janelas, os menus ficam no topo e as janelas abertas aparecem na barra de baixo.",
+    "Abra as telas pelos menus. Por exemplo: Dashboard da turma e Suporte.",
+    "Arraste uma janela pelo título. Leve até a borda esquerda ou direita para ocupar meia tela, ou use os botões de encaixe.",
+    "Duplo clique no título maximiza a janela. Os outros botões minimizam ou fecham.",
+    "Lado a lado e Cascata arrumam todas as janelas de uma vez.",
+    "Cada janela mostra a mesma tela do menu lateral, e nada muda nos dados. Imprimir imprime a janela da frente.",
+    "Para voltar ao formato de sempre, clique em Menu lateral. A sua escolha fica guardada neste navegador.",
+    "A Mesa fica desligada na conta de teste e na visualização de um aluno.",
+    "Pronto! Use a Mesa quando precisar comparar telas, por exemplo, o dashboard e o suporte."
+  ],
+  "falas_voz": [
+    "Neste vídeo você vai usar a Mesa para trabalhar com várias telas ao mesmo tempo.",
+    "Na barra superior, clique em Mesa. As telas passam a abrir em janelas, os menus ficam no topo e as janelas abertas aparecem na barra de baixo.",
+    "Abra as telas pelos menus. Por exemplo: Dashboard da turma e Suporte.",
+    "Arraste uma janela pelo título. Leve até a borda esquerda ou direita para ocupar meia tela, ou use os botões de encaixe.",
+    "Duplo clique no título maximiza a janela. Os outros botões minimizam ou fecham.",
+    "Lado a lado e Cascata arrumam todas as janelas de uma vez.",
+    "Cada janela mostra a mesma tela do menu lateral, e nada muda nos dados. Imprimir imprime a janela da frente.",
+    "Para voltar ao formato de sempre, clique em Menu lateral. A sua escolha fica guardada neste navegador.",
+    "A Mesa fica desligada na conta de teste e na visualização de um aluno.",
+    "Pronto! Use a Mesa quando precisar comparar telas, por exemplo, o dashboard e o suporte."
+  ]
+}
