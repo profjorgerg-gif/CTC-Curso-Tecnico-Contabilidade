@@ -22,6 +22,7 @@ export const TUTORIAIS = [
   { id: "a-notas", papel: "aluno", tela: "notas", grupo: "Acompanhar", titulo: "Minhas notas", duracao: "1 min", manual: "notas", arquivo: "aluno-minhas-notas.mp4" },
   { id: "a-turmas", papel: "aluno", tela: "turmas", grupo: "Acompanhar", titulo: "Minhas turmas", duracao: "1 min", manual: "minhas-turmas", arquivo: "aluno-minhas-turmas.mp4" },
   { id: "a-consultas", papel: "aluno", tela: "banco", grupo: "Acompanhar", titulo: "Consultas: as tabelas das suas disciplinas", duracao: "1 min", manual: "consultas", arquivo: "aluno-consultas.mp4" },
+  { id: "a-plano-contas", modulos: { cb: [2] }, papel: "aluno", tela: "banco", grupo: "Estudar", titulo: "Plano de Contas: o que é e como usar", duracao: "2 min", manual: "consultas", arquivo: "aluno-plano-de-contas.mp4" },
   { id: "a-suporte", papel: "aluno", tela: "suporte", grupo: "Acompanhar", titulo: "Suporte: abrir um chamado", duracao: "1 min", manual: "suporte", arquivo: "aluno-suporte.mp4" },
 
   // ---------- professor (ordem do Guia do professor: preparar, acompanhar, corrigir, fechar) ----------
