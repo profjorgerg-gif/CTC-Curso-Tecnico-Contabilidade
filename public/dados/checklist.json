@@ -674,6 +674,13 @@
       "feito": true
     },
     {
+      "id": "slides-no-modulo",
+      "fase": "Tutoriais",
+      "item": "Slides dentro da página de cada módulo (só o professor vê), com Apresentar e Imprimir / PDF; a aba Slides do Guia fica como índice",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
       "id": "tutoriais-pratica",
       "fase": "Tutoriais",
       "item": "Tutoriais de prática por disciplina: CB módulo 02 (Plano de Contas) ✓; faltam RH (folha, INSS, IRRF), depois CT, CI, CA e AGB",

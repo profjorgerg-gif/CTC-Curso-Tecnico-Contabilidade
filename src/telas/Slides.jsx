@@ -67,7 +67,35 @@ export function Slides() {
   );
 }
 
-function Apresentacao({ ap, disciplina, aoFechar }) {
+// Slides dentro da página do módulo (só o professor vê): apresentar ali mesmo ou imprimir.
+export function SlidesDoModulo({ disciplina, n }) {
+  const ap = apresentacoesDe(disciplina.id).find((a) => a.modulo === disciplina.modulos[n - 1]);
+  const [aberta, setAberta] = useState(false);
+  const caixa = useRef(null);
+  useEffect(() => { if (aberta) caixa.current?.scrollIntoView({ block: "start", behavior: "smooth" }); }, [aberta]);
+  if (!ap) return null;
+  if (aberta) return (
+    <section ref={caixa} className="cartao" aria-label="Slides do módulo" style={{ gap: 10, scrollMarginTop: 12 }}>
+      {/* largura limitada para o slide inteiro caber na tela; para projetar, "Tela cheia" */}
+      <div style={{ width: "100%", maxWidth: "calc((100vh - 230px) * 16 / 9)", margin: "0 auto", display: "flex", flexDirection: "column", gap: 10 }}>
+        <Apresentacao ap={ap} disciplina={disciplina} aoFechar={() => setAberta(false)} voltar="✕ Fechar slides" />
+      </div>
+    </section>
+  );
+  return (
+    <section className="cartao" aria-label="Slides do módulo" style={{ padding: "10px 16px", gap: 8 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
+        <strong style={{ fontSize: 14 }}>🎞 Slides do módulo <span className="pequeno suave" style={{ fontWeight: 400 }}>· {slidesDe(ap, disciplina).length + 1} slides</span> <span className="selo ocre" style={{ marginLeft: 6 }}>só o professor vê</span></strong>
+        <span style={{ display: "flex", gap: 8 }}>
+          <button type="button" className="botao pequeno" onClick={() => setAberta(true)}>▶ Apresentar</button>
+          <button type="button" className="botao secundario pequeno" onClick={() => imprimir(ap, disciplina)}>Imprimir / PDF</button>
+        </span>
+      </div>
+    </section>
+  );
+}
+
+function Apresentacao({ ap, disciplina, aoFechar, voltar = "← Módulos" }) {
   const lista = slidesDe(ap, disciplina);
   const total = lista.length + 1; // + capa
   const [i, setI] = useState(0);
@@ -92,7 +120,7 @@ function Apresentacao({ ap, disciplina, aoFechar }) {
   return (
     <>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-        <button className="botao secundario pequeno" onClick={aoFechar}>← Módulos</button>
+        <button className="botao secundario pequeno" onClick={aoFechar}>{voltar}</button>
         <strong style={{ marginRight: "auto" }}>{disciplina.sigla} · {ap.titulo}</strong>
         <label className="pequeno" style={{ display: "flex", gap: 6, alignItems: "center" }}>
           <input type="checkbox" style={{ minHeight: 0 }} checked={notas} onChange={(e) => setNotas(e.target.checked)} /> Notas do professor
