@@ -5,6 +5,8 @@ import { useEffect, useMemo, useState } from "react";
 import { traduzirErro } from "../lib/sessao";
 import { useTurmas } from "../lib/useTurmas";
 import { disciplinaPorId } from "../dados/disciplinas";
+import { praticasDo } from "../dados/praticas";
+import { notasDasAtividades } from "../lib/atividadesModulos";
 import {
   csvDasNotas, excluirAvaliacao, fmtNota, FONTE_PPC, FREQUENCIA_MINIMA, lerBoletim, lerNotasDaTurma, MEDIA_MINIMA, mediaDoAluno,
   minimoDeInstrumentos, notaFinal, pendentesDoAluno, novoIdAvaliacao, publicarBoletins, salvarConfigAvaliacao, salvarNotas, situacao,
@@ -86,6 +88,22 @@ export function NotasDaTurma({ turma, alunos, aoSalvarTurma }) {
     setAvaliacoes((l) => [...l, { id: novoIdAvaliacao(), titulo: nova.titulo.trim(), tipo: "manual", peso: Number(nova.peso) || 1, publicada: false, ordem: Date.now(), notas: {} }]);
     setNova(null); setAlterado(true);
   };
+  // instrumento automático "Atividades dos módulos" (revisão da CB, 09/12/2026): nota = exercícios de
+  // fixação concluídos sem ver a resposta ÷ exercícios da disciplina × 10; "Atualizar" recalcula
+  const idAtividades = `atividades_${turma.disciplina || "cb"}`;
+  const temAtividades = !!praticasDo(turma.disciplina || "cb", 1).length;
+  const calcularAtividades = async (av) => {
+    setOcupado(true); setMsg({});
+    try {
+      const r = await notasDasAtividades(alunos, turma.disciplina || "cb");
+      const notas = Object.fromEntries(alunos.map((a) => [a.matricula, { nota: r[a.matricula]?.nota ?? 0, rec: av?.notas?.[a.matricula]?.rec ?? null }]));
+      const base = av || { id: idAtividades, titulo: "Atividades dos módulos", tipo: "atividades", peso: 1, publicada: false, ordem: Date.now() };
+      setAvaliacoes((l) => (av ? l.map((x) => (x.id === av.id ? { ...x, notas } : x)) : [...l, { ...base, notas }]));
+      setAlterado(true);
+      setMsg({ texto: `Notas das atividades ${av ? "atualizadas" : "calculadas"}. Clique em "Salvar" para gravar.` });
+    } catch (e) { setMsg({ tipo: "erro", texto: traduzirErro(e) }); }
+    setOcupado(false);
+  };
   const excluir = async (av) => {
     if (!window.confirm(`Excluir a avaliação "${av.titulo}" e as notas dela?`)) return;
     try {
@@ -139,7 +157,8 @@ export function NotasDaTurma({ turma, alunos, aoSalvarTurma }) {
                   <th key={av.id} style={{ minWidth: 150, verticalAlign: "top" }}>
                     <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                       <span>{av.titulo}</span>
-                      <span className="pequeno suave" style={{ fontWeight: 400 }}>{av.tipo === "lista" ? "lista avaliativa" : "avaliação manual"}</span>
+                      <span className="pequeno suave" style={{ fontWeight: 400 }}>{av.tipo === "lista" ? "lista avaliativa" : av.tipo === "atividades" ? "automática: exercícios dos módulos" : "avaliação manual"}</span>
+                      {av.tipo === "atividades" && <button type="button" className="botao secundario pequeno" style={{ alignSelf: "flex-start" }} disabled={ocupado} onClick={() => calcularAtividades(av)} title="Recalcula pelos exercícios que os alunos concluíram até agora">Atualizar</button>}
                       <label className="pequeno" style={{ fontWeight: 400, display: "flex", gap: 6, alignItems: "center" }}>
                         peso <input aria-label={`Peso de ${av.titulo}`} type="number" min="0.5" step="0.5" className="mono" value={av.peso ?? 1} onChange={(e) => mudarAv(av.id, "peso", e.target.value)} style={{ ...caixaNota, width: 56 }} />
                       </label>
@@ -167,11 +186,11 @@ export function NotasDaTurma({ turma, alunos, aoSalvarTurma }) {
                     {avaliacoes.map((av) => {
                       const n = av.notas?.[a.matricula] || {};
                       const fin = notaFinal(limpar({ notas: { x: n } }).notas.x);
-                      const daLista = av.tipo === "lista";
+                      const daLista = av.tipo === "lista" || av.tipo === "atividades";
                       return (
                         <td key={av.id}>
                           <div style={{ display: "flex", gap: 4, alignItems: "center", flexWrap: "wrap" }}>
-                            <input aria-label={`${av.titulo} — nota de ${a.nome}`} title={daLista ? "Calculada pela lista (acertos ÷ total × 10)" : "Nota"} type="number" min="0" max="10" step="0.1" className="mono"
+                            <input aria-label={`${av.titulo} — nota de ${a.nome}`} title={av.tipo === "atividades" ? "Exercícios dos módulos concluídos sem ver a resposta ÷ total × 10" : daLista ? "Calculada pela lista (acertos ÷ total × 10)" : "Nota"} type="number" min="0" max="10" step="0.1" className="mono"
                               value={n.nota ?? ""} readOnly={daLista} onChange={(e) => mudarNota(av.id, a.matricula, "nota", e.target.value)} style={caixaNota} />
                             <input aria-label={`${av.titulo} — recuperação de ${a.nome}`} title={av.recuperacaoListaId ? "Calculada pela lista de recuperação" : "Recuperação paralela"} placeholder="rec." type="number" min="0" max="10" step="0.1" className="mono"
                               value={n.rec ?? ""} readOnly={!!av.recuperacaoListaId} onChange={(e) => mudarNota(av.id, a.matricula, "rec", e.target.value)} style={caixaNota} />
@@ -209,12 +228,13 @@ export function NotasDaTurma({ turma, alunos, aoSalvarTurma }) {
           <button type="button" className="botao secundario" onClick={() => setNova(null)}>Cancelar</button>
         </div>
       ) : (
-        <p className="pequeno suave" style={{ margin: 0 }}>As listas avaliativas entram aqui quando você clica em "Fechar e lançar notas" no quadro de exercícios. Avaliações feitas fora do CTC entram como avaliação manual.</p>
+        <p className="pequeno suave" style={{ margin: 0 }}>As listas avaliativas entram aqui quando você clica em "Fechar e lançar notas" no quadro de exercícios. Avaliações feitas fora do CTC entram como avaliação manual. A nota automática "Atividades dos módulos" vem dos exercícios de fixação concluídos sem ver a resposta (botão "Atualizar" para recalcular).</p>
       )}
 
       {msg.texto && <div className={`aviso ${msg.tipo || ""}`} role="status">{msg.texto}</div>}
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
         {!nova && <button type="button" className="botao secundario" onClick={() => setNova({ titulo: "", peso: 1 })}>+ Avaliação manual</button>}
+        {!nova && temAtividades && avaliacoes && !avaliacoes.some((a) => a.tipo === "atividades") && <button type="button" className="botao secundario" disabled={ocupado} onClick={() => calcularAtividades(null)} title="Nota automática pelos exercícios de fixação dos módulos">+ Atividades dos módulos</button>}
         <button type="button" className="botao secundario" disabled={ocupado || !avaliacoes} onClick={() => salvar(false)}>Salvar</button>
         <button type="button" className="botao" disabled={ocupado || !avaliacoes} onClick={() => salvar(true)}>{ocupado ? "Gravando…" : "Salvar e publicar para os alunos"}</button>
         <button type="button" className="botao secundario" disabled={!avaliacoes?.length} onClick={baixarCsv}>Exportar .csv</button>
