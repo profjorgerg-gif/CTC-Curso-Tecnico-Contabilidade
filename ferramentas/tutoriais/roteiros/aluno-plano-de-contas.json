@@ -9,7 +9,7 @@
     "No CTC, os grupos são: 1 Ativo, 2 Passivo, 3 Patrimônio Líquido, 4 Receitas, 5 Despesas, 6 Custos, 7 Resultado e 8 Compensação.",
     "Ativo, Despesas e Custos têm natureza devedora: aumentam com débito. Passivo, Patrimônio Líquido e Receitas têm natureza credora: aumentam com crédito. As redutoras, como a Depreciação Acumulada, têm natureza oposta à do grupo.",
     "Para consultar, abra Consultas, na aba Plano de Contas. Cada linha mostra o código, a conta, a natureza, o tipo e a demonstração para onde vai: BP, o Balanço Patrimonial, ou DRE.",
-    "Use a busca por código ou por nome. Digite fornecedores: aparece a conta sintética Fornecedores e, abaixo dela, as analíticas Duplicatas a Pagar e Fornecedores Diversos.",
+    "Use a busca. Pelo nome: digite fornecedores e aparecem Fornecedores, Fornecedores Diversos e Adiantamento a Fornecedores, que fica no Ativo. Pelo código: digite 2.1.1, com ponto no final, e aparecem as analíticas que ficam abaixo de Fornecedores.",
     "Na Escrituração, o campo da conta busca no mesmo plano, mas só lista as contas que recebem lançamento. Ao escolher, o CTC mostra o grupo e a natureza da conta.",
     "Dica: antes de lançar, pergunte o que aconteceu e em que grupo está a conta. A natureza diz se ela aumenta a débito ou a crédito.",
     "Pronto! O plano de contas é a base de toda a escrituração. Estude o módulo 02 e use as Consultas sempre que tiver dúvida."
@@ -23,7 +23,7 @@
     "No cê-tê-cê, os grupos são: 1 Ativo, 2 Passivo, 3 Patrimônio Líquido, 4 Receitas, 5 Despesas, 6 Custos, 7 Resultado e 8 Compensação.",
     "Ativo, Despesas e Custos têm natureza devedora: aumentam com débito. Passivo, Patrimônio Líquido e Receitas têm natureza credora: aumentam com crédito. As redutoras, como a Depreciação Acumulada, têm natureza oposta à do grupo.",
     "Para consultar, abra Consultas, na aba Plano de Contas. Cada linha mostra o código, a conta, a natureza, o tipo e a demonstração para onde vai: bê-pê, o Balanço Patrimonial, ou dê-erre-é.",
-    "Use a busca por código ou por nome. Digite fornecedores: aparece a conta sintética Fornecedores e, abaixo dela, as analíticas Duplicatas a Pagar e Fornecedores Diversos.",
+    "Use a busca. Pelo nome: digite fornecedores e aparecem Fornecedores, Fornecedores Diversos e Adiantamento a Fornecedores, que fica no Ativo. Pelo código: digite dois ponto um ponto um, com ponto no final, e aparecem as analíticas que ficam abaixo de Fornecedores.",
     "Na Escrituração, o campo da conta busca no mesmo plano, mas só lista as contas que recebem lançamento. Ao escolher, o cê-tê-cê mostra o grupo e a natureza da conta.",
     "Dica: antes de lançar, pergunte o que aconteceu e em que grupo está a conta. A natureza diz se ela aumenta a débito ou a crédito.",
     "Pronto! O plano de contas é a base de toda a escrituração. Estude o módulo zero dois e use as Consultas sempre que tiver dúvida."
