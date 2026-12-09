@@ -186,9 +186,9 @@
     {
       "id": "banco-cb-completo",
       "fase": "Fase 2 — Contabilidade Básica",
-      "item": "Conferir em Banco de Dados → Banco de questões que a CB tem questões nos 12 módulos (importar os que faltarem)",
+      "item": "Banco de questões da CB com questões nos 12 módulos (60 por módulo) — conferido pelo professor em 09/12/2026",
       "quem": "Professor",
-      "feito": false
+      "feito": true
     },
     {
       "id": "f3-modulos",
