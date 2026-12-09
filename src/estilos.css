@@ -236,6 +236,13 @@ tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
 .slide-conteudo th, .slide-conteudo td { border: 1px solid var(--linha); padding: .8cqw 1.2cqw; text-align: left; }
 .slide-conteudo th { background: var(--superficie-2); color: var(--destaque); font-size: inherit; text-transform: none; letter-spacing: 0; }
 .slide-destaque { margin: auto 0 0; font-size: 2.1cqw; font-weight: 600; border-left: .5cqw solid var(--destaque); padding: .8cqw 1.6cqw; background: rgba(199, 154, 86, .1); border-radius: 0 8px 8px 0; }
+.slide-tipo { align-self: flex-start; font-size: 1.7cqw; font-weight: 700; padding: .6cqw 1.4cqw; border-radius: 999px; border: 1px solid var(--destaque); color: var(--destaque); background: rgba(199, 154, 86, .12); }
+.slide-tipo.rapida { color: var(--verde-texto, #7FBF9E); border-color: var(--verde-texto, #7FBF9E); background: rgba(127, 191, 158, .12); }
+.slide-tipo.fim { color: #9ec5ff; border-color: #9ec5ff; background: rgba(158, 197, 255, .12); }
+.slide-colunas { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3cqw; }
+.slide-colunas h4 { margin: 0 0 1cqw; font-size: 1.9cqw; color: var(--tinta); text-transform: none; letter-spacing: 0; }
+.slide-colunas ol, .slide-colunas ul { margin: 0; padding-left: 2.6cqw; display: flex; flex-direction: column; gap: 1cqw; font-size: 1.85cqw; line-height: 1.35; }
+.slide-colunas > div:last-child { border-left: 2px solid var(--linha); padding-left: 2.4cqw; }
 .slide-numero { position: absolute; right: 2.4cqw; bottom: 1.8cqw; font-family: var(--mono); font-size: 1.2cqw; color: var(--tinta-suave); }
 
 /* faixa do modo de teste (professor vendo o CTC como aluno) */

@@ -1436,3 +1436,49 @@ export const SLIDES = {
 };
 
 export const apresentacoesDe = (disciplina) => SLIDES[disciplina] || [];
+
+// Encaminhamento ao final de cada apresentação (protótipo de 08/12/2026): o último slide diz o que o
+// aluno faz agora e o que o professor faz em seguida. tipo: "pratica" (pausa para a prática no CTC),
+// "rapida" (atividade curta e segue para o próximo módulo) ou "fim" (fim da disciplina).
+// O texto completo do "Próximo passo" de cada módulo está em src/lib/trilha.js.
+export const ENCAMINHAMENTO = {
+  cb: {
+    1: { tipo: "pratica",
+      aluno: ["Minhas disciplinas → CB → módulo 01: faça o exercício de balanços sucessivos da Cia. Vamos.", "Quem terminar: Alfa Comercial e Beta Comercial.", "Marque o módulo como estudado."],
+      professor: ["Envie o questionário do módulo 01.", "Acompanhe no Painel da turma quem já estudou."] },
+    2: { tipo: "rapida",
+      aluno: ["Abra Consultas → Plano de Contas.", "Localize Caixa Geral, Duplicatas a Pagar, CMV e (−) Depreciação Acumulada.", "Anote o código, o grupo e a natureza de cada uma."],
+      professor: ["Corrija com a turma as questões do Para fixar.", "Envie o questionário do módulo 02."] },
+    3: { tipo: "pratica",
+      aluno: ["Módulo 03: faça o exercício de razonetes — lance os 9 fatos e apure o saldo de cada razonete.", "Marque o módulo como estudado."],
+      professor: ["Circule conferindo se o total dos débitos é igual ao dos créditos.", "Envie o questionário do módulo 03."] },
+    4: { tipo: "pratica",
+      aluno: ["Módulo 04: faça o exercício de abertura da Comercial Gama.", "Escrituração → Saldos Iniciais: faça o lançamento de abertura da sua empresa."],
+      professor: ["Antes, confira se todos cadastraram e parametrizaram a empresa.", "Envie o questionário do módulo 04."] },
+    5: { tipo: "pratica",
+      aluno: ["Módulo 05: faça o exercício \"Do Diário ao Razão\".", "Escrituração → Razão: confira como a abertura aparece na sua empresa."],
+      professor: ["Envie o questionário do módulo 05."] },
+    6: { tipo: "pratica",
+      aluno: ["Módulo 06: preencha a ficha de controle de estoque.", "Escrituração → Lançamentos: lance os fatos orientados 1 a 4 (compras e vendas).", "Confira a ficha no Controle de estoque."],
+      professor: ["Confira o método de estoque fixado nos parâmetros da turma.", "Envie o questionário do módulo 06."] },
+    7: { tipo: "pratica",
+      aluno: ["Módulo 07: faça o exercício da folha de pagamento.", "Escrituração → Lançamentos: lance os 8 fatos orientados.", "Faça as listas que o professor enviar."],
+      professor: ["Envie a Lista-modelo de regime de competência (Exercícios da turma).", "Envie o questionário do módulo 07."] },
+    8: { tipo: "pratica",
+      aluno: ["Módulo 08: monte o balancete do exercício.", "Escrituração → Balancete: o total dos débitos é igual ao dos créditos?"],
+      professor: ["Para quem não fechou, use o Relatório de orientação.", "Envie o questionário do módulo 08."] },
+    9: { tipo: "pratica",
+      aluno: ["Módulo 09: monte a DRE do exercício.", "Escrituração → DRE: monte a DRE da sua empresa (o CTC confere)."],
+      professor: ["Envie o questionário do módulo 09."] },
+    10: { tipo: "pratica",
+      aluno: ["Módulo 10: faça o exercício de encerramento.", "Escrituração → Encerramento (ARE): faça os lançamentos de encerramento da sua empresa."],
+      professor: ["Confira no Acompanhamento da turma quem já encerrou.", "Envie o questionário do módulo 10."] },
+    11: { tipo: "pratica",
+      aluno: ["Módulo 11: monte a DLPA do exercício.", "Lance a Reserva Legal e os dividendos e monte a DLPA da sua empresa."],
+      professor: ["Envie o questionário do módulo 11."] },
+    12: { tipo: "fim",
+      aluno: ["Módulo 12: monte o Balanço do exercício.", "Escrituração → Balanço: monte o Balanço Patrimonial da sua empresa."],
+      professor: ["Envie o questionário do módulo 12.", "Feche as notas (Notas da turma) e emita os certificados (Certificação)."] },
+  },
+};
+export const encaminhamentoDe = (disciplina, numero) => ENCAMINHAMENTO[disciplina]?.[numero] || null;
