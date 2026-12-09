@@ -1,0 +1,27 @@
+{
+  "titulo": "Aula · CB 08 — Balancete de Verificação",
+  "falas": [
+    "Olá! Nesta aula vamos montar o balancete de verificação, a conferência das partidas dobradas.",
+    "O balancete é a relação de todas as contas com movimento ou saldo numa data. Ele traz os débitos, os créditos e os saldos tirados do Razão, e confere se os débitos são iguais aos créditos e se os saldos devedores são iguais aos credores. As empresas fazem o balancete todo mês, e ele é a base para a DRE e o Balanço.",
+    "O balancete pode ter duas colunas, só com os saldos; quatro colunas, com débito, crédito, saldo devedor e saldo credor; ou seis colunas, com o saldo anterior, o movimento e o saldo atual. No CTC e nos exercícios, usamos o de quatro colunas.",
+    "Para montar: coloque as contas na ordem do plano. Some os débitos e os créditos de cada conta no Razão. O saldo é o lado maior menos o lado menor, na coluna da sua natureza. Por fim, some as colunas e confira as igualdades. Uma conta com débitos e créditos iguais tem saldo zero, mas aparece nas colunas de movimento.",
+    "Veja o balancete de março, do exercício do módulo 05. Os débitos e os créditos somam vinte e oito mil setecentos e cinquenta reais cada. Os saldos devedores e os credores somam quinze mil cada. As duas igualdades fecham.",
+    "Mas atenção: o balancete fechado não garante uma escrituração certa. Ele não detecta a omissão de um lançamento inteiro, o lançamento em duplicidade, a conta errada, a inversão de débito e crédito, nem um valor errado igual nos dois lados. Por exemplo, o pagamento de energia lançado ao contrário: o balancete fecha, mas está errado.",
+    "O balancete detecta o lançamento com débito diferente do crédito, os erros de soma ou de transcrição de saldo e o saldo na coluna errada. No CTC, o lançamento só grava com débito igual a crédito, então o primeiro tipo de erro não acontece no sistema.",
+    "Aprenda a ler o balancete: cada conta deve ter saldo da sua natureza. Caixa com saldo credor? Saiu mais do que entrou. Fornecedores com saldo devedor? Pode ter pagado a mais. Receita com saldo devedor? Talvez um lançamento invertido. Saldo estranho é sinal de alerta.",
+    "No CTC, a aba Balancete da Escrituração mostra o balancete da sua empresa, com o selo Fechado ou Não fecha. E o módulo 08 tem o exercício Monte o balancete.",
+    "Para fixar: uma conta tem débitos de sete mil e créditos de nove mil e quinhentos; qual é o saldo? O pagamento de energia foi esquecido; o balancete fecha? E por que o balancete tem receitas e despesas, e o Balanço não? Pause o vídeo e responda. Agora, monte o balancete do exercício do módulo 08 e confira, na Escrituração, se o total dos débitos é igual ao dos créditos. Até a próxima aula!"
+  ],
+  "falas_voz": [
+    "Olá! Nesta aula vamos montar o balancete de verificação, a conferência das partidas dobradas.",
+    "O balancete é a relação de todas as contas com movimento ou saldo numa data. Ele traz os débitos, os créditos e os saldos tirados do Razão, e confere se os débitos são iguais aos créditos e se os saldos devedores são iguais aos credores. As empresas fazem o balancete todo mês, e ele é a base para a dê-érre-é e o Balanço.",
+    "O balancete pode ter duas colunas, só com os saldos; quatro colunas, com débito, crédito, saldo devedor e saldo credor; ou seis colunas, com o saldo anterior, o movimento e o saldo atual. No cê-tê-cê e nos exercícios, usamos o de quatro colunas.",
+    "Para montar: coloque as contas na ordem do plano. Some os débitos e os créditos de cada conta no Razão. O saldo é o lado maior menos o lado menor, na coluna da sua natureza. Por fim, some as colunas e confira as igualdades. Uma conta com débitos e créditos iguais tem saldo zero, mas aparece nas colunas de movimento.",
+    "Veja o balancete de março, do exercício do módulo zero cinco. Os débitos e os créditos somam vinte e oito mil setecentos e cinquenta reais cada. Os saldos devedores e os credores somam quinze mil cada. As duas igualdades fecham.",
+    "Mas atenção: o balancete fechado não garante uma escrituração certa. Ele não detecta a omissão de um lançamento inteiro, o lançamento em duplicidade, a conta errada, a inversão de débito e crédito, nem um valor errado igual nos dois lados. Por exemplo, o pagamento de energia lançado ao contrário: o balancete fecha, mas está errado.",
+    "O balancete detecta o lançamento com débito diferente do crédito, os erros de soma ou de transcrição de saldo e o saldo na coluna errada. No cê-tê-cê, o lançamento só grava com débito igual a crédito, então o primeiro tipo de erro não acontece no sistema.",
+    "Aprenda a ler o balancete: cada conta deve ter saldo da sua natureza. Caixa com saldo credor? Saiu mais do que entrou. Fornecedores com saldo devedor? Pode ter pagado a mais. Receita com saldo devedor? Talvez um lançamento invertido. Saldo estranho é sinal de alerta.",
+    "No cê-tê-cê, a aba Balancete da Escrituração mostra o balancete da sua empresa, com o selo Fechado ou Não fecha. E o módulo zero oito tem o exercício Monte o balancete.",
+    "Para fixar: uma conta tem débitos de sete mil e créditos de nove mil e quinhentos; qual é o saldo? O pagamento de energia foi esquecido; o balancete fecha? E por que o balancete tem receitas e despesas, e o Balanço não? Pause o vídeo e responda. Agora, monte o balancete do exercício do módulo zero oito e confira, na Escrituração, se o total dos débitos é igual ao dos créditos. Até a próxima aula!"
+  ]
+}
