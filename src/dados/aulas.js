@@ -7,6 +7,10 @@ export const AULAS = [
   { disciplina: "cb", modulo: 3, titulo: "Aula do CTC · Débito e Crédito", duracao: "4 min", arquivo: "aula-cb-03.mp4" },
   { disciplina: "cb", modulo: 4, titulo: "Aula do CTC · Constituição da empresa e saldos iniciais", duracao: "3 min", arquivo: "aula-cb-04.mp4" },
   { disciplina: "cb", modulo: 5, titulo: "Aula do CTC · Livros Diário e Razão", duracao: "3 min", arquivo: "aula-cb-05.mp4" },
+  { disciplina: "cb", modulo: 6, titulo: "Aula do CTC · Mercadorias e controle de estoque", duracao: "4 min", arquivo: "aula-cb-06.mp4" },
+  { disciplina: "cb", modulo: 7, titulo: "Aula do CTC · Lançamentos e regime de competência", duracao: "3 min", arquivo: "aula-cb-07.mp4" },
+  { disciplina: "cb", modulo: 8, titulo: "Aula do CTC · Balancete de Verificação", duracao: "3 min", arquivo: "aula-cb-08.mp4" },
+  { disciplina: "cb", modulo: 9, titulo: "Aula do CTC · Demonstração do Resultado do Exercício (DRE)", duracao: "3 min", arquivo: "aula-cb-09.mp4" },
 ];
 
 export const aulasDo = (disciplina, chave) =>
