@@ -20,6 +20,8 @@ export const TUTORIAIS = [
   { id: "a-relatorios", modulos: { cb: [5, 6, 8, 9, 10, 11, 12] }, papel: "aluno", tela: "escrituracao", etapa: "relatorios", grupo: "Escrituração", titulo: "Razão, estoque, balancete e demonstrações", duracao: "1 min", manual: "relatorios", arquivo: "aluno-relatorios.mp4" },
   { id: "a-questionarios", modulos: { cb: [3] }, papel: "aluno", tela: "questionarios", grupo: "Estudar", titulo: "Questionários", duracao: "1 min", manual: "questionarios", arquivo: "aluno-questionarios.mp4" },
   { id: "a-notas", papel: "aluno", tela: "notas", grupo: "Acompanhar", titulo: "Minhas notas", duracao: "1 min", manual: "notas", arquivo: "aluno-minhas-notas.mp4" },
+  { id: "a-turmas", papel: "aluno", tela: "turmas", grupo: "Acompanhar", titulo: "Minhas turmas", duracao: "1 min", manual: "minhas-turmas", arquivo: "aluno-minhas-turmas.mp4" },
+  { id: "a-consultas", papel: "aluno", tela: "banco", grupo: "Acompanhar", titulo: "Consultas: as tabelas das suas disciplinas", duracao: "1 min", manual: "consultas", arquivo: "aluno-consultas.mp4" },
   { id: "a-suporte", papel: "aluno", tela: "suporte", grupo: "Acompanhar", titulo: "Suporte: abrir um chamado", duracao: "1 min", manual: "suporte", arquivo: "aluno-suporte.mp4" },
 
   // ---------- professor (ordem do Guia do professor: preparar, acompanhar, corrigir, fechar) ----------

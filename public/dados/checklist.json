@@ -634,7 +634,7 @@
     {
       "id": "tutoriais-producao",
       "fase": "Tutoriais",
-      "item": "Produzir os vídeos: os 12 do aluno ✓ e os 15 do professor ✓ (Comece aqui e blocos 1, 2 e 3). Falta o que está listado abaixo (verificação de 08/12/2026)",
+      "item": "Produzir os vídeos: os 14 do aluno ✓ e os 15 do professor ✓. Falta o que está listado abaixo (verificação de 08/12/2026)",
       "quem": "Claude",
       "feito": false
     },
@@ -664,7 +664,7 @@
       "fase": "Tutoriais",
       "item": "Vídeos do aluno: Minhas turmas e Consultas",
       "quem": "Claude",
-      "feito": false
+      "feito": true
     },
     {
       "id": "tutoriais-pratica",

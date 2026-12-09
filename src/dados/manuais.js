@@ -210,6 +210,14 @@ export const MANUAL_ALUNO = [
     "Mostra as notas que o professor publicou em cada turma, a média e a frequência.",
     "Para aprovação: média igual ou superior a 6,0 e frequência igual ou superior a 75%.",
   ] },
+  { id: "minhas-turmas", titulo: "Minhas turmas", passos: [
+    "Mostra a sua matrícula e cada turma em que você está, com a disciplina, o semestre e o professor responsável. Uma turma com várias disciplinas aparece numa linha por disciplina.",
+    "Se faltar alguma turma ou disciplina, fale com o professor: é ele quem faz a matrícula. Se precisar, abra um chamado no Suporte.",
+  ] },
+  { id: "consultas", titulo: "Consultas", passos: [
+    "Aparecem só as tabelas usadas pelas disciplinas em que você está matriculado, sempre como consulta: Plano de Contas (com busca por código ou nome), CFOP, NCM, IBS/CBS, INSS, IRRF e Folha de Pagamento.",
+    "INSS e IRRF trazem as tabelas do ano e um simulador; Folha de Pagamento traz as fórmulas com exemplo resolvido (fórmula, substituição e resultado).",
+  ] },
   { id: "ajuda-tela", titulo: "Como funciona esta etapa e rascunhos", passos: [
     "No topo de Minha empresa, Parametrização, Questionários e de cada aba da Escrituração há o quadro \"Como funciona esta etapa\": o caminho em caixas (você faz, o CTC faz, o professor faz, atenção). Ele abre sozinho na primeira visita; depois, use \"Abrir\".",
     "Enquanto você digita e ainda não salvou, aparece \"● alterações não salvas\". O CTC guarda o que você digitou neste computador: se trocar de aba, recarregar a página ou sair, ao voltar aparece \"Há um rascunho não salvo\" com \"Restaurar\" e \"Descartar\".",
