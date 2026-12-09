@@ -3,14 +3,18 @@
 import { useState } from "react";
 import { enderecoDoPlayer, novoIdVideo, origemDoVideo, salvarVideos } from "../lib/videoaulas";
 import { traduzirErro } from "../lib/sessao";
+import { aulasDo } from "../dados/aulas";
 
 export default function VideoAulas({ disciplina, chave, titulo = "Vídeo-aulas", todos, aoMudar, admin }) {
   const lista = todos?.[chave] || [];
-  const [atual, setAtual] = useState(lista[0]?.id || null);
+  // aulas do CTC (arquivos do próprio site) vêm primeiro; depois os vídeos cadastrados (YouTube/Drive)
+  const locais = aulasDo(disciplina.id, chave);
+  const itens = [...locais, ...lista];
+  const [atual, setAtual] = useState(itens[0]?.id || null);
   const [form, setForm] = useState(null); // { id?, titulo, url, descricao }
   const [msg, setMsg] = useState({});
   const [salvando, setSalvando] = useState(false);
-  const video = lista.find((v) => v.id === atual) || lista[0];
+  const video = itens.find((v) => v.id === atual) || itens[0];
 
   const gravar = async (nova, resumo) => {
     setSalvando(true);
@@ -37,7 +41,7 @@ export default function VideoAulas({ disciplina, chave, titulo = "Vídeo-aulas",
   const excluir = (v) => { if (window.confirm(`Excluir o vídeo "${v.titulo}"? (o vídeo continua no YouTube/Drive; sai só do CTC)`)) gravar(lista.filter((x) => x.id !== v.id), `excluiu "${v.titulo}" (módulo ${chave})`); };
 
   // o espaço aparece sempre, mesmo vazio, para professor e aluno saberem onde os vídeos vão ficar
-  if (!lista.length && !admin) {
+  if (!itens.length && !admin) {
     return (
       <section className="cartao" aria-label={titulo}>
         <h2 style={{ margin: 0 }}>▶ {titulo}</h2>
@@ -48,26 +52,31 @@ export default function VideoAulas({ disciplina, chave, titulo = "Vídeo-aulas",
   return (
     <section className="cartao" aria-label={titulo}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-        <h2 style={{ margin: 0 }}>▶ {titulo}{lista.length ? ` (${lista.length})` : ""}</h2>
+        <h2 style={{ margin: 0 }}>▶ {titulo}{itens.length ? ` (${itens.length})` : ""}</h2>
         {admin && !form && <button className="botao pequeno" onClick={() => setForm({ titulo: "", url: "", descricao: "" })}>+ Adicionar vídeo</button>}
       </div>
       {!lista.length && admin && !form && <p className="suave pequeno" style={{ margin: 0 }}>Nenhum vídeo ainda. Publique o vídeo no YouTube (como "não listado") ou no Google Drive ("qualquer pessoa com o link") e cole o link aqui.</p>}
-      {video && (
+      {video?.local && (
+        <div className="video-palco">
+          <video key={video.id} src={`/aulas/${video.arquivo}`} poster={`/aulas/${video.arquivo.replace(/\.mp4$/, ".jpg")}`} controls playsInline preload="metadata" />
+        </div>
+      )}
+      {video && !video.local && (
         <div className="video-palco">
           <iframe key={video.id} src={enderecoDoPlayer(video.url)} title={video.titulo} allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />
         </div>
       )}
       {video?.descricao && <p style={{ margin: 0 }}><strong>{video.titulo}.</strong> {video.descricao}</p>}
-      {lista.length > 1 || (admin && lista.length) ? (
+      {itens.length > 1 || (admin && lista.length) ? (
         <ol className="video-lista">
-          {lista.map((v, i) => (
+          {itens.map((v, k) => { const i = k - locais.length; return (
             <li key={v.id} className={v.id === video?.id ? "ativo" : ""}>
               <button type="button" className="video-item" onClick={() => setAtual(v.id)}>
-                <span className="mono">{String(i + 1).padStart(2, "0")}</span>
+                <span className="mono">{String(k + 1).padStart(2, "0")}</span>
                 <span style={{ flex: 1 }}>{v.titulo}</span>
-                <span className="pequeno suave">{origemDoVideo(v.url)}</span>
+                <span className="pequeno suave">{v.local ? "CTC" : origemDoVideo(v.url)}</span>
               </button>
-              {admin && (
+              {admin && !v.local && (
                 <span style={{ display: "flex", gap: 4 }}>
                   <button type="button" className="botao secundario pequeno" aria-label="Subir" disabled={i === 0 || salvando} onClick={() => mover(i, -1)}>↑</button>
                   <button type="button" className="botao secundario pequeno" aria-label="Descer" disabled={i === lista.length - 1 || salvando} onClick={() => mover(i, 1)}>↓</button>
@@ -76,7 +85,7 @@ export default function VideoAulas({ disciplina, chave, titulo = "Vídeo-aulas",
                 </span>
               )}
             </li>
-          ))}
+          ); })}
         </ol>
       ) : null}
       {form && (
