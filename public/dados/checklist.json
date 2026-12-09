@@ -681,6 +681,13 @@
       "feito": true
     },
     {
+      "id": "slides-tabelas-cb",
+      "fase": "Tutoriais",
+      "item": "Slides: tabelas longas (9 linhas ou mais) ficam compactas e cabem no slide (CB 08 e 09)",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
       "id": "tutoriais-pratica",
       "fase": "Tutoriais",
       "item": "Tutoriais de prática por disciplina: CB módulo 02 (Plano de Contas) ✓; faltam RH (folha, INSS, IRRF), depois CT, CI, CA e AGB",
@@ -690,7 +697,7 @@
     {
       "id": "tutoriais-como-ministrar",
       "fase": "Tutoriais",
-      "item": "Vídeos \"Como ministrar\" por módulo: CB 01 a 08 ✓; faltam CB 09 a 12, depois RH 7, CT 7, CI 12, CA 5, AGB 6",
+      "item": "Vídeos \"Como ministrar\" por módulo: CB 01 a 12 ✓ (CB completa); faltam RH 7, CT 7, CI 12, CA 5, AGB 6",
       "quem": "Claude",
       "feito": false
     },
