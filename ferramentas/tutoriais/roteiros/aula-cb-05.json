@@ -1,0 +1,29 @@
+{
+  "titulo": "Aula · CB 05 — Livros Diário e Razão",
+  "falas": [
+    "Olá! Nesta aula vamos conhecer os dois livros principais da escrituração: o Diário, em ordem cronológica, e o Razão, organizado por conta.",
+    "O Livro Diário registra todos os fatos contábeis em ordem cronológica, como um diário pessoal: tudo o que acontece, dia após dia. Ele é exigido pelo Código Civil e pela Lei das Sociedades por Ações, segue as partidas dobradas e é responsabilidade do contador.",
+    "Todo lançamento tem cinco elementos: a data, a conta debitada, a conta creditada, o histórico e o valor. O histórico deve explicar o fato sem precisar de outro documento. Pagamento é um histórico ruim. Pagamento da conta de luz, fatura número tal, é um bom histórico.",
+    "Veja uma página do Diário. Em primeiro de março, débito em Caixa Geral e crédito em Capital Subscrito, de dez mil reais, com o histórico da integralização. Em cinco de março, a compra de mercadorias à vista: débito em Mercadorias para Revenda e crédito em Caixa Geral, de três mil reais.",
+    "A escrituração tem formalidades: idioma e moeda nacional, forma contábil, ordem cronológica e nada de espaços em branco, entrelinhas, borrões, rasuras ou emendas. E se o contador errar? Ele não pode apagar.",
+    "O erro é corrigido com um novo lançamento. O estorno anula o lançamento errado com o lançamento inverso. A transferência leva o valor para a conta certa. E o lançamento complementar acerta o valor para mais ou para menos. Por exemplo, uma receita lançada em duplicidade se corrige com o estorno: débito na Receita e crédito no Caixa.",
+    "Hoje o Diário é eletrônico: a ECD, Escrituração Contábil Digital, faz parte do SPED e substitui o livro em papel. A transmissão ao SPED já vale como autenticação. O técnico em contabilidade trabalha com sistemas que geram a ECD.",
+    "O Livro Razão mostra cada conta separadamente, com o saldo depois de cada movimento. No Caixa Geral, entram dez mil reais da integralização, e o saldo fica em dez mil devedor. Saem três mil na compra de mercadorias, e o saldo cai para sete mil devedor. O Razão é o razonete em colunas, com saldo.",
+    "Comparando: o Diário é organizado pela data e mostra o que aconteceu num dia. O Razão é organizado por conta e mostra o saldo e o movimento de cada conta. Os dois saem da mesma escrituração: o Razão é o Diário reorganizado por conta.",
+    "No CTC, a tela de Lançamentos da Escrituração é o seu Livro Diário, e o Razão por conta é o seu Livro Razão. O módulo 05 tem o exercício Do Diário ao Razão.",
+    "Para fixar: quais são os cinco elementos do lançamento? Uma receita foi lançada em duplicidade; como corrigir? E o Caixa tem saldo de sete mil devedor e recebe cinco mil de uma venda à vista; qual é o novo saldo? Pause o vídeo e responda. Agora, faça o exercício Do Diário ao Razão do módulo 05 e veja como a abertura da sua empresa aparece no Razão. Até a próxima aula!"
+  ],
+  "falas_voz": [
+    "Olá! Nesta aula vamos conhecer os dois livros principais da escrituração: o Diário, em ordem cronológica, e o Razão, organizado por conta.",
+    "O Livro Diário registra todos os fatos contábeis em ordem cronológica, como um diário pessoal: tudo o que acontece, dia após dia. Ele é exigido pelo Código Civil e pela Lei das Sociedades por Ações, segue as partidas dobradas e é responsabilidade do contador.",
+    "Todo lançamento tem cinco elementos: a data, a conta debitada, a conta creditada, o histórico e o valor. O histórico deve explicar o fato sem precisar de outro documento. Pagamento é um histórico ruim. Pagamento da conta de luz, fatura número tal, é um bom histórico.",
+    "Veja uma página do Diário. Em primeiro de março, débito em Caixa Geral e crédito em Capital Subscrito, de dez mil reais, com o histórico da integralização. Em cinco de março, a compra de mercadorias à vista: débito em Mercadorias para Revenda e crédito em Caixa Geral, de três mil reais.",
+    "A escrituração tem formalidades: idioma e moeda nacional, forma contábil, ordem cronológica e nada de espaços em branco, entrelinhas, borrões, rasuras ou emendas. E se o contador errar? Ele não pode apagar.",
+    "O erro é corrigido com um novo lançamento. O estorno anula o lançamento errado com o lançamento inverso. A transferência leva o valor para a conta certa. E o lançamento complementar acerta o valor para mais ou para menos. Por exemplo, uma receita lançada em duplicidade se corrige com o estorno: débito na Receita e crédito no Caixa.",
+    "Hoje o Diário é eletrônico: a é-cê-dê, Escrituração Contábil Digital, faz parte do éspêd e substitui o livro em papel. A transmissão ao éspêd já vale como autenticação. O técnico em contabilidade trabalha com sistemas que geram a é-cê-dê.",
+    "O Livro Razão mostra cada conta separadamente, com o saldo depois de cada movimento. No Caixa Geral, entram dez mil reais da integralização, e o saldo fica em dez mil devedor. Saem três mil na compra de mercadorias, e o saldo cai para sete mil devedor. O Razão é o razonete em colunas, com saldo.",
+    "Comparando: o Diário é organizado pela data e mostra o que aconteceu num dia. O Razão é organizado por conta e mostra o saldo e o movimento de cada conta. Os dois saem da mesma escrituração: o Razão é o Diário reorganizado por conta.",
+    "No cê-tê-cê, a tela de Lançamentos da Escrituração é o seu Livro Diário, e o Razão por conta é o seu Livro Razão. O módulo zero cinco tem o exercício Do Diário ao Razão.",
+    "Para fixar: quais são os cinco elementos do lançamento? Uma receita foi lançada em duplicidade; como corrigir? E o Caixa tem saldo de sete mil devedor e recebe cinco mil de uma venda à vista; qual é o novo saldo? Pause o vídeo e responda. Agora, faça o exercício Do Diário ao Razão do módulo zero cinco e veja como a abertura da sua empresa aparece no Razão. Até a próxima aula!"
+  ]
+}
