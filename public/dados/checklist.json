@@ -667,6 +667,13 @@
       "feito": true
     },
     {
+      "id": "slides-encaminhamento-cb",
+      "fase": "Tutoriais",
+      "item": "Slides de CB: slide final \"Próximo passo\" em cada módulo (o que o aluno faz, o que o professor faz, próxima aula)",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
       "id": "tutoriais-pratica",
       "fase": "Tutoriais",
       "item": "Tutoriais de prática por disciplina: CB módulo 02 (Plano de Contas) ✓; faltam RH (folha, INSS, IRRF), depois CT, CI, CA e AGB",

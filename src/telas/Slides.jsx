@@ -2,7 +2,26 @@
 // tela cheia (setas do teclado), notas do professor e impressão (PDF pelo navegador).
 import { useEffect, useRef, useState } from "react";
 import { DISCIPLINAS } from "../dados/disciplinas";
-import { apresentacoesDe } from "../dados/slides";
+import { apresentacoesDe, encaminhamentoDe } from "../dados/slides";
+
+const dois = (n) => String(n).padStart(2, "0");
+const TIPOS = {
+  pratica: "● Pausa para a prática no CTC",
+  rapida: "→ Atividade rápida — depois siga para o próximo módulo",
+  fim: "✓ Fim da disciplina",
+};
+// os slides da apresentação + o slide final de encaminhamento (quando o módulo tem)
+function slidesDe(ap, disciplina) {
+  const n = disciplina.modulos.indexOf(ap.modulo) + 1;
+  const e = n ? encaminhamentoDe(disciplina.id, n) : null;
+  if (!e) return ap.slides;
+  const prox = n < disciplina.modulos.length ? `Módulo ${dois(n + 1)} — ${disciplina.modulos[n]}` : null;
+  const seguir = e.tipo === "fim"
+    ? "No curso completo, o Balanço final vira o saldo inicial da próxima disciplina."
+    : `Próxima aula: ${prox}.`;
+  const notas = `${TIPOS[e.tipo]}. O aluno: ${e.aluno.join(" ")} O professor: ${e.professor.join(" ")} ${seguir} Questionários: Turmas e matrículas → turma → Exercícios da turma → Lista de questões teóricas.`;
+  return [...ap.slides, { encaminhamento: true, titulo: "Próximo passo", tipo: e.tipo, aluno: e.aluno, professor: e.professor, seguir, n, notas }];
+}
 
 export function Slides() {
   const [disc, setDisc] = useState("cb");
@@ -33,7 +52,7 @@ export function Slides() {
                   <tr key={m}>
                     <td className="mono">{i + 1}</td>
                     <td>{m}</td>
-                    <td className="mono">{ap ? ap.slides.length + 1 : "—"}</td>
+                    <td className="mono">{ap ? slidesDe(ap, d).length + 1 : "—"}</td>
                     <td style={{ textAlign: "right" }}>
                       {ap ? <button className="botao pequeno" onClick={() => setAberta(ap)}>Abrir</button> : <span className="selo cinza">Em preparação</span>}
                     </td>
@@ -49,7 +68,8 @@ export function Slides() {
 }
 
 function Apresentacao({ ap, disciplina, aoFechar }) {
-  const total = ap.slides.length + 1; // + capa
+  const lista = slidesDe(ap, disciplina);
+  const total = lista.length + 1; // + capa
   const [i, setI] = useState(0);
   const [notas, setNotas] = useState(false);
   const palco = useRef(null);
@@ -67,7 +87,7 @@ function Apresentacao({ ap, disciplina, aoFechar }) {
   }, [total]);
 
   const telaCheia = () => (document.fullscreenElement ? document.exitFullscreen() : palco.current?.requestFullscreen?.());
-  const s = i === 0 ? null : ap.slides[i - 1];
+  const s = i === 0 ? null : lista[i - 1];
 
   return (
     <>
@@ -105,6 +125,17 @@ function Apresentacao({ ap, disciplina, aoFechar }) {
 }
 
 function ConteudoSlide({ s }) {
+  if (s.encaminhamento) return (
+    <div className="slide-conteudo slide-encaminhamento">
+      <h3>{s.titulo}</h3>
+      <span className={`slide-tipo ${s.tipo}`}>{TIPOS[s.tipo]}</span>
+      <div className="slide-colunas">
+        <div><h4>Agora, o aluno faz</h4><ol>{s.aluno.map((p) => <li key={p}>{p}</li>)}</ol></div>
+        <div><h4>O professor</h4><ul>{s.professor.map((p) => <li key={p}>{p}</li>)}</ul></div>
+      </div>
+      <p className="slide-destaque">{s.seguir}</p>
+    </div>
+  );
   return (
     <div className="slide-conteudo">
       <h3>{s.titulo}</h3>
@@ -125,7 +156,9 @@ function imprimir(ap, disciplina) {
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const pagina = (conteudo, notas) => `<div class="pg"><div class="sl">${conteudo}</div>${notas ? `<p class="nt"><b>Notas do professor:</b> ${esc(notas)}</p>` : ""}</div>`;
   const capa = pagina(`<div class="capa"><small>CTC · ${esc(disciplina.nome)}</small><h1>${esc(ap.titulo)}</h1><p>${esc(ap.subtitulo || "")}</p><small>CTC — Conhecimento, Técnica e Competência</small></div>`);
-  const corpo = ap.slides.map((s) => pagina(
+  const corpo = slidesDe(ap, disciplina).map((s) => s.encaminhamento ? pagina(
+    `<h2>${esc(s.titulo)}</h2><p class="tp">${esc(TIPOS[s.tipo])}</p><div class="cols"><div><h3>Agora, o aluno faz</h3><ol>${s.aluno.map((p) => `<li>${esc(p)}</li>`).join("")}</ol></div>` +
+    `<div><h3>O professor</h3><ul>${s.professor.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div><p class="dq">${esc(s.seguir)}</p>`, s.notas) : pagina(
     `<h2>${esc(s.titulo)}</h2>${s.pontos ? `<ul>${s.pontos.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}` +
     (s.tabela ? `<table><tr>${s.tabela.cab.map((c) => `<th>${esc(c)}</th>`).join("")}</tr>${s.tabela.linhas.map((l) => `<tr>${l.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>` : "") +
     (s.destaque ? `<p class="dq">${esc(s.destaque)}</p>` : ""), s.notas)).join("");
@@ -140,6 +173,8 @@ function imprimir(ap, disciplina) {
     .dq { font-size: 14pt; font-weight: bold; border-left: 4px solid #7a5a23; padding-left: 4mm; margin-top: 6mm; }
     .capa { display: flex; flex-direction: column; justify-content: center; height: 100%; } .capa p { font-size: 15pt; }
     .nt { font-size: 10pt; color: #333; margin: 0; }
+    .tp { font-size: 14pt; font-weight: bold; margin: 0 0 4mm; } .cols { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8mm; }
+    .cols h3 { font-size: 14pt; margin: 0 0 2mm; } .cols ol, .cols ul { font-size: 13pt; line-height: 1.45; margin: 0; padding-left: 7mm; }
   </style></head><body>${capa}${corpo}<script>window.onload = () => setTimeout(() => window.print(), 300);</script></body></html>`;
   const w = window.open("", "_blank");
   if (!w) return window.alert("O navegador bloqueou a janela de impressão. Permita pop-ups para o CTC.");
