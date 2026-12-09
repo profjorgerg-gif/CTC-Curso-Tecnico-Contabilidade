@@ -1,0 +1,27 @@
+{
+  "titulo": "Cadastrar vídeo-aulas",
+  "falas": [
+    "Neste vídeo você vai cadastrar vídeo-aulas nas disciplinas. Só o administrador cadastra.",
+    "Primeiro, publique o vídeo no YouTube como não listado, ou no Google Drive com acesso para qualquer pessoa com o link. Copie o link.",
+    "No CTC, abra Disciplinas, escolha a disciplina e o módulo.",
+    "Na seção Vídeo-aulas do módulo, clique em mais Adicionar vídeo.",
+    "Dê um título, cole o link e, se quiser, escreva uma descrição. Clique em Salvar.",
+    "Pronto: o vídeo aparece no alto do módulo, com o player. Se houver mais de um, a lista fica abaixo do player.",
+    "Dá para editar, mudar a ordem com as setas e excluir. Excluir tira o vídeo só do CTC: ele continua no YouTube ou no Drive.",
+    "Os vídeos são da disciplina: aparecem para todas as turmas que a estudam. Na lista de módulos, o selo Vídeo-aulas mostra quantos há.",
+    "Para vídeos da disciplina inteira, use Vídeos gerais da disciplina, logo depois da ementa.",
+    "Pronto! Agora as suas aulas gravadas ficam junto do conteúdo de cada módulo."
+  ],
+  "falas_voz": [
+    "Neste vídeo você vai cadastrar vídeo-aulas nas disciplinas. Só o administrador cadastra.",
+    "Primeiro, publique o vídeo no iutúbi como não listado, ou no gúgol dráive com acesso para qualquer pessoa com o link. Copie o link.",
+    "No cê-tê-cê, abra Disciplinas, escolha a disciplina e o módulo.",
+    "Na seção Vídeo-aulas do módulo, clique em mais Adicionar vídeo.",
+    "Dê um título, cole o link e, se quiser, escreva uma descrição. Clique em Salvar.",
+    "Pronto: o vídeo aparece no alto do módulo, com o player. Se houver mais de um, a lista fica abaixo do player.",
+    "Dá para editar, mudar a ordem com as setas e excluir. Excluir tira o vídeo só do cê-tê-cê: ele continua no iutúbi ou no Drive.",
+    "Os vídeos são da disciplina: aparecem para todas as turmas que a estudam. Na lista de módulos, o selo Vídeo-aulas mostra quantos há.",
+    "Para vídeos da disciplina inteira, use Vídeos gerais da disciplina, logo depois da ementa.",
+    "Pronto! Agora as suas aulas gravadas ficam junto do conteúdo de cada módulo."
+  ]
+}

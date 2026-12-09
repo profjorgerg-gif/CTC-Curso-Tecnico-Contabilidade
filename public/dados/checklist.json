@@ -634,7 +634,7 @@
     {
       "id": "tutoriais-producao",
       "fase": "Tutoriais",
-      "item": "Produzir os vídeos: os 12 do aluno ✓, o Comece aqui do professor ✓ e os blocos 1 e 2 do professor ✓ (verificação de 08/12/2026 lista o que falta abaixo)",
+      "item": "Produzir os vídeos: os 12 do aluno ✓ e os 15 do professor ✓ (Comece aqui e blocos 1, 2 e 3). Falta o que está listado abaixo (verificação de 08/12/2026)",
       "quem": "Claude",
       "feito": false
     },
@@ -657,7 +657,7 @@
       "fase": "Tutoriais",
       "item": "Vídeos do professor, bloco 3 — Fechamento e ferramentas: Certificação, Banco de Dados, Backup, Vídeo-aulas, Mesa",
       "quem": "Claude",
-      "feito": false
+      "feito": true
     },
     {
       "id": "tutoriais-aluno-extra",

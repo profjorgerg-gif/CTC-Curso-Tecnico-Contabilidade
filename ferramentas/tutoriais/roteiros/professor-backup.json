@@ -1,0 +1,23 @@
+{
+  "titulo": "Backup",
+  "falas": [
+    "Neste vídeo você vai fazer o backup da turma.",
+    "Os dados do CTC ficam salvos na nuvem automaticamente. O backup é uma cópia em arquivo, para guardar fora do sistema.",
+    "No menu, em Ferramentas, abra Backup.",
+    "Em Backup da turma, escolha a turma e clique em Baixar backup da turma. Sai um arquivo .json com a lista de alunos, as empresas, os lançamentos, as listas, as notas e os planos.",
+    "Guarde o arquivo numa pasta, por exemplo, CTC Backups, no seu Google Drive. Faça ao fim de cada bimestre e antes de qualquer mudança grande.",
+    "Se você é administrador, aparecem também o Backup completo, de todo o CTC, e Restaurar backup, que recupera os dados a partir de um arquivo.",
+    "Restaurar volta os dados ao que estava no arquivo; o que foi criado depois não é apagado. Antes de restaurar, baixe um backup completo do estado atual.",
+    "Pronto! Seus dados ficam guardados em dois lugares: na nuvem e no seu arquivo."
+  ],
+  "falas_voz": [
+    "Neste vídeo você vai fazer o backup da turma.",
+    "Os dados do cê-tê-cê ficam salvos na nuvem automaticamente. O backup é uma cópia em arquivo, para guardar fora do sistema.",
+    "No menu, em Ferramentas, abra Backup.",
+    "Em Backup da turma, escolha a turma e clique em Baixar backup da turma. Sai um arquivo  jêison com a lista de alunos, as empresas, os lançamentos, as listas, as notas e os planos.",
+    "Guarde o arquivo numa pasta, por exemplo, cê-tê-cê Backups, no seu gúgol dráive. Faça ao fim de cada bimestre e antes de qualquer mudança grande.",
+    "Se você é administrador, aparecem também o Backup completo, de todo o cê-tê-cê, e Restaurar backup, que recupera os dados a partir de um arquivo.",
+    "Restaurar volta os dados ao que estava no arquivo. o que foi criado depois não é apagado. Antes de restaurar, baixe um backup completo do estado atual.",
+    "Pronto! Seus dados ficam guardados em dois lugares: na nuvem e no seu arquivo."
+  ]
+}
