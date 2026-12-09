@@ -11,6 +11,9 @@ export const AULAS = [
   { disciplina: "cb", modulo: 7, titulo: "Aula do CTC · Lançamentos e regime de competência", duracao: "3 min", arquivo: "aula-cb-07.mp4" },
   { disciplina: "cb", modulo: 8, titulo: "Aula do CTC · Balancete de Verificação", duracao: "3 min", arquivo: "aula-cb-08.mp4" },
   { disciplina: "cb", modulo: 9, titulo: "Aula do CTC · Demonstração do Resultado do Exercício (DRE)", duracao: "3 min", arquivo: "aula-cb-09.mp4" },
+  { disciplina: "cb", modulo: 10, titulo: "Aula do CTC · Encerramento do exercício e apuração do resultado", duracao: "3 min", arquivo: "aula-cb-10.mp4" },
+  { disciplina: "cb", modulo: 11, titulo: "Aula do CTC · Demonstração de Lucros ou Prejuízos Acumulados (DLPA)", duracao: "3 min", arquivo: "aula-cb-11.mp4" },
+  { disciplina: "cb", modulo: 12, titulo: "Aula do CTC · Balanço Patrimonial", duracao: "3 min", arquivo: "aula-cb-12.mp4" },
 ];
 
 export const aulasDo = (disciplina, chave) =>
