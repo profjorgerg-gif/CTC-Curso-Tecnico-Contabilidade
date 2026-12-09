@@ -18,6 +18,7 @@ import { registrarProgresso } from "../lib/progresso";
 import { idEmpresa } from "../lib/empresas";
 import VideoAulas from "../componentes/VideoAulas";
 import { ComoMinistrar, TutoriaisDoModulo } from "../componentes/Tutoriais";
+import { SlidesDoModulo } from "./Slides";
 import { tutoriaisDaDisciplina, tutoriaisDoModulo } from "../dados/tutoriais";
 import { GERAL, chaveModulo, lerVideos } from "../lib/videoaulas";
 
@@ -91,6 +92,7 @@ export default function Disciplinas({ sessao, papel, ir, rota }) {
           <p className="suave">{teoria.resumo}</p>
         </div>
         {papel !== "aluno" && <ComoMinistrar disciplina={atual} n={nModulo} titulo={atual.modulos[nModulo - 1]} />}
+        {papel !== "aluno" && <SlidesDoModulo key={`sl-${atual.id}-${nModulo}`} disciplina={atual} n={nModulo} />}
         <VideoAulas key={`${atual.id}-${nModulo}`} disciplina={atual} chave={chaveModulo(nModulo)} todos={videos} aoMudar={setVideos} admin={admin} />
         <TutoriaisDoModulo lista={tutoriaisDoModulo(atual.id, nModulo)} />
         <Teoria teoria={teoria} />
