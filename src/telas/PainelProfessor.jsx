@@ -91,6 +91,7 @@ export default function PainelProfessor({ sessao, ir }) {
                     <th>Aluno</th>
                     <th style={{ textAlign: "center" }}>① Abertura</th>
                     <th style={{ textAlign: "center" }}>② Estudou</th>
+                    <th style={{ textAlign: "center" }} title="Exercício de fixação de cada módulo (o primeiro do módulo). Entre parênteses: quantos foram concluídos depois de ver a resposta.">Exercícios dos módulos</th>
                     <th style={{ textAlign: "center" }}>③ Fatos orientados</th>
                     <th style={{ textAlign: "center" }}>④ Listas</th>
                     <th style={{ textAlign: "center" }}>⑤ Questionários</th>
@@ -120,6 +121,7 @@ export default function PainelProfessor({ sessao, ir }) {
                         <td><button type="button" className="link-botao" onClick={() => ir("turmas", turma.id, "acompanhamento", turma.disciplina)}>{x.aluno.nome}</button><span className="pequeno suave mono" style={{ display: "block" }}>{x.aluno.matricula}</span></td>
                         <td className="mono" style={{ textAlign: "center" }}>{abertura}/3</td>
                         <td className="mono" style={{ textAlign: "center" }}>{e ? `${modulosEstudados(e, turma.disciplina)}/${disciplinaPorId(turma.disciplina)?.modulos.length || "–"}` : "–"}</td>
+                        <td className="mono" style={{ textAlign: "center" }}>{x.exercicios?.total ? <>{x.exercicios.feitos}/{x.exercicios.total}{x.exercicios.comResposta > 0 && <span className="pequeno suave" title="concluídos depois de ver a resposta"> ({x.exercicios.comResposta} c/ resposta)</span>}</> : "–"}</td>
                         <td className="mono" style={{ textAlign: "center" }}>{x.semEmpresa ? "–" : `${x.orientados.lancados}/${x.orientados.total}`}</td>
                         <td className="mono" style={{ textAlign: "center" }}>{listasAplic ? `${listasFeitas}/${listasAplic}` : "–"}</td>
                         <td className="mono" style={{ textAlign: "center" }}>{qAplic ? `${qFeitos}/${qAplic}` : "–"}</td>
@@ -134,7 +136,7 @@ export default function PainelProfessor({ sessao, ir }) {
               </table>
             </div>
           )}
-          <p className="pequeno suave" style={{ margin: 0 }}>① cadastro, parametrização e saldos · ② módulos marcados como estudados · ④ listas de escrituração completas · ⑤ questionários respondidos · ⑦ demonstrações montadas e conferidas na Escrituração. O detalhe de cada aluno está no Relatório de orientação (Acompanhamento da turma).</p>
+          <p className="pequeno suave" style={{ margin: 0 }}>① cadastro, parametrização e saldos · ② módulos marcados como estudados · Exercícios dos módulos: exercício de fixação de cada módulo concluído ("c/ resposta": concluído depois de ver a resposta) · ④ listas de escrituração completas · ⑤ questionários respondidos · ⑦ demonstrações montadas e conferidas na Escrituração. O detalhe de cada aluno está no Relatório de orientação (Acompanhamento da turma).</p>
         </>
       )}
     </section>

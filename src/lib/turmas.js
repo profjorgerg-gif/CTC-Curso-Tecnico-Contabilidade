@@ -65,6 +65,7 @@ export async function alunosDaTurma(turmaId) {
   await Promise.all(alunos.map(async (a) => {
     const m = await getDoc(doc(db, "matriculas", a.matricula));
     a.vinculado = !!(m.exists() && m.data().uid);
+    if (a.vinculado) a.uid = m.data().uid; // progresso dos módulos (progresso/{uid})
   }));
   return alunos.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
 }

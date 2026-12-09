@@ -8,7 +8,7 @@ import { db } from "../firebase";
 import { carregarTabela, chaveCodigo, semAcento } from "../lib/arquivos";
 import { traduzirErro } from "../lib/sessao";
 import { useTurmas } from "../lib/useTurmas";
-import { disciplinaPorId } from "../dados/disciplinas";
+import { disciplinaPorId, tituloFormal } from "../dados/disciplinas";
 import { CRONOGRAMA_IBS_CBS } from "../dados/ibsCbs";
 import { INSS_INICIAL, IRRF_INICIAL } from "../dados/folha";
 import { calcularInss, calcularIrrf, parcelasInss } from "../lib/folha";
@@ -837,7 +837,7 @@ function BancoDeQuestoes({ papel }) {
               {banco.map((m) => (
                 <tr key={m.id}>
                   <td className="mono">{nomeDisc(m.disciplina)}</td>
-                  <td>{String(m.modulo).padStart(2, "0")} — {m.titulo}</td>
+                  <td>{String(m.modulo).padStart(2, "0")} — {tituloFormal(m.disciplina, m.modulo, m.titulo)}</td>
                   <td className="pequeno">{m.questoes.length} ({["me", "vf", "af"].map((t) => `${m.questoes.filter((q) => q.tipo === t).length} ${t === "me" ? "múltipla escolha" : t === "vf" ? "V/F" : "afirmações"}`).join(" · ")})</td>
                   <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
                     <button className="botao secundario pequeno" onClick={() => setAberto(aberto === m.id ? null : m.id)}>{aberto === m.id ? "Fechar" : "Ver questões"}</button>{" "}

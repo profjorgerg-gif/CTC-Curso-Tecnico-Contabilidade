@@ -1,4 +1,5 @@
 // Professor: gerar, revisar e enviar listas de exercícios para a turma
+import { tituloFormal } from "../dados/disciplinas";
 import { useEffect, useState } from "react";
 import { traduzirErro } from "../lib/sessao";
 import { dataBR, dinheiro, usePlano } from "../lib/contabil";
@@ -429,7 +430,7 @@ function EditorQuestoes({ turma, inicial, aoFechar }) {
                   <label key={m.id} className="pequeno" style={{ display: "flex", gap: 8, alignItems: "center" }}>
                     <input type="checkbox" style={{ minHeight: 0 }} checked={cfg.modulos?.includes(m.id) || false}
                       onChange={(e) => setCfg({ ...cfg, modulos: e.target.checked ? [...(cfg.modulos || []), m.id] : cfg.modulos.filter((x) => x !== m.id) })} />
-                    <span><strong>Módulo {String(m.modulo).padStart(2, "0")}</strong> — {m.titulo} <span className="suave">({m.questoes.length} questões)</span></span>
+                    <span><strong>Módulo {String(m.modulo).padStart(2, "0")}</strong> — {tituloFormal(m.disciplina, m.modulo, m.titulo)} <span className="suave">({m.questoes.length} questões)</span></span>
                   </label>
                 ))}
               </fieldset>

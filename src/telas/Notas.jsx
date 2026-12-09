@@ -7,7 +7,7 @@ import { useTurmas } from "../lib/useTurmas";
 import { disciplinaPorId } from "../dados/disciplinas";
 import {
   csvDasNotas, excluirAvaliacao, fmtNota, FONTE_PPC, FREQUENCIA_MINIMA, lerBoletim, lerNotasDaTurma, MEDIA_MINIMA, mediaDoAluno,
-  minimoDeInstrumentos, notaFinal, novoIdAvaliacao, publicarBoletins, salvarConfigAvaliacao, salvarNotas, situacao,
+  minimoDeInstrumentos, notaFinal, pendentesDoAluno, novoIdAvaliacao, publicarBoletins, salvarConfigAvaliacao, salvarNotas, situacao,
 } from "../lib/notas";
 
 const caixaNota = { width: 64, textAlign: "right", minHeight: 32, padding: "2px 6px" };
@@ -65,7 +65,20 @@ export function NotasDaTurma({ turma, alunos, aoSalvarTurma }) {
     setOcupado(false);
   };
   const encerrar = async (valor) => {
-    if (valor && !window.confirm("Encerrar o semestre? A situação de cada aluno passa a ser Aprovado ou Reprovado (média ≥ 6,0 e frequência ≥ 75%). Depois, clique em \"Salvar e publicar\" para os alunos verem.")) return;
+    if (valor) {
+      // pendências antes de encerrar: nota em branco passa a valer 0 e frequência em branco impede a aprovação
+      const lim = (avaliacoes || []).map(limpar);
+      const semNota = alunos.map((a) => [a, pendentesDoAluno(lim, a.matricula)]).filter(([, p]) => p.length);
+      const semFreq = alunos.filter((a) => frequencias[a.matricula] == null || frequencias[a.matricula] === "");
+      const linhas = [
+        ...semNota.slice(0, 8).map(([a, p]) => `• ${a.nome}: sem nota em ${p.map((x) => x.titulo).join(", ")}`),
+        ...(semNota.length > 8 ? [`• … e mais ${semNota.length - 8} aluno(s) com nota em branco`] : []),
+        ...(semFreq.length ? [`• Frequência não lançada: ${semFreq.length} aluno(s)`] : []),
+      ];
+      const aviso = linhas.length ? `\n\nPendências:\n${linhas.join("\n")}\n\nAo encerrar, a nota em branco vale 0 e quem estiver sem frequência lançada não aparece como aprovado.` : "";
+      if (alterado && !window.confirm("Há alterações nas notas que ainda não foram salvas. Salve antes de encerrar. Encerrar mesmo assim?")) return;
+      if (!window.confirm(`Encerrar o semestre? A situação de cada aluno passa a ser Aprovado ou Reprovado (média ≥ 6,0 e frequência ≥ 75%).${aviso}\n\nDepois, clique em "Salvar e publicar" para os alunos verem.`)) return;
+    }
     try { await salvarConfigAvaliacao(turma, { ...cfg, semestreEncerrado: valor }); await aoSalvarTurma?.(); } catch (e) { setMsg({ tipo: "erro", texto: traduzirErro(e) }); }
   };
   const incluir = () => {
@@ -97,7 +110,7 @@ export function NotasDaTurma({ turma, alunos, aoSalvarTurma }) {
       <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
         <div>
           <h2>Notas da turma</h2>
-          <span className="pequeno suave">Média mínima {fmtNota(MEDIA_MINIMA)} e frequência mínima {FREQUENCIA_MINIMA}% (PPC, seção VIII). Vale a maior nota entre o instrumento e a sua recuperação.</span>
+          <span className="pequeno suave">Média mínima {fmtNota(MEDIA_MINIMA)} e frequência mínima {FREQUENCIA_MINIMA}% (PPC, seção VIII). Vale a maior nota entre o instrumento e a sua recuperação. A nota em branco fica pendente e não entra na média até o encerramento do semestre; depois, vale 0.</span>
         </div>
         <span className={`selo ${encerrado ? "verde" : "cinza"}`}>{encerrado ? "Semestre encerrado" : "Semestre em andamento"}</span>
       </div>
@@ -145,7 +158,8 @@ export function NotasDaTurma({ turma, alunos, aoSalvarTurma }) {
             <tbody>
               {alunos.length === 0 && <tr><td colSpan={avaliacoes.length + 4} className="suave">Nenhum aluno na turma.</td></tr>}
               {alunos.map((a) => {
-                const media = mediaDoAluno(avaliacoes.map(limpar), a.matricula);
+                const media = mediaDoAluno(avaliacoes.map(limpar), a.matricula, encerrado);
+                const pend = encerrado ? 0 : pendentesDoAluno(avaliacoes.map(limpar), a.matricula).length;
                 const sit = situacao(media, frequencias[a.matricula], encerrado);
                 return (
                   <tr key={a.matricula}>
@@ -163,10 +177,11 @@ export function NotasDaTurma({ turma, alunos, aoSalvarTurma }) {
                               value={n.rec ?? ""} readOnly={!!av.recuperacaoListaId} onChange={(e) => mudarNota(av.id, a.matricula, "rec", e.target.value)} style={caixaNota} />
                           </div>
                           {fin != null && fin < MEDIA_MINIMA && <span className="pequeno" style={{ color: "var(--ocre)" }}>abaixo da média</span>}
+                          {fin == null && <span className="pequeno suave">{encerrado ? "em branco: vale 0" : "pendente"}</span>}
                         </td>
                       );
                     })}
-                    <td className="mono" style={{ textAlign: "right", fontWeight: 600 }}>{fmtNota(media)}</td>
+                    <td className="mono" style={{ textAlign: "right", fontWeight: 600 }}>{fmtNota(media)}{pend > 0 && <span className="pequeno suave" style={{ display: "block", fontWeight: 400 }} title="Instrumentos sem nota não entram na média até o encerramento do semestre">{pend} pendente{pend > 1 ? "s" : ""}</span>}</td>
                     <td>
                       <input aria-label={`Frequência de ${a.nome}`} type="number" min="0" max="100" className="mono" value={frequencias[a.matricula] ?? ""}
                         onChange={(e) => { setFrequencias({ ...frequencias, [a.matricula]: e.target.value }); setAlterado(true); }} style={caixaNota} />

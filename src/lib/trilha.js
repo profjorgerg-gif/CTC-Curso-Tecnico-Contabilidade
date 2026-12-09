@@ -42,7 +42,7 @@ export function marcarEstudado(disc, n, sim) {
   try { if (sim) localStorage.setItem(chaveEstudo(disc, n), "1"); else localStorage.removeItem(chaveEstudo(disc, n)); } catch { /* sem armazenamento */ } }
 
 function bsConcluido(disc, n) {
-  if (somenteLeitura()) return false; // os exercícios de fixação ficam só no computador do aluno
+  // desde 09/12/2026 o progresso do aluno fica na nuvem e, em "Visualizar um aluno", é carregado neste navegador
   // conta o primeiro exercício do módulo (os demais são prática extra)
   return praticasDo(disc, n).slice(0, 1).every((ex) => {
     try { const p = JSON.parse(localStorage.getItem(`ctc-pratica-${ex.id}`) || "null"); return !!p && (ex.tipo === "balanco-sucessivo" ? p.fato >= ex.fatos.length : !!p.concluido); } catch { return false; }
