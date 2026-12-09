@@ -1,0 +1,29 @@
+{
+  "titulo": "Como ministrar · CB 02 — Plano de Contas",
+  "falas": [
+    "Como ministrar o módulo 02 de Contabilidade Básica: Plano de Contas. Este vídeo é só para o professor.",
+    "Objetivo da aula: o aluno entende para que serve o plano de contas, lê o código de uma conta e sabe o grupo e a natureza de cada uma.",
+    "Comece com uma comparação: o plano de contas é como o índice de um livro ou o mapa de um shopping. Depois pergunte: e se dois funcionários lançassem a conta de luz em contas diferentes? O relatório deixaria de ser comparável.",
+    "Nos níveis, mostre que cada ponto do código desce um nível, e que a conta sintética é a soma das que estão abaixo dela. Só a conta do último nível recebe lançamento.",
+    "Nos grupos, reforce duas coisas: o Patrimônio Líquido é o grupo 3, não faz parte do Passivo; e os custos ficam no grupo 6, com o CMV na venda de mercadorias.",
+    "A tabela da natureza do saldo é a base de todo lançamento. Peça que a turma copie no caderno. Para circulante e não circulante, use o empréstimo de 24 parcelas: as 12 primeiras no curto prazo, o restante no longo.",
+    "Pontos de atenção: a redutora tem natureza oposta à do grupo, como a Depreciação Acumulada. E as Deduções da Receita estão no grupo das Receitas, mas são devedoras.",
+    "Erros mais comuns: lançar em conta sintética, como 1.1.1.02 Bancos Conta Movimento; colocar o Patrimônio Líquido dentro do Passivo; e confundir a natureza das contas redutoras.",
+    "Demonstração no CTC: abra Consultas, Plano de Contas, e localize com a turma Caixa Geral, Duplicatas a Pagar, CMV e Depreciação Acumulada. Na Escrituração, mostre que a conta sintética não aparece para lançar.",
+    "O Próximo passo é uma atividade rápida: a turma localiza as contas e anota código, grupo e natureza. Corrija o Para fixar, envie o questionário do módulo 02 e siga em frente.",
+    "Na próxima aula, o módulo 03: Débito e Crédito."
+  ],
+  "falas_voz": [
+    "Como ministrar o módulo zero dois de Contabilidade Básica: Plano de Contas. Este vídeo é só para o professor.",
+    "Objetivo da aula: o aluno entende para que serve o plano de contas, lê o código de uma conta e sabe o grupo e a natureza de cada uma.",
+    "Comece com uma comparação: o plano de contas é como o índice de um livro ou o mapa de um shopping. Depois pergunte: e se dois funcionários lançassem a conta de luz em contas diferentes? O relatório deixaria de ser comparável.",
+    "Nos níveis, mostre que cada ponto do código desce um nível, e que a conta sintética é a soma das que estão abaixo dela. Só a conta do último nível recebe lançamento.",
+    "Nos grupos, reforce duas coisas: o Patrimônio Líquido é o grupo 3, não faz parte do Passivo; e os custos ficam no grupo 6, com o cê-eme-vê na venda de mercadorias.",
+    "A tabela da natureza do saldo é a base de todo lançamento. Peça que a turma copie no caderno. Para circulante e não circulante, use o empréstimo de 24 parcelas: as 12 primeiras no curto prazo, o restante no longo.",
+    "Pontos de atenção: a redutora tem natureza oposta à do grupo, como a Depreciação Acumulada. E as Deduções da Receita estão no grupo das Receitas, mas são devedoras.",
+    "Erros mais comuns: lançar em conta sintética, como um ponto um ponto um ponto zero dois Bancos Conta Movimento; colocar o Patrimônio Líquido dentro do Passivo; e confundir a natureza das contas redutoras.",
+    "Demonstração no cê-tê-cê: abra Consultas, Plano de Contas, e localize com a turma Caixa Geral, Duplicatas a Pagar, cê-eme-vê e Depreciação Acumulada. Na Escrituração, mostre que a conta sintética não aparece para lançar.",
+    "O Próximo passo é uma atividade rápida: a turma localiza as contas e anota código, grupo e natureza. Corrija o Para fixar, envie o questionário do módulo zero dois e siga em frente.",
+    "Na próxima aula, o módulo zero três: Débito e Crédito."
+  ]
+}
