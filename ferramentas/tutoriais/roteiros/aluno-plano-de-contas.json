@@ -1,0 +1,31 @@
+{
+  "titulo": "Plano de Contas: o que é e como usar",
+  "falas": [
+    "Neste vídeo você vai entender o Plano de Contas: o que é, para que serve e como usar no CTC.",
+    "O plano de contas é a lista organizada de todas as contas que a empresa pode usar, cada uma com código, nome e função. É o mapa do patrimônio e do resultado: mostra onde cada fato deve ser registrado.",
+    "Ele serve para padronizar os registros, organizar as contas na ordem das demonstrações e facilitar a consulta e a conferência. Os grupos seguem a Lei 6.404, de 1976.",
+    "As contas ficam em níveis, do mais geral ao mais detalhado: grupo, subgrupo, conta sintética, conta analítica e subconta. O código mostra a posição: 1, Ativo; 1.1, Ativo Circulante; 1.1.1, Caixa e Equivalentes de Caixa.",
+    "Só recebe lançamento a conta do último nível do seu ramo. As contas sintéticas apenas somam as contas abaixo delas.",
+    "No CTC, os grupos são: 1 Ativo, 2 Passivo, 3 Patrimônio Líquido, 4 Receitas, 5 Despesas, 6 Custos, 7 Resultado e 8 Compensação.",
+    "Ativo, Despesas e Custos têm natureza devedora: aumentam com débito. Passivo, Patrimônio Líquido e Receitas têm natureza credora: aumentam com crédito. As redutoras, como a Depreciação Acumulada, têm natureza oposta à do grupo.",
+    "Para consultar, abra Consultas, na aba Plano de Contas. Cada linha mostra o código, a conta, a natureza, o tipo e a demonstração para onde vai: BP, o Balanço Patrimonial, ou DRE.",
+    "Use a busca por código ou por nome. Digite fornecedores: aparece a conta sintética Fornecedores e, abaixo dela, as analíticas Duplicatas a Pagar e Fornecedores Diversos.",
+    "Na Escrituração, o campo da conta busca no mesmo plano, mas só lista as contas que recebem lançamento. Ao escolher, o CTC mostra o grupo e a natureza da conta.",
+    "Dica: antes de lançar, pergunte o que aconteceu e em que grupo está a conta. A natureza diz se ela aumenta a débito ou a crédito.",
+    "Pronto! O plano de contas é a base de toda a escrituração. Estude o módulo 02 e use as Consultas sempre que tiver dúvida."
+  ],
+  "falas_voz": [
+    "Neste vídeo você vai entender o Plano de Contas: o que é, para que serve e como usar no cê-tê-cê.",
+    "O plano de contas é a lista organizada de todas as contas que a empresa pode usar, cada uma com código, nome e função. É o mapa do patrimônio e do resultado: mostra onde cada fato deve ser registrado.",
+    "Ele serve para padronizar os registros, organizar as contas na ordem das demonstrações e facilitar a consulta e a conferência. Os grupos seguem a Lei seis mil quatrocentos e quatro, de 1976.",
+    "As contas ficam em níveis, do mais geral ao mais detalhado: grupo, subgrupo, conta sintética, conta analítica e subconta. O código mostra a posição: um, Ativo; um ponto um, Ativo Circulante; um ponto um ponto um, Caixa e Equivalentes de Caixa.",
+    "Só recebe lançamento a conta do último nível do seu ramo. As contas sintéticas apenas somam as contas abaixo delas.",
+    "No cê-tê-cê, os grupos são: 1 Ativo, 2 Passivo, 3 Patrimônio Líquido, 4 Receitas, 5 Despesas, 6 Custos, 7 Resultado e 8 Compensação.",
+    "Ativo, Despesas e Custos têm natureza devedora: aumentam com débito. Passivo, Patrimônio Líquido e Receitas têm natureza credora: aumentam com crédito. As redutoras, como a Depreciação Acumulada, têm natureza oposta à do grupo.",
+    "Para consultar, abra Consultas, na aba Plano de Contas. Cada linha mostra o código, a conta, a natureza, o tipo e a demonstração para onde vai: bê-pê, o Balanço Patrimonial, ou dê-erre-é.",
+    "Use a busca por código ou por nome. Digite fornecedores: aparece a conta sintética Fornecedores e, abaixo dela, as analíticas Duplicatas a Pagar e Fornecedores Diversos.",
+    "Na Escrituração, o campo da conta busca no mesmo plano, mas só lista as contas que recebem lançamento. Ao escolher, o cê-tê-cê mostra o grupo e a natureza da conta.",
+    "Dica: antes de lançar, pergunte o que aconteceu e em que grupo está a conta. A natureza diz se ela aumenta a débito ou a crédito.",
+    "Pronto! O plano de contas é a base de toda a escrituração. Estude o módulo zero dois e use as Consultas sempre que tiver dúvida."
+  ]
+}
