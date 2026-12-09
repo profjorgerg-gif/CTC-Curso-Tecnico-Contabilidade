@@ -186,8 +186,64 @@
     {
       "id": "banco-cb-completo",
       "fase": "Fase 2 — Contabilidade Básica",
-      "item": "Conferir em Banco de Dados → Banco de questões que a CB tem questões nos 12 módulos (importar os que faltarem)",
+      "item": "Banco de questões da CB com questões nos 12 módulos (60 por módulo) — conferido pelo professor em 09/12/2026",
       "quem": "Professor",
+      "feito": true
+    },
+    {
+      "id": "notas-pendentes",
+      "fase": "Fase 2 — Contabilidade Básica",
+      "item": "Notas: nota em branco aparece como pendente e vale 0 no encerramento; o CTC lista as pendências antes de encerrar o semestre",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "certificado-regras",
+      "fase": "Fase 2 — Contabilidade Básica",
+      "item": "Certificado: a disciplina só entra com o semestre encerrado, a frequência lançada, média ≥ 6,0 e frequência ≥ 75%",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "painel-exercicios",
+      "fase": "Fase 2 — Contabilidade Básica",
+      "item": "Painel da turma: coluna \"Exercícios dos módulos\" (com os concluídos depois de ver a resposta); visualizar o aluno mostra os exercícios feitos",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "banco-titulos",
+      "fase": "Fase 2 — Contabilidade Básica",
+      "item": "Banco de questões e listas mostram os títulos formais dos módulos",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "pendencias-professor",
+      "fase": "Fase 2 — Contabilidade Básica",
+      "item": "Quadro \"Pendências do professor\" no Início (notas em branco, listas vencidas, recuperações, instrumentos, frequência, alunos parados)",
+      "quem": "Claude",
+      "feito": false
+    },
+    {
+      "id": "nota-atividades",
+      "fase": "Fase 2 — Contabilidade Básica",
+      "item": "Instrumento automático \"Atividades dos módulos\" na tela de Notas",
+      "quem": "Claude",
+      "feito": false
+    },
+    {
+      "id": "cronograma-turma",
+      "fase": "Fase 2 — Contabilidade Básica",
+      "item": "Cronograma da turma: módulos e instrumentos distribuídos no semestre, impressão e datas no plano de ensino",
+      "quem": "Claude",
+      "feito": false
+    },
+    {
+      "id": "frequencia-automatica",
+      "fase": "Fase 2 — Contabilidade Básica",
+      "item": "Frequência automática pelo tempo de uso comparado à CH da disciplina (inatividade de 15 min para o aluno, aviso aos 13 min)",
+      "quem": "Claude",
       "feito": false
     },
     {

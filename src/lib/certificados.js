@@ -31,13 +31,14 @@ export function numeroCertificado(turmaId, matricula, ano) {
 const num = (v) => (v === "" || v == null || Number.isNaN(Number(v)) ? null : Number(v));
 
 // notas e frequência de cada aluno em cada disciplina da turma (as que o professor enxerga)
+// revisão da CB (09/12/2026): a disciplina só entra com o semestre encerrado e a frequência lançada
 export async function lerResultados(turmasDaDisciplina) {
-  const porDisc = await Promise.all(turmasDaDisciplina.map(async (t) => ({ id: t.disciplina, ...(await lerNotasDaTurma(t)) })));
-  return (matricula) => porDisc.map(({ id, avaliacoes, frequencias }) => {
-    const media = mediaDoAluno(avaliacoes, matricula);
+  const porDisc = await Promise.all(turmasDaDisciplina.map(async (t) => ({ id: t.disciplina, encerrado: !!t.avaliacao?.semestreEncerrado, ...(await lerNotasDaTurma(t)) })));
+  return (matricula) => porDisc.map(({ id, encerrado, avaliacoes, frequencias }) => {
+    const media = mediaDoAluno(avaliacoes, matricula, encerrado);
     const freq = num(frequencias?.[matricula]);
-    const aprovado = media != null && media >= MEDIA_MINIMA && (freq == null || freq >= FREQUENCIA_MINIMA);
-    const motivo = media == null ? "sem notas" : media < MEDIA_MINIMA ? "média abaixo de 6,0" : freq != null && freq < FREQUENCIA_MINIMA ? "frequência abaixo de 75%" : "";
+    const aprovado = encerrado && media != null && media >= MEDIA_MINIMA && freq != null && freq >= FREQUENCIA_MINIMA;
+    const motivo = !encerrado ? "semestre não encerrado" : media == null ? "sem notas" : media < MEDIA_MINIMA ? "média abaixo de 6,0" : freq == null ? "frequência não lançada" : freq < FREQUENCIA_MINIMA ? "frequência abaixo de 75%" : "";
     return { id, media, freq, aprovado, motivo };
   });
 }

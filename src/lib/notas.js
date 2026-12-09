@@ -41,23 +41,28 @@ export function notaFinal(n) {
   return Math.max(a ?? 0, b ?? 0);
 }
 
-// média ponderada das avaliações que já têm nota do aluno
-export function mediaDoAluno(avaliacoes, matricula) {
+// média ponderada (revisão da CB, 09/12/2026): durante o semestre, a nota em branco fica "pendente"
+// e não entra na conta; com o semestre encerrado, a nota em branco vale 0 (o instrumento não foi feito)
+export function mediaDoAluno(avaliacoes, matricula, encerrado = false) {
   let soma = 0;
   let pesos = 0;
   for (const av of avaliacoes) {
-    const f = notaFinal(av.notas?.[matricula]);
-    if (f == null) continue;
+    let f = notaFinal(av.notas?.[matricula]);
+    if (f == null) { if (!encerrado) continue; f = 0; }
     const p = Number(av.peso) || 1;
     soma += f * p; pesos += p;
   }
   return pesos ? Math.round((soma / pesos) * 10) / 10 : null;
 }
 
+// instrumentos ainda sem nota do aluno
+export const pendentesDoAluno = (avaliacoes, matricula) => avaliacoes.filter((av) => notaFinal(av.notas?.[matricula]) == null);
+
 export function situacao(media, frequencia, encerrado) {
   const freq = num(frequencia);
   const faltaFreq = freq != null && freq < FREQUENCIA_MINIMA;
   if (encerrado) {
+    if (freq == null) return { texto: "Frequência não lançada", selo: "ocre" }; // sem frequência não há aprovação
     if (media != null && media >= MEDIA_MINIMA && !faltaFreq) return { texto: "Aprovado", selo: "verde" };
     return { texto: faltaFreq ? "Reprovado (frequência)" : "Reprovado", selo: "vermelho" };
   }
@@ -117,7 +122,7 @@ export async function publicarBoletins(turma, alunos, avaliacoes, frequencias) {
       const n = av.notas?.[a.matricula] || {};
       return { id: av.id, titulo: av.titulo, peso: Number(av.peso) || 1, nota: num(n.nota), rec: num(n.rec), final: notaFinal(n) };
     });
-    const media = mediaDoAluno(publicadas, a.matricula);
+    const media = mediaDoAluno(publicadas, a.matricula, encerrado);
     const frequencia = num(frequencias[a.matricula]);
     lote.set(doc(db, "turmas", turma.id, "boletim", idBoletim(turma, a.matricula)), {
       matricula: a.matricula, disciplina: turma.disciplina || null, itens, media, frequencia, situacao: situacao(media, frequencia, encerrado).texto, encerrado, publicadoEm: serverTimestamp(),
@@ -210,7 +215,7 @@ export function csvDasNotas(turma, alunos, avaliacoes, frequencias) {
   const n = (v) => (v == null ? "" : String(v).replace(".", ","));
   const cab = ["Matrícula", "Nome", ...avaliacoes.flatMap((a) => [`${a.titulo} (peso ${a.peso || 1})`, `${a.titulo} — recuperação`]), "Média", "Frequência (%)", "Situação"];
   const linhas = alunos.map((a) => {
-    const media = mediaDoAluno(avaliacoes, a.matricula);
+    const media = mediaDoAluno(avaliacoes, a.matricula, !!turma.avaliacao?.semestreEncerrado);
     return [a.matricula, a.nome, ...avaliacoes.flatMap((av) => [n(num(av.notas?.[a.matricula]?.nota)), n(num(av.notas?.[a.matricula]?.rec))]),
       n(media), n(num(frequencias[a.matricula])), situacao(media, frequencias[a.matricula], turma.avaliacao?.semestreEncerrado).texto];
   });

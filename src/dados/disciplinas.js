@@ -150,3 +150,5 @@ export const DISCIPLINAS = [
 export const disciplinaPorId = (id) => DISCIPLINAS.find((d) => d.id === id);
 // títulos formais dos módulos (certificado, planos); sem "programa", valem os títulos dos módulos
 export const programaDe = (d) => (d?.programa?.length ? d.programa : d?.modulos || []);
+// título formal de um módulo (banco de questões, listas); sem ele, o título informado
+export const tituloFormal = (disciplinaId, n, reserva = "") => programaDe(disciplinaPorId(disciplinaId))[Number(n) - 1] || reserva;
