@@ -1,0 +1,29 @@
+{
+  "titulo": "Como ministrar · CB 10 — Encerramento do Exercício",
+  "falas": [
+    "Como ministrar o módulo 10 de Contabilidade Básica: Encerramento do Exercício. Este vídeo é só para o professor.",
+    "Objetivo da aula: o aluno zera as contas de resultado pela conta ARE, Apuração do Resultado do Exercício, e leva o lucro ou o prejuízo para o Patrimônio Líquido.",
+    "Comece com o placar de um campeonato: a cada temporada, o placar zera, mas o saldo de títulos continua. As contas de resultado são o placar; o Patrimônio Líquido, os títulos.",
+    "A ARE é uma conta transitória: existe só durante o encerramento. Zera-se cada conta lançando o saldo no lado contrário. As deduções da receita, que são devedoras, encerram-se como as despesas.",
+    "No exemplo da Prestadora de Serviços, desenhe o razonete da ARE no quadro: crédito de 8 mil, débitos de 2.280 e de 5.720. Saldo zero.",
+    "No exemplo com prejuízo, pergunte: o que acontece com o Patrimônio Líquido quando há prejuízo? Ele diminui.",
+    "Ponto de atenção: no CTC, a apuração, anual, trimestral ou mensal, é escolhida na Parametrização. E, se o aluno lançar algo depois do encerramento, precisa desfazer e encerrar de novo.",
+    "Erros mais comuns: encerrar também contas patrimoniais, como o Caixa; inverter os lados ao zerar as receitas e as despesas; e esquecer de transferir o saldo da ARE para o Patrimônio Líquido.",
+    "Demonstração no CTC: mostre a aba Encerramento, em que o aluno faz os lançamentos e o CTC confere antes de gravar. Depois, o Balancete de uma empresa encerrada: só sobram contas patrimoniais.",
+    "Antes do Próximo passo, confira no Acompanhamento da turma quem já encerrou. A turma faz o exercício do módulo e o encerramento da própria empresa. Envie o questionário do módulo 10.",
+    "Na próxima aula, o módulo 11: a DLPA."
+  ],
+  "falas_voz": [
+    "Como ministrar o módulo 10 de Contabilidade Básica: Encerramento do Exercício. Este vídeo é só para o professor.",
+    "Objetivo da aula: o aluno zera as contas de resultado pela conta á-erre-é, Apuração do Resultado do Exercício, e leva o lucro ou o prejuízo para o Patrimônio Líquido.",
+    "Comece com o placar de um campeonato: a cada temporada, o placar zera, mas o saldo de títulos continua. As contas de resultado são o placar; o Patrimônio Líquido, os títulos.",
+    "A á-erre-é é uma conta transitória: existe só durante o encerramento. Zera-se cada conta lançando o saldo no lado contrário. As deduções da receita, que são devedoras, encerram-se como as despesas.",
+    "No exemplo da Prestadora de Serviços, desenhe o razonete da á-erre-é no quadro: crédito de 8 mil, débitos de 2.280 e de 5.720. Saldo zero.",
+    "No exemplo com prejuízo, pergunte: o que acontece com o Patrimônio Líquido quando há prejuízo? Ele diminui.",
+    "Ponto de atenção: no cê-tê-cê, a apuração, anual, trimestral ou mensal, é escolhida na Parametrização. E, se o aluno lançar algo depois do encerramento, precisa desfazer e encerrar de novo.",
+    "Erros mais comuns: encerrar também contas patrimoniais, como o Caixa; inverter os lados ao zerar as receitas e as despesas; e esquecer de transferir o saldo da á-erre-é para o Patrimônio Líquido.",
+    "Demonstração no cê-tê-cê: mostre a aba Encerramento, em que o aluno faz os lançamentos e o cê-tê-cê confere antes de gravar. Depois, o Balancete de uma empresa encerrada: só sobram contas patrimoniais.",
+    "Antes do Próximo passo, confira no Acompanhamento da turma quem já encerrou. A turma faz o exercício do módulo e o encerramento da própria empresa. Envie o questionário do módulo 10.",
+    "Na próxima aula, o módulo 11: a dê-éle-pê-á."
+  ]
+}
