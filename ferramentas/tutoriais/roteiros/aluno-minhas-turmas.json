@@ -1,0 +1,19 @@
+{
+  "titulo": "Minhas turmas",
+  "falas": [
+    "Neste vídeo você vai ver em quais turmas e disciplinas você está matriculado.",
+    "No menu, abra Minhas turmas. No topo aparece a sua matrícula.",
+    "A tabela mostra cada turma com a disciplina, o semestre e o professor responsável. Uma turma pode ter mais de uma disciplina: cada uma aparece numa linha.",
+    "São essas as disciplinas que aparecem em Minhas disciplinas.",
+    "Se faltar alguma turma ou disciplina, fale com o professor: é ele quem faz a matrícula. Se precisar, abra um chamado no Suporte.",
+    "Pronto! Agora você sabe onde conferir as suas turmas."
+  ],
+  "falas_voz": [
+    "Neste vídeo você vai ver em quais turmas e disciplinas você está matriculado.",
+    "No menu, abra Minhas turmas. No topo aparece a sua matrícula.",
+    "A tabela mostra cada turma com a disciplina, o semestre e o professor responsável. Uma turma pode ter mais de uma disciplina: cada uma aparece numa linha.",
+    "São essas as disciplinas que aparecem em Minhas disciplinas.",
+    "Se faltar alguma turma ou disciplina, fale com o professor: é ele quem faz a matrícula. Se precisar, abra um chamado no Suporte.",
+    "Pronto! Agora você sabe onde conferir as suas turmas."
+  ]
+}
