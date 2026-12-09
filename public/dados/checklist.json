@@ -746,7 +746,7 @@
     {
       "id": "videoaulas-cadastro",
       "fase": "Tutoriais",
-      "item": "Vídeo-aulas de conteúdo por módulo, produzidas por IA (voz sobre os slides), começando pela CB 01 a 12; depois as demais disciplinas",
+      "item": "Vídeo-aulas de conteúdo por módulo, produzidas por IA (voz sobre os slides): CB 01 ✓; faltam CB 02 a 12 e as demais disciplinas",
       "quem": "Claude",
       "feito": false
     },
