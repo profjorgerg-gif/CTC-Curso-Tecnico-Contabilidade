@@ -550,7 +550,7 @@ export const SLIDES = {
           pontos: [
             "1. Capital subscrito de 50.000, integralizados 30.000. Quanto é o PL?",
             "2. Qual a natureza da conta Capital a Integralizar?",
-            "3. As receitas de 2025 entram nos saldos iniciais de 2026?",
+            "3. As receitas de um ano entram nos saldos iniciais do ano seguinte?",
           ],
           notas: "Respostas: 1) R$ 30.000,00 (50.000 − 20.000 a integralizar). 2) Devedora — redutora do PL. 3) Não: foram encerradas na ARE; só as contas patrimoniais têm saldo inicial.",
         },

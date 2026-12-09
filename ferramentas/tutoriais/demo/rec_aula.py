@@ -11,6 +11,7 @@ SEED = json.load(open(os.path.join(HERE, "e-prof.json")))
 PROF = {"uid": "PROFD", "email": "prof.demo@gmail.com", "displayName": "Prof. Demonstração"}
 FALAS = [[int(x) for x in f.split(",")] for f in MAPA.split(";")]
 atual = [1]
+MARGEM = os.environ.get("AULA_MARGEM") == "1"  # deixa a faixa da legenda livre (tabelas que vão até o pé do slide)
 CSS = """
 .slide-palco{position:fixed!important;inset:0;z-index:2147483000;max-width:none!important;display:flex;align-items:center;justify-content:center;background:#0b1312!important}
 .slide-palco .slide{width:min(100vw,177.78vh)!important;border:none!important;border-radius:0!important;cursor:default}
@@ -25,10 +26,15 @@ body.aula-oculto .slide-destaque{opacity:0;transform:translateY(1.2cqw)}
 .slide-encaminhamento h4::after{content:"Agora é com você";font-size:2.4cqw}
 """
 
+CSS_MARGEM = """
+.slide-palco{align-items:flex-start!important;padding-top:6px}
+.slide-palco .slide{width:min(100vw,calc((100vh - 74px) * 16 / 9))!important}
+"""
+
 async def preparar(r):
     await r.pg.goto(URL + "#guia/slides"); await r.pg.reload(); await r.wait(2000)
     await r.pg.locator("main tbody tr").nth(MOD - 1).get_by_role("button", name="Abrir").click(); await r.wait(800)
-    await r.pg.add_style_tag(content=CSS)
+    await r.pg.add_style_tag(content=CSS + (CSS_MARGEM if MARGEM else ""))
     await r.pg.mouse.move(1279, 719)
     await r.wait(600)
 

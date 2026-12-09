@@ -169,7 +169,7 @@ function ConteudoSlide({ s }) {
       <h3>{s.titulo}</h3>
       {s.pontos && <ul>{s.pontos.map((p) => <li key={p}>{p}</li>)}</ul>}
       {s.tabela && (
-        <table className={s.tabela.linhas.length >= 9 ? "compacta" : undefined}>
+        <table className={s.tabela.linhas.length >= 8 ? "compacta" : undefined}>
           <thead><tr>{s.tabela.cab.map((c, k) => <th key={k}>{c}</th>)}</tr></thead>
           <tbody>{s.tabela.linhas.map((l, k) => <tr key={k}>{l.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
         </table>
