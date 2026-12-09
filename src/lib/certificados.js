@@ -4,7 +4,7 @@
 // Só entram no certificado as disciplinas em que o aluno foi aprovado (média ≥ 6,0 e frequência ≥ 75%).
 // Nada é gravado: o número do certificado é calculado a partir da turma e da matrícula.
 import { lerNotasDaTurma, mediaDoAluno, MEDIA_MINIMA, FREQUENCIA_MINIMA, fmtNota } from "./notas";
-import { disciplinaPorId } from "../dados/disciplinas";
+import { disciplinaPorId, programaDe } from "../dados/disciplinas";
 import { EMENTAS } from "../dados/ementas";
 import { SIMBOLO_SVG } from "../componentes/Simbolo";
 
@@ -16,7 +16,7 @@ export const dataExtenso = (iso) => (iso ? `${iso.slice(8, 10)} de ${MESES[Numbe
 // conteúdo programático: os módulos da disciplina; sem módulos, o objeto do conhecimento da ementa
 export const conteudoDe = (id) => {
   const d = disciplinaPorId(id);
-  if (d?.modulos?.length) return d.modulos;
+  if (d?.modulos?.length) return programaDe(d);
   const o = EMENTAS[id]?.objeto;
   return o ? o.split(/;\s*/).map((t) => t.trim()).filter(Boolean) : [];
 };

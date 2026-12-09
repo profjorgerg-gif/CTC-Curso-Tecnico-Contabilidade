@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { CentralTutoriais } from "../componentes/Tutoriais";
 import { useTurmas } from "../lib/useTurmas";
 import { traduzirErro } from "../lib/sessao";
-import { disciplinaPorId } from "../dados/disciplinas";
+import { disciplinaPorId, programaDe } from "../dados/disciplinas";
 import { listasDaTurma } from "../lib/exercicios";
 import {
   anualComoBase, excluirPlano, imprimirPlano, lerPlanos, noModeloAtual, nomeDoMes, planoAnualPadrao, planoMensalPadrao, planoSemestralPadrao, salvarPlano,
@@ -212,7 +212,7 @@ function FormPlano({ plano, semestral, aoSalvar, aoImprimir, aoCancelar, turma, 
     </div>
   );
   const salvar = async () => { setSalvando(true); await aoSalvar(p); setSalvando(false); };
-  const modulos = disciplinaPorId(turma.disciplina)?.modulos || [];
+  const modulos = programaDe(disciplinaPorId(turma.disciplina));
 
   return (
     <section className="cartao">

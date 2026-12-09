@@ -244,7 +244,7 @@ const DIARIO_RAZAO = {
   id: "cb-diario-razao",
   tipo: "razonetes",
   formato: "razao",
-  titulo: "Do Diário ao Razão — março de 2025",
+  titulo: "Do Diário ao Razão — movimento de março",
   instrucao: "Lance cada fato de março no Livro Diário: escolha a conta, o lado (débito ou crédito) e o valor. No fim, monte o Livro Razão de cada conta, com o saldo depois de cada movimento.",
   conclusao: "Esses saldos finais do Razão são o ponto de partida do Módulo 08.",
   fatos: [
@@ -288,7 +288,7 @@ const FICHA_ESTOQUE = {
 const FOLHA = {
   id: "cb-raz-folha",
   tipo: "razonetes",
-  titulo: "Folha de pagamento — competência e pagamento (CEDUP Contábil Ltda.)",
+  titulo: "Folha de pagamento — competência e pagamento (Contábil Exemplo Ltda.)",
   instrucao: "Lance a folha de outubro (competência) e os pagamentos de novembro. Salários brutos R$ 36.000,00; INSS do empregado 9% (R$ 3.240,00); IRRF 2,5% (R$ 900,00); INSS patronal 20% (R$ 7.200,00); FGTS 8% (R$ 2.880,00). Alíquotas simplificadas para fins didáticos.",
   conclusao: "As obrigações da folha ficaram zeradas: tudo o que foi reconhecido em outubro foi pago em novembro. A despesa (36.000 + 10.080 = 46.080) ficou em outubro, o mês de competência.",
   fatos: [
@@ -437,7 +437,18 @@ const BP_SERVICOS = {
   depois: "Ativo 30.720,00 = Passivo 6.358,50 + PL 24.361,50. Liquidez corrente: 26.720 ÷ 6.358,50 ≈ 4,20.",
 };
 
+// Módulo 02 — classificar contas do plano (grupo, natureza, recebe lançamento); o gabarito vem do
+// próprio plano de contas do CTC (componentes/ClassificarContas.jsx)
+const CLASSIFICAR_CONTAS = {
+  id: "cb-classificar-contas",
+  tipo: "classificar-contas",
+  titulo: "Classifique as contas — Plano de Contas do CTC",
+  instrucao: "Para cada conta, escolha o grupo, a natureza do saldo e se ela recebe lançamento. Se precisar, consulte o plano em Consultas → Plano de Contas.",
+  contas: ["1.1.1.01", "1.1.1.02", "1.1", "2.1.1.01", "2.1.7.01", "3.1.01", "3.1.02", "4.1.1.01", "4.2.06", "5.1.04", "6.2.01", "1.2.3.52"],
+};
+
 export const PRATICAS = {
+  "cb-02": [CLASSIFICAR_CONTAS], // exercício com correção automática (09/12/2026)
   "cb-01": [CIA_VAMOS, ALFA, BETA], // patrimônio e fatos contábeis (movido do Módulo 02 em 05/10/2026)
   "cb-03": [RAZONETES_SERVICOS],
   "cb-04": [GAMA],
