@@ -46,6 +46,10 @@ export const TUTORIAIS = [
   { id: "m-cb-02", papel: "professor", tela: "ministrar", ministrar: { cb: 2 }, grupo: "Como ministrar · CB", titulo: "CB 02 — Plano de Contas", duracao: "2 min", arquivo: "ministrar-cb-02.mp4" },
   { id: "m-cb-03", papel: "professor", tela: "ministrar", ministrar: { cb: 3 }, grupo: "Como ministrar · CB", titulo: "CB 03 — Débito e Crédito", duracao: "2 min", arquivo: "ministrar-cb-03.mp4" },
   { id: "m-cb-04", papel: "professor", tela: "ministrar", ministrar: { cb: 4 }, grupo: "Como ministrar · CB", titulo: "CB 04 — Saldos Iniciais", duracao: "2 min", arquivo: "ministrar-cb-04.mp4" },
+  { id: "m-cb-05", papel: "professor", tela: "ministrar", ministrar: { cb: 5 }, grupo: "Como ministrar · CB", titulo: "CB 05 — Livros Diário e Razão", duracao: "2 min", arquivo: "ministrar-cb-05.mp4" },
+  { id: "m-cb-06", papel: "professor", tela: "ministrar", ministrar: { cb: 6 }, grupo: "Como ministrar · CB", titulo: "CB 06 — Mercadorias e Controle de Estoque", duracao: "2 min", arquivo: "ministrar-cb-06.mp4" },
+  { id: "m-cb-07", papel: "professor", tela: "ministrar", ministrar: { cb: 7 }, grupo: "Como ministrar · CB", titulo: "CB 07 — Lançamentos e Competência", duracao: "2 min", arquivo: "ministrar-cb-07.mp4" },
+  { id: "m-cb-08", papel: "professor", tela: "ministrar", ministrar: { cb: 8 }, grupo: "Como ministrar · CB", titulo: "CB 08 — Balancete de Verificação", duracao: "2 min", arquivo: "ministrar-cb-08.mp4" },
 ];
 
 export const tutoriaisDe = (papel) => TUTORIAIS.filter((t) => t.papel === (papel === "aluno" ? "aluno" : "professor"));

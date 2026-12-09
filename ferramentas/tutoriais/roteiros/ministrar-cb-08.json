@@ -1,0 +1,29 @@
+{
+  "titulo": "Como ministrar · CB 08 — Balancete de Verificação",
+  "falas": [
+    "Como ministrar o módulo 08 de Contabilidade Básica: Balancete de Verificação. Este vídeo é só para o professor.",
+    "Objetivo da aula: o aluno monta o balancete de quatro colunas, confere se os débitos são iguais aos créditos e sabe o que o balancete detecta e o que não detecta.",
+    "Comece dizendo que as empresas fazem o balancete todo mês, antes de qualquer relatório. No CTC e nos exercícios, usamos o modelo de quatro colunas.",
+    "Ao montar, lembre: conta com débitos e créditos iguais tem saldo zero, mas aparece nas colunas de movimento. Peça que a turma confira as somas de cada coluna.",
+    "No slide do que o balancete não detecta, dê o exemplo da inversão: o pagamento de energia lançado a débito no Banco e a crédito em Energia. O balancete fecha, mas está errado.",
+    "Ensine a ler o balancete: cada conta deve ter saldo da sua natureza. Caixa credor, Fornecedores devedor ou Receita devedora são alertas.",
+    "Ponto de atenção: balancete fechado não garante escrituração certa. E, no CTC, o lançamento só grava com débito igual a crédito, então esse tipo de erro não acontece no sistema.",
+    "Erros mais comuns: colocar o saldo na coluna errada; esquecer contas com saldo zero; e achar que, se o balancete fechou, está tudo certo.",
+    "Demonstração no CTC: mostre a aba Balancete da Escrituração, com o selo Fechado ou Não fecha, e o Acompanhamento da turma, em que a coluna Balancete indica quem fecha.",
+    "No Próximo passo, a turma monta o balancete do módulo e confere o da própria empresa. Para quem não fechou, use o Relatório de orientação. Envie o questionário do módulo 08.",
+    "Na próxima aula, o módulo 09: Demonstração do Resultado do Exercício."
+  ],
+  "falas_voz": [
+    "Como ministrar o módulo zero oito de Contabilidade Básica: Balancete de Verificação. Este vídeo é só para o professor.",
+    "Objetivo da aula: o aluno monta o balancete de quatro colunas, confere se os débitos são iguais aos créditos e sabe o que o balancete detecta e o que não detecta.",
+    "Comece dizendo que as empresas fazem o balancete todo mês, antes de qualquer relatório. No cê-tê-cê e nos exercícios, usamos o modelo de quatro colunas.",
+    "Ao montar, lembre: conta com débitos e créditos iguais tem saldo zero, mas aparece nas colunas de movimento. Peça que a turma confira as somas de cada coluna.",
+    "No slide do que o balancete não detecta, dê o exemplo da inversão: o pagamento de energia lançado a débito no Banco e a crédito em Energia. O balancete fecha, mas está errado.",
+    "Ensine a ler o balancete: cada conta deve ter saldo da sua natureza. Caixa credor, Fornecedores devedor ou Receita devedora são alertas.",
+    "Ponto de atenção: balancete fechado não garante escrituração certa. E, no cê-tê-cê, o lançamento só grava com débito igual a crédito, então esse tipo de erro não acontece no sistema.",
+    "Erros mais comuns: colocar o saldo na coluna errada; esquecer contas com saldo zero; e achar que, se o balancete fechou, está tudo certo.",
+    "Demonstração no cê-tê-cê: mostre a aba Balancete da Escrituração, com o selo Fechado ou Não fecha, e o Acompanhamento da turma, em que a coluna Balancete indica quem fecha.",
+    "No Próximo passo, a turma monta o balancete do módulo e confere o da própria empresa. Para quem não fechou, use o Relatório de orientação. Envie o questionário do módulo zero oito.",
+    "Na próxima aula, o módulo zero nove: Demonstração do Resultado do Exercício."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "titulo": "Como ministrar · CB 05 — Livros Diário e Razão",
+  "falas": [
+    "Como ministrar o módulo 05 de Contabilidade Básica: Livros Diário e Razão. Este vídeo é só para o professor.",
+    "Objetivo da aula: o aluno registra um fato no Diário com todos os elementos, corrige um erro por estorno e passa os lançamentos para o Razão.",
+    "Comece comparando o Diário com um diário pessoal: tudo o que acontece, dia após dia, na ordem em que aconteceu.",
+    "Nos elementos do lançamento, mostre um histórico ruim, só pagamento, e um bom: pagamento da conta de luz, fatura número tal. O histórico explica o fato sem precisar de outro documento.",
+    "Nas formalidades, pergunte: e se o contador errar? Ele não pode apagar nem rasurar. A correção é feita por estorno, um lançamento inverso.",
+    "No Razão, ligue com o razonete do módulo 03: o Razão é o razonete em colunas, com o saldo depois de cada movimento. E o Razão é o Diário reorganizado por conta.",
+    "Ponto de atenção: comente que o técnico vai trabalhar com sistemas que geram a ECD, o Diário eletrônico enviado ao SPED.",
+    "Erros mais comuns: escrever históricos vagos; apagar o lançamento errado em vez de estornar; e errar o saldo do Razão, esquecendo de somar ou subtrair o movimento anterior.",
+    "Demonstração no CTC: abra os lançamentos de uma empresa de teste, que são o Diário, e depois o Razão do Caixa Geral.",
+    "No Próximo passo, a turma faz o exercício Do Diário ao Razão e confere como a abertura aparece no Razão da própria empresa. Envie o questionário do módulo 05.",
+    "Na próxima aula, o módulo 06: Mercadorias e Controle de Estoque."
+  ],
+  "falas_voz": [
+    "Como ministrar o módulo zero cinco de Contabilidade Básica: Livros Diário e Razão. Este vídeo é só para o professor.",
+    "Objetivo da aula: o aluno registra um fato no Diário com todos os elementos, corrige um erro por estorno e passa os lançamentos para o Razão.",
+    "Comece comparando o Diário com um diário pessoal: tudo o que acontece, dia após dia, na ordem em que aconteceu.",
+    "Nos elementos do lançamento, mostre um histórico ruim, só pagamento, e um bom: pagamento da conta de luz, fatura número tal. O histórico explica o fato sem precisar de outro documento.",
+    "Nas formalidades, pergunte: e se o contador errar? Ele não pode apagar nem rasurar. A correção é feita por estorno, um lançamento inverso.",
+    "No Razão, ligue com o razonete do módulo zero três: o Razão é o razonete em colunas, com o saldo depois de cada movimento. E o Razão é o Diário reorganizado por conta.",
+    "Ponto de atenção: comente que o técnico vai trabalhar com sistemas que geram a é-cê-dê, o Diário eletrônico enviado ao spéd.",
+    "Erros mais comuns: escrever históricos vagos; apagar o lançamento errado em vez de estornar; e errar o saldo do Razão, esquecendo de somar ou subtrair o movimento anterior.",
+    "Demonstração no cê-tê-cê: abra os lançamentos de uma empresa de teste, que são o Diário, e depois o Razão do Caixa Geral.",
+    "No Próximo passo, a turma faz o exercício Do Diário ao Razão e confere como a abertura aparece no Razão da própria empresa. Envie o questionário do módulo zero cinco.",
+    "Na próxima aula, o módulo zero seis: Mercadorias e Controle de Estoque."
+  ]
+}
