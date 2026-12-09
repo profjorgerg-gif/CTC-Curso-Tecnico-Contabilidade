@@ -1,0 +1,23 @@
+{
+  "titulo": "Consultas: as tabelas das suas disciplinas",
+  "falas": [
+    "Neste vídeo você vai usar as Consultas, as tabelas de apoio das suas disciplinas.",
+    "No menu, abra Consultas. Aparecem só as tabelas usadas pelas disciplinas em que você está matriculado. Tudo é somente consulta.",
+    "No Plano de Contas, cada conta tem o código, a natureza, o tipo e a demonstração para onde vai.",
+    "Use a busca: digite o código ou parte do nome da conta, por exemplo, fornecedores.",
+    "Quem estuda Recursos Humanos vê também INSS, IRRF e Folha de Pagamento. Nas abas INSS e IRRF ficam as tabelas do ano e um simulador: digite o salário e confira o cálculo.",
+    "Na aba Folha de Pagamento estão as fórmulas, cada uma com um exemplo resolvido: a fórmula, a substituição e o resultado.",
+    "Use as consultas nos lançamentos e nos exercícios. Se encontrar algo estranho numa tabela, avise o professor pelo Suporte.",
+    "Pronto! As consultas ficam sempre à mão, no menu."
+  ],
+  "falas_voz": [
+    "Neste vídeo você vai usar as Consultas, as tabelas de apoio das suas disciplinas.",
+    "No menu, abra Consultas. Aparecem só as tabelas usadas pelas disciplinas em que você está matriculado. Tudo é somente consulta.",
+    "No Plano de Contas, cada conta tem o código, a natureza, o tipo e a demonstração para onde vai.",
+    "Use a busca: digite o código ou parte do nome da conta, por exemplo, fornecedores.",
+    "Quem estuda Recursos Humanos vê também í-ene-ésse-ésse, í-erre-erre-éfe e Folha de Pagamento. Nas abas í-ene-ésse-ésse e í-erre-erre-éfe ficam as tabelas do ano e um simulador: digite o salário e confira o cálculo.",
+    "Na aba Folha de Pagamento estão as fórmulas, cada uma com um exemplo resolvido: a fórmula, a substituição e o resultado.",
+    "Use as consultas nos lançamentos e nos exercícios. Se encontrar algo estranho numa tabela, avise o professor pelo Suporte.",
+    "Pronto! As consultas ficam sempre à mão, no menu."
+  ]
+}
