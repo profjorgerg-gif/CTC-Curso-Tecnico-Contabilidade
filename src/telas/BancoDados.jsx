@@ -189,9 +189,9 @@ function PlanoDeContas({ sessao, papel, podeEditar }) {
       {msg.texto && <div className={`aviso ${msg.tipo || ""}`} style={{ margin: 16 }} role="status">{msg.texto}</div>}
       <div className="tabela-caixa" style={{ maxHeight: 620, overflowY: "auto" }}>
         <table>
-          <thead><tr><th>Código</th><th>Conta</th><th>Natureza</th><th>Tipo</th><th>Vai para</th>{podeEditar && noBanco && <th></th>}</tr></thead>
+          <thead><tr><th>Código</th><th>Conta</th><th>Natureza</th><th>Tipo</th><th>Recebe lançamento</th><th>Vai para</th>{podeEditar && noBanco && <th></th>}</tr></thead>
           <tbody>
-            {!contas && <tr><td colSpan={6} className="suave">Carregando…</td></tr>}
+            {!contas && <tr><td colSpan={7} className="suave">Carregando…</td></tr>}
             {visiveis.map((c) => (
               <tr key={c.codigo}>
                 <td className="mono">{c.codigo}</td>
@@ -210,6 +210,7 @@ function PlanoDeContas({ sessao, papel, podeEditar }) {
                     : <span className="pequeno">{c.natureza}</span>}
                 </td>
                 <td className="pequeno suave">{c.tipo}</td>
+                <td className="pequeno">{c.aceitaLancamento ? "Sim" : <span className="suave">Não</span>}</td>
                 <td className="pequeno mono">{c.destino}</td>
                 {podeEditar && noBanco && (
                   <td style={{ whiteSpace: "nowrap" }}>
@@ -760,6 +761,33 @@ function Historico() {
   );
 }
 
+// cobertura: quais módulos de cada disciplina já têm questões no banco (09/12/2026)
+function CoberturaBanco({ banco }) {
+  const discs = DISCIPLINAS.filter((d) => d.modulos?.length);
+  const tem = new Set(banco.map((m) => `${m.disciplina}-${Number(m.modulo)}`));
+  return (
+    <div className="cobertura-banco" aria-label="Cobertura do banco de questões por módulo">
+      <div className="pequeno suave" style={{ margin: "10px 0 6px" }}>Cobertura por módulo: <span className="chip-cob sim">00</span> com questões · <span className="chip-cob">00</span> sem questões</div>
+      {discs.map((d) => {
+        const n = d.modulos.length;
+        const ok = d.modulos.filter((_, i) => tem.has(`${d.id}-${i + 1}`)).length;
+        return (
+          <div key={d.id} className="cobertura-linha">
+            <span className="mono" style={{ minWidth: 44 }}>{d.sigla}</span>
+            <span className="cobertura-chips">
+              {d.modulos.map((t, i) => {
+                const sim = tem.has(`${d.id}-${i + 1}`);
+                return <span key={i} className={`chip-cob ${sim ? "sim" : ""}`} title={`${String(i + 1).padStart(2, "0")} — ${t}${sim ? "" : " (sem questões)"}`}>{String(i + 1).padStart(2, "0")}</span>;
+              })}
+            </span>
+            <span className={`pequeno ${ok === n ? "" : "suave"}`}>{ok === n ? "completo ✓" : `${ok} de ${n}`}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 // ---------------- Banco de questões (só professores; o administrador importa) ----------------
 function BancoDeQuestoes({ papel }) {
   const [banco, setBanco] = useState(null);
@@ -799,6 +827,7 @@ function BancoDeQuestoes({ papel }) {
       </div>
       {msg.texto && <div className={`aviso ${msg.tipo || ""}`} role="status">{msg.texto}</div>}
       {!banco && !msg.texto && <p className="suave pequeno">Carregando…</p>}
+      {banco && <CoberturaBanco banco={banco} />}
       {banco?.length === 0 && <div className="aviso atencao">Nenhum módulo no banco ainda. {papel === "admin" ? "Use \"Importar arquivo\" com o arquivo do banco de questões." : "O administrador importa o arquivo do banco."}</div>}
       {banco?.length > 0 && (
         <div className="tabela-caixa">

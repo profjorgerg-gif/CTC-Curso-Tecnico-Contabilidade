@@ -17,7 +17,7 @@ const fatos = (x, ns) => ns.every((n) => x.esc?.lancamentos.some((l) => l.fatoOr
 export const TRILHA = {
   cb: {
     1: { texto: "Faça o exercício de balanços sucessivos da Cia. Vamos, logo acima. Para praticar mais, faça também os da Alfa Comercial e da Beta Comercial.", pratica: (x) => x.bsConcluido },
-    2: { texto: "Abra Consultas → Plano de Contas e localize as contas citadas na teoria (Caixa Geral, Duplicatas a Pagar, CMV, (−) Depreciação Acumulada).", destino: ["banco"], botao: "Abrir Consultas", pratica: null },
+    2: { texto: "Faça o exercício \"Classifique as contas\" logo acima: para cada conta, o grupo, a natureza e se ela recebe lançamento. Se precisar, consulte o plano em Consultas → Plano de Contas.", destino: ["banco"], botao: "Abrir Consultas", pratica: (x) => x.bsConcluido },
     3: { texto: "Faça o exercício de razonetes logo acima: lance os 9 fatos e apure o saldo de cada razonete.", pratica: (x) => x.bsConcluido },
     4: { texto: "Faça o exercício de abertura da Comercial Gama logo acima. Depois, na Escrituração, faça os Saldos Iniciais: o lançamento de abertura da sua empresa.", destino: ["escrituracao", "saldos"], botao: "Fazer os saldos iniciais", pratica: (x) => !!x.esc?.saldosGravados },
     5: { texto: "Faça o exercício \"Do Diário ao Razão\" logo acima. Depois, abra o Razão por conta da sua empresa e confira como a abertura aparece.", destino: ["escrituracao", "razao"], botao: "Abrir o Razão", pratica: (x) => x.bsConcluido },

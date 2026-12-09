@@ -10,7 +10,7 @@ import { collection, deleteDoc, doc, getDocs, serverTimestamp, setDoc } from "./
 import { db } from "../firebase";
 import { auditar } from "./auditoria";
 import { EMENTAS } from "../dados/ementas";
-import { disciplinaPorId } from "../dados/disciplinas";
+import { disciplinaPorId, programaDe } from "../dados/disciplinas";
 import { dataBR } from "./contabil";
 import { daDisciplina, idDaTurma, sufixo } from "./disciplinasDaTurma";
 
@@ -72,7 +72,7 @@ export function planoSemestralPadrao(turma, professor, listas) {
     aulasSemanais: turma.avaliacao?.aulasSemanais ? String(turma.avaliacao.aulasSemanais) : "",
     ementa: e?.objeto || "",
     habilidades: (e?.habilidade || []).map((h) => (/[.!?]$/.test(h.trim()) ? h.trim() : `${h.trim()}.`)).join(" "),
-    bases: (d?.modulos || []).join("\n"),
+    bases: programaDe(d).join("\n"),
     objetoConhecimento: d ? `Capacitar os alunos a compreenderem e aplicarem os fundamentos de ${d.nome}, integrando teoria e prática na escrituração da empresa simulada de cada aluno, com atitudes éticas e responsáveis.` : "",
     metodologia: TEXTOS.metodologia, recursos: TEXTOS.recursos, instrumentos: TEXTOS.instrumentos,
     datasAvaliacao: comDatas(datasDeAvaliacao(listas)),
@@ -86,7 +86,7 @@ export function planoSemestralPadrao(turma, professor, listas) {
 export function planoAnualPadrao(turma, professor) {
   const d = disciplinaPorId(turma.disciplina);
   const e = EMENTAS[turma.disciplina];
-  const mods = d?.modulos || [];
+  const mods = programaDe(d);
   const n = mods.length;
   return {
     tipo: "anual", status: "Pendente", periodo: ano(turma),

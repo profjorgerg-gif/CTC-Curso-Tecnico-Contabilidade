@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // ============================================================================
-// CTC — Regras de segurança do Firestore — versão de 02/12/2026 (vídeo-aulas)
+// CTC — Regras de segurança do Firestore — versão de 09/12/2026 (progresso na nuvem)
 // (Fase 1 + Backup + Suporte numerado + Auditoria + Empresas + Confirmação de acesso + Escrituração +
 //  Parametrização + Listas + Conta de teste + Lixeira + Devolução de tarefa + Turma com várias
 //  disciplinas e professor responsável por disciplina)
@@ -325,6 +325,16 @@ service cloud.firestore {
         request.resource.data.validoAte <= request.time + duration.value(12, 'h') &&
         (sessaoProfessorConfere() || sessaoAlunoConfere());
     }
+    // ---------- progresso do aluno na nuvem (exercícios dos módulos, módulos estudados) ----------
+    // cada pessoa grava só o próprio documento; o professor lê (Visualizar um aluno, Painel)
+    match /progresso/{uid} {
+      allow read: if confirmado() && (request.auth.uid == uid || souProfessor());
+      allow create, update: if confirmado() && request.auth.uid == uid &&
+        request.resource.data.keys().hasOnly(['dados', 'em', 'atualizadoEm']);
+      allow delete: if souAdmin() || (confirmado() && request.auth.uid == uid);
+      allow write: if souAdmin(); // restaurar backup
+    }
+
     // qualquer outra coleção fica fechada
     match /{document=**} {
       allow read, write: if false;

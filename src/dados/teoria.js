@@ -799,7 +799,7 @@ export const TEORIA = {
       {
         titulo: "3. A folha de pagamento: competência e pagamento",
         blocos: [
-          { t: "tabela", cab: ["Folha de outubro/2025 — CEDUP Contábil Ltda.", "R$"], linhas: [
+          { t: "tabela", cab: ["Folha de outubro/2025 — Contábil Exemplo Ltda.", "R$"], linhas: [
             ["Salários brutos", "36.000,00"],
             ["(−) INSS do empregado (9%)", "3.240,00"],
             ["(−) IRRF (2,5%)", "900,00"],

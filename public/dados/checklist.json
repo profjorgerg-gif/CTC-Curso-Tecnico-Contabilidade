@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-08",
+  "atualizadoEm": "2026-12-09",
   "itens": [
     {
       "id": "f2-empresa",
@@ -145,6 +145,48 @@
       "id": "f2-teste",
       "fase": "Fase 2 — Contabilidade Básica",
       "item": "Teste do CB pelo Modo de teste (como aluno) e aprovação do professor",
+      "quem": "Professor",
+      "feito": false
+    },
+    {
+      "id": "cb-progresso-nuvem",
+      "fase": "Fase 2 — Contabilidade Básica",
+      "item": "Exercícios e \"Marcar como estudado\" gravados na nuvem (o aluno não perde o andamento ao trocar de computador); incluído no backup",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "cb-classificar-contas",
+      "fase": "Fase 2 — Contabilidade Básica",
+      "item": "Módulo 02: exercício \"Classifique as contas\" com correção automática",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "cb-programa-formal",
+      "fase": "Fase 2 — Contabilidade Básica",
+      "item": "Títulos formais dos 12 módulos da CB no certificado, nos planos de ensino e no Guia",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "cb-nomes-ficticios",
+      "fase": "Fase 2 — Contabilidade Básica",
+      "item": "Exercícios da CB sem nome da escola (Contábil Exemplo Ltda.) e sem ano fixo no título",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "banco-cobertura",
+      "fase": "Fase 2 — Contabilidade Básica",
+      "item": "Banco de questões mostra quais módulos de cada disciplina já têm questões",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "banco-cb-completo",
+      "fase": "Fase 2 — Contabilidade Básica",
+      "item": "Conferir em Banco de Dados → Banco de questões que a CB tem questões nos 12 módulos (importar os que faltarem)",
       "quem": "Professor",
       "feito": false
     },
@@ -704,8 +746,8 @@
     {
       "id": "videoaulas-cadastro",
       "fase": "Tutoriais",
-      "item": "Cadastrar as vídeo-aulas de conteúdo (links do YouTube ou Google Drive) nas disciplinas e módulos",
-      "quem": "Professor",
+      "item": "Vídeo-aulas de conteúdo por módulo, produzidas por IA (voz sobre os slides), começando pela CB 01 a 12; depois as demais disciplinas",
+      "quem": "Claude",
       "feito": false
     },
     {

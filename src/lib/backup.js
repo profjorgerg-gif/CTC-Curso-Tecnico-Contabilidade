@@ -78,6 +78,7 @@ export async function backupCompleto(sessao) {
   const bancoQuestoes = await lerColecao("bancoQuestoes").catch(() => []);
   const contadores = await lerColecao("contadores").catch(() => []); // numeração dos chamados
   const videoaulas = await lerColecao("videoaulas").catch(() => []); // links das vídeo-aulas (02/12/2026)
+  const progresso = await lerColecao("progresso").catch(() => []); // progresso dos alunos na nuvem (09/12/2026)
   // a conta de teste dos professores (modo de teste) fica fora do backup
   const empresasBase = (await lerColecao("empresas")).filter((e) => !ehEmpresaTeste(e.id));
   // cada empresa leva junto os livros (saldos iniciais e Livro Diário)
@@ -106,7 +107,7 @@ export async function backupCompleto(sessao) {
   baixarJson(arquivo, {
     sistema: SISTEMA, tipo: "backup-completo", versao: VERSAO_BACKUP,
     geradoEm: agora.toISOString(), geradoPor: quem(sessao), contagem,
-    colecoes: { autorizados, usuarios, matriculas, turmas, empresas, config, historico, chamados, auditoria, bancoQuestoes, contadores, videoaulas },
+    colecoes: { autorizados, usuarios, matriculas, turmas, empresas, config, historico, chamados, auditoria, bancoQuestoes, contadores, videoaulas, progresso },
   });
   // guarda a data do último backup completo (aviso no Início do administrador)
   await setDoc(doc(db, "config", "backup"), {
@@ -206,6 +207,7 @@ export async function restaurarBackup(sessao, d, aoAvancar = () => {}) {
   por(["chamados"], c.chamados || []);
   por(["contadores"], c.contadores || []);
   por(["videoaulas"], c.videoaulas || []); // backups anteriores às vídeo-aulas não têm esta parte
+  por(["progresso"], c.progresso || []); // backups anteriores ao progresso na nuvem não têm esta parte
   por(["bancoQuestoes"], c.bancoQuestoes || []); // backups anteriores ao banco de questões não têm esta parte // backups anteriores ao Suporte não têm chamados
 
   // grava em lotes (o Firestore aceita até 500 por lote)

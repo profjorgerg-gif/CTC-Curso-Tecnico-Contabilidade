@@ -9,6 +9,21 @@ export const DISCIPLINAS = [
     id: "cb", ch: 64, etapa: 1, sigla: "CB", nome: "Contabilidade Básica",
     origem: "SECCHH — Sistema de Escrituração Contábil",
     usa: ["Plano de Contas", "Débito/Crédito"],
+    // conteúdo programático com títulos formais (certificado e planos; 09/12/2026) — um por módulo
+    programa: [
+      "Introdução à Contabilidade: conceito, patrimônio, princípios e regimes contábeis",
+      "Plano de Contas",
+      "Débito e Crédito: método das partidas dobradas e razonetes",
+      "Constituição da empresa e saldos iniciais",
+      "Livros Diário e Razão",
+      "Operações com mercadorias e controle de estoque (PEPS e Média Ponderada)",
+      "Lançamentos contábeis e regime de competência",
+      "Balancete de Verificação",
+      "Demonstração do Resultado do Exercício (DRE)",
+      "Encerramento do exercício e apuração do resultado",
+      "Demonstração de Lucros ou Prejuízos Acumulados (DLPA)",
+      "Balanço Patrimonial",
+    ],
     modulos: [
       // sequência pedagógica aprovada em 05/10/2026 (segue a ordem das abas da Escrituração)
       "Introdução à Contabilidade (princípios, classificação, regimes)",
@@ -133,3 +148,5 @@ export const DISCIPLINAS = [
 ];
 
 export const disciplinaPorId = (id) => DISCIPLINAS.find((d) => d.id === id);
+// títulos formais dos módulos (certificado, planos); sem "programa", valem os títulos dos módulos
+export const programaDe = (d) => (d?.programa?.length ? d.programa : d?.modulos || []);

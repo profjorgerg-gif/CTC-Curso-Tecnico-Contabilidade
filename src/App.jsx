@@ -21,6 +21,7 @@ import Questionarios from "./telas/Questionarios";
 import ModoTeste from "./telas/ModoTeste";
 import { lerModoTeste, matriculaDeTeste, NOME_ALUNO_TESTE, sairModoTeste } from "./lib/modoTeste";
 import { definirProgressoVisto, lerVisualizacao, sairVisualizacao } from "./lib/visualizacao";
+import { mostrarProgressoDoAluno, pararProgresso, restaurarMeuProgresso, sincronizarProgresso } from "./lib/progressoNuvem";
 import { lerEmpresa } from "./lib/empresas";
 import { disciplinasDe, naDisciplina } from "./lib/disciplinasDaTurma";
 import { doc, getDoc } from "firebase/firestore";
@@ -119,12 +120,31 @@ export default function App() {
       const empresas = await Promise.all(disciplinasDe(real).map((d) => lerEmpresa(naDisciplina(real, d), m).catch(() => null)));
       if (!disciplinasDe(real).length) empresas.push(await lerEmpresa(t, m).catch(() => null));
       definirProgressoVisto(Object.fromEntries(empresas.filter(Boolean).map((e) => [e.id, e.progresso || {}])));
+      // o andamento dos exercícios dos módulos, gravado na nuvem pelo aluno
+      const uidAluno = (await getDoc(doc(db, "matriculas", m)).catch(() => null))?.data()?.uid;
+      const prog = uidAluno ? (await getDoc(doc(db, "progresso", uidAluno)).catch(() => null))?.data() : null;
+      mostrarProgressoDoAluno(prog?.dados || {});
     }).catch(() => definirProgressoVisto(null))
       .finally(() => setProgressoPronto(chaveVer));
   }, [chaveVer]);
 
+  // progresso na nuvem: ao entrar, traz o andamento gravado em outro computador (lib/progressoNuvem.js)
+  const uidLogado = sessao.usuario?.uid || "";
+  const [progressoSinc, setProgressoSinc] = useState("");
+  const [versaoConf, setVersaoConf] = useState(0);
+  useEffect(() => {
+    if (!uidLogado || sessao.carregando) { pararProgresso(); setProgressoSinc(""); return; }
+    if (chaveVer) return; // na visualização, quem manda é o progresso do aluno
+    if (!confirmadoNesteNavegador(uidLogado)) return;
+    restaurarMeuProgresso();
+    let vivo = true;
+    sincronizarProgresso(uidLogado).finally(() => { if (vivo) setProgressoSinc(uidLogado); });
+    return () => { vivo = false; };
+  }, [uidLogado, sessao.carregando, chaveVer, versaoConf]);
+
   // confirmação a cada entrada (senha do professor / matrícula do aluno)
-  const [, atualizar] = useState(0);
+  const [, atualizar0] = useState(0);
+  const atualizar = (f) => { atualizar0(f); setVersaoConf((n) => n + 1); };
   const confirmado = !!sessao.usuario && confirmadoNesteNavegador(sessao.usuario.uid);
   useSaidaPorInatividade(confirmado ? sessao.usuario.uid : null, sair);
 
@@ -164,6 +184,7 @@ export default function App() {
       ? { ...sessao, papel: "aluno", papelReal: sessao.papel, teste, perfil: { nome: NOME_ALUNO_TESTE, matricula: matriculaDeTeste(sessao.usuario.uid) } }
       : sessao;
   if (ver && progressoPronto !== chaveVer) return comRodape(<div className="tela-login"><p className="suave">Abrindo a visualização do aluno…</p></div>);
+  if (!ver && progressoSinc !== uidLogado) return comRodape(<div className="tela-login"><p className="suave">Carregando o seu progresso…</p></div>);
   const papel = sess.papel;
   // no modo de teste o Suporte só escreve ao professor da turma (você mesmo)
   // na visualização de um aluno o Suporte fica fora (nada é gravado)

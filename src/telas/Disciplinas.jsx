@@ -19,6 +19,7 @@ import { idEmpresa } from "../lib/empresas";
 import VideoAulas from "../componentes/VideoAulas";
 import { ComoMinistrar, TutoriaisDoModulo } from "../componentes/Tutoriais";
 import { SlidesDoModulo } from "./Slides";
+import ClassificarContas from "../componentes/ClassificarContas";
 import { tutoriaisDaDisciplina, tutoriaisDoModulo } from "../dados/tutoriais";
 import { GERAL, chaveModulo, lerVideos } from "../lib/videoaulas";
 
@@ -96,7 +97,7 @@ export default function Disciplinas({ sessao, papel, ir, rota }) {
         <VideoAulas key={`${atual.id}-${nModulo}`} disciplina={atual} chave={chaveModulo(nModulo)} todos={videos} aoMudar={setVideos} admin={admin} />
         <TutoriaisDoModulo lista={tutoriaisDoModulo(atual.id, nModulo)} />
         <Teoria teoria={teoria} />
-        {praticasDo(atual.id, nModulo).map((ex) => (ex.tipo === "balanco-sucessivo" ? <BalancoSucessivo key={ex.id} ex={ex} /> : ex.tipo === "razonetes" ? <Razonetes key={ex.id} ex={ex} /> : ex.tipo === "ficha-estoque" ? <FichaEstoque key={ex.id} ex={ex} /> : ex.tipo === "balancete" ? <BalanceteExercicio key={ex.id} ex={ex} /> : ex.tipo === "montar-dre" ? <MontarDreExercicio key={ex.id} ex={ex} /> : ex.tipo === "montar-linhas" ? <MontarLinhasExercicio key={ex.id} ex={ex} /> : null))}
+        {praticasDo(atual.id, nModulo).map((ex) => (ex.tipo === "balanco-sucessivo" ? <BalancoSucessivo key={ex.id} ex={ex} /> : ex.tipo === "razonetes" ? <Razonetes key={ex.id} ex={ex} /> : ex.tipo === "classificar-contas" ? <ClassificarContas key={ex.id} ex={ex} /> : ex.tipo === "ficha-estoque" ? <FichaEstoque key={ex.id} ex={ex} /> : ex.tipo === "balancete" ? <BalanceteExercicio key={ex.id} ex={ex} /> : ex.tipo === "montar-dre" ? <MontarDreExercicio key={ex.id} ex={ex} /> : ex.tipo === "montar-linhas" ? <MontarLinhasExercicio key={ex.id} ex={ex} /> : null))}
         <ProximoPasso disciplina={atual} n={nModulo} papel={papel} ir={ir} empresaId={turmaDaDisc && sessao.perfil?.matricula ? idEmpresa(turmaDaDisc, sessao.perfil.matricula) : null} />
       </>
     );
