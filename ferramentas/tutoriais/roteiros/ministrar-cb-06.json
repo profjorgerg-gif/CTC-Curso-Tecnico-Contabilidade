@@ -1,0 +1,29 @@
+{
+  "titulo": "Como ministrar · CB 06 — Mercadorias e Controle de Estoque",
+  "falas": [
+    "Como ministrar o módulo 06 de Contabilidade Básica: Mercadorias e Controle de Estoque. Este vídeo é só para o professor.",
+    "Objetivo da aula: o aluno registra a compra e a venda de mercadorias, com a receita e o CMV, e preenche a ficha de estoque pelo PEPS e pela Média Ponderada.",
+    "Comece perguntando: quando vendo uma mercadoria, o que entra e o que sai? Entra o preço de venda, e sai a mercadoria pelo custo. Toda venda tem dois lados: a receita e o CMV.",
+    "No custo de aquisição, use o exemplo: mercadoria de mil reais com frete de cinquenta. O estoque entra por mil e cinquenta.",
+    "Desenhe a ficha de controle de estoque no quadro, com entradas, saídas e saldo, e preencha com a turma os quatro movimentos do exemplo. São os fatos orientados 1 a 4 que o aluno lança na própria empresa.",
+    "No PEPS, as duas vendas saem do primeiro lote, que ainda tem unidades: CMV de 1.400 reais. Na Média Ponderada Móvel, o custo médio só muda quando entra mercadoria: CMV de 1.516 reais e 67 centavos.",
+    "Ponto de atenção: o UEPS aparece só no comparativo, porque não é permitido pelo CPC 16 nem pelo Imposto de Renda. Com preços subindo, o PEPS dá o maior lucro e o maior estoque final.",
+    "Erros mais comuns: lançar a venda sem a baixa do estoque, esquecendo o CMV; dar baixa da mercadoria pelo preço de venda; e, na média, recalcular o custo médio também nas saídas.",
+    "Demonstração no CTC: numa empresa de teste, lance uma venda e mostre a ajuda do CMV. Depois abra o Controle de estoque, com a ficha e o comparativo dos métodos.",
+    "Antes do Próximo passo, confira o método de estoque fixado nos parâmetros da turma. A turma preenche a ficha do módulo e lança os fatos 1 a 4. Envie o questionário do módulo 06.",
+    "Na próxima aula, o módulo 07: Lançamentos e regime de competência."
+  ],
+  "falas_voz": [
+    "Como ministrar o módulo zero seis de Contabilidade Básica: Mercadorias e Controle de Estoque. Este vídeo é só para o professor.",
+    "Objetivo da aula: o aluno registra a compra e a venda de mercadorias, com a receita e o cê-eme-vê, e preenche a ficha de estoque pelo pê-é-pê-ésse e pela Média Ponderada.",
+    "Comece perguntando: quando vendo uma mercadoria, o que entra e o que sai? Entra o preço de venda, e sai a mercadoria pelo custo. Toda venda tem dois lados: a receita e o cê-eme-vê.",
+    "No custo de aquisição, use o exemplo: mercadoria de mil reais com frete de cinquenta. O estoque entra por mil e cinquenta.",
+    "Desenhe a ficha de controle de estoque no quadro, com entradas, saídas e saldo, e preencha com a turma os quatro movimentos do exemplo. São os fatos orientados 1 a 4 que o aluno lança na própria empresa.",
+    "No pê-é-pê-ésse, as duas vendas saem do primeiro lote, que ainda tem unidades: cê-eme-vê de 1.400 reais. Na Média Ponderada Móvel, o custo médio só muda quando entra mercadoria: cê-eme-vê de 1.516 reais e 67 centavos.",
+    "Ponto de atenção: o u-é-pê-ésse aparece só no comparativo, porque não é permitido pelo cê-pê-cê dezesseis nem pelo Imposto de Renda. Com preços subindo, o pê-é-pê-ésse dá o maior lucro e o maior estoque final.",
+    "Erros mais comuns: lançar a venda sem a baixa do estoque, esquecendo o cê-eme-vê; dar baixa da mercadoria pelo preço de venda; e, na média, recalcular o custo médio também nas saídas.",
+    "Demonstração no cê-tê-cê: numa empresa de teste, lance uma venda e mostre a ajuda do cê-eme-vê. Depois abra o Controle de estoque, com a ficha e o comparativo dos métodos.",
+    "Antes do Próximo passo, confira o método de estoque fixado nos parâmetros da turma. A turma preenche a ficha do módulo e lança os fatos 1 a 4. Envie o questionário do módulo zero seis.",
+    "Na próxima aula, o módulo zero sete: Lançamentos e regime de competência."
+  ]
+}
