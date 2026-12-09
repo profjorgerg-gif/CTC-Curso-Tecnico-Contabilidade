@@ -234,6 +234,8 @@ tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
 .slide-conteudo ul { margin: 0; padding-left: 3cqw; display: flex; flex-direction: column; gap: 1.3cqw; font-size: 2.2cqw; line-height: 1.35; }
 .slide-conteudo table { width: 100%; border-collapse: collapse; font-size: 1.85cqw; }
 .slide-conteudo th, .slide-conteudo td { border: 1px solid var(--linha); padding: .8cqw 1.2cqw; text-align: left; }
+.slide-conteudo table.compacta { font-size: 1.6cqw; }
+.slide-conteudo table.compacta th, .slide-conteudo table.compacta td { padding: .45cqw 1.2cqw; }
 .slide-conteudo th { background: var(--superficie-2); color: var(--destaque); font-size: inherit; text-transform: none; letter-spacing: 0; }
 .slide-destaque { margin: auto 0 0; font-size: 2.1cqw; font-weight: 600; border-left: .5cqw solid var(--destaque); padding: .8cqw 1.6cqw; background: rgba(199, 154, 86, .1); border-radius: 0 8px 8px 0; }
 .slide-tipo { align-self: flex-start; font-size: 1.7cqw; font-weight: 700; padding: .6cqw 1.4cqw; border-radius: 999px; border: 1px solid var(--destaque); color: var(--destaque); background: rgba(199, 154, 86, .12); }
