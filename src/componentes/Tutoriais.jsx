@@ -1,7 +1,7 @@
 // Tutoriais em vídeo (aprovado em 04/12/2026): botão "▶ Tutorial", player em janela e central de tutoriais.
 import { useState } from "react";
 import { MANUAL_ALUNO, MANUAL_PROFESSOR } from "../dados/manuais";
-import { tutoriaisDe } from "../dados/tutoriais";
+import { ministrarDo, tutoriaisDe } from "../dados/tutoriais";
 
 const secaoDoManual = (t) => (t.papel === "aluno" ? MANUAL_ALUNO : MANUAL_PROFESSOR).find((s) => s.id === t.manual);
 
@@ -115,22 +115,29 @@ export function CentralTutoriais({ papel, comConteudo = false }) {
 
 // "Como ministrar este módulo" — só o professor vê (página do módulo)
 export function ComoMinistrar({ disciplina, n, titulo }) {
-  // enquanto o vídeo não existe, só uma linha discreta (sem ocupar a página do módulo)
+  // com vídeo: botão para assistir; sem vídeo: só uma linha discreta (sem ocupar a página do módulo)
   const [aberto, setAberto] = useState(false);
+  const [vendo, setVendo] = useState(false);
+  const video = ministrarDo(disciplina.id, n);
   return (
     <section className="cartao tut-ministrar" aria-label="Como ministrar este módulo" style={{ padding: "10px 16px", gap: 8 }}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
         <strong style={{ fontSize: 14 }}>🎓 Para o professor: como ministrar este módulo <span className="selo ocre" style={{ marginLeft: 6 }}>só o professor vê</span></strong>
         <span style={{ display: "flex", gap: 8, alignItems: "center" }}>
-          <span className="selo cinza">Em produção</span>
-          <button type="button" className="botao secundario pequeno" aria-expanded={aberto} onClick={() => setAberto(!aberto)}>{aberto ? "Fechar" : "O que vai ter"}</button>
+          {video
+            ? <button type="button" className="botao pequeno" onClick={() => setVendo(true)}>▶ Assistir · {video.duracao}</button>
+            : <>
+                <span className="selo cinza">Em produção</span>
+                <button type="button" className="botao secundario pequeno" aria-expanded={aberto} onClick={() => setAberto(!aberto)}>{aberto ? "Fechar" : "O que vai ter"}</button>
+              </>}
         </span>
       </div>
-      {aberto && (
+      {!video && aberto && (
         <p className="pequeno suave" style={{ margin: 0 }}>
           {disciplina.sigla} · Módulo {String(n).padStart(2, "0")} — {titulo}: vídeo com a sequência sugerida da aula, exemplos para o quadro, pontos de atenção e os erros mais comuns dos alunos neste módulo.
         </p>
       )}
+      {vendo && <PlayerTutorial tutorial={{ ...video, titulo: `Como ministrar · ${video.titulo}` }} aoFechar={() => setVendo(false)} />}
     </section>
   );
 }

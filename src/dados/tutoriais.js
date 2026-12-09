@@ -41,6 +41,11 @@ export const TUTORIAIS = [
   { id: "p-suporte", papel: "professor", tela: "suporte", grupo: "Ferramentas", titulo: "Suporte e devolução de tarefa", duracao: "1 min", manual: "suporte-prof", arquivo: "professor-suporte.mp4" },
   { id: "p-backup", papel: "professor", tela: "backup", grupo: "Ferramentas", titulo: "Backup", duracao: "1 min", manual: "backup", arquivo: "professor-backup.mp4" },
   { id: "p-videoaulas", papel: "professor", tela: "disciplinas", grupo: "Ferramentas", titulo: "Cadastrar vídeo-aulas", duracao: "1 min", manual: "videoaulas", arquivo: "professor-videoaulas.mp4" },
+  // ---------- como ministrar (só o professor; aparecem na página do módulo e em Guia → Tutoriais) ----------
+  { id: "m-cb-01", papel: "professor", tela: "ministrar", ministrar: { cb: 1 }, grupo: "Como ministrar · CB", titulo: "CB 01 — Introdução à Contabilidade", duracao: "2 min", arquivo: "ministrar-cb-01.mp4" },
+  { id: "m-cb-02", papel: "professor", tela: "ministrar", ministrar: { cb: 2 }, grupo: "Como ministrar · CB", titulo: "CB 02 — Plano de Contas", duracao: "2 min", arquivo: "ministrar-cb-02.mp4" },
+  { id: "m-cb-03", papel: "professor", tela: "ministrar", ministrar: { cb: 3 }, grupo: "Como ministrar · CB", titulo: "CB 03 — Débito e Crédito", duracao: "2 min", arquivo: "ministrar-cb-03.mp4" },
+  { id: "m-cb-04", papel: "professor", tela: "ministrar", ministrar: { cb: 4 }, grupo: "Como ministrar · CB", titulo: "CB 04 — Saldos Iniciais", duracao: "2 min", arquivo: "ministrar-cb-04.mp4" },
 ];
 
 export const tutoriaisDe = (papel) => TUTORIAIS.filter((t) => t.papel === (papel === "aluno" ? "aluno" : "professor"));
@@ -55,5 +60,6 @@ export const tutorialDaTela = (papel, tela, etapa) => {
 };
 
 // tutoriais (com vídeo pronto) ligados a um módulo da disciplina — aparecem na lista de módulos e na página do módulo
+export const ministrarDo = (disc, n) => TUTORIAIS.find((t) => t.arquivo && t.ministrar?.[disc] === n) || null;
 export const tutoriaisDoModulo = (disc, n) => TUTORIAIS.filter((t) => t.arquivo && t.modulos?.[disc]?.includes(n));
 export const tutoriaisDaDisciplina = (disc) => TUTORIAIS.filter((t) => t.arquivo && t.modulos?.[disc]);
