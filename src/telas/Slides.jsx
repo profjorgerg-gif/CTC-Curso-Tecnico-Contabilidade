@@ -71,9 +71,11 @@ export function Slides() {
 export function SlidesDoModulo({ disciplina, n }) {
   const ap = apresentacoesDe(disciplina.id).find((a) => a.modulo === disciplina.modulos[n - 1]);
   const [aberta, setAberta] = useState(false);
+  const caixa = useRef(null);
+  useEffect(() => { if (aberta) caixa.current?.scrollIntoView({ block: "start", behavior: "smooth" }); }, [aberta]);
   if (!ap) return null;
   if (aberta) return (
-    <section className="cartao" aria-label="Slides do módulo" style={{ gap: 10 }}>
+    <section ref={caixa} className="cartao" aria-label="Slides do módulo" style={{ gap: 10, scrollMarginTop: 12 }}>
       {/* largura limitada para o slide inteiro caber na tela; para projetar, "Tela cheia" */}
       <div style={{ width: "100%", maxWidth: "calc((100vh - 230px) * 16 / 9)", margin: "0 auto", display: "flex", flexDirection: "column", gap: 10 }}>
         <Apresentacao ap={ap} disciplina={disciplina} aoFechar={() => setAberta(false)} voltar="✕ Fechar slides" />
