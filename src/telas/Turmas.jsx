@@ -13,6 +13,7 @@ import { NotasDaTurma } from "./Notas";
 import { AcompanhamentoDaTurma } from "./Acompanhamento";
 import { ExerciciosDaTurma } from "./Exercicios";
 import { LixeiraDaTurma } from "../componentes/Lixeira";
+import CronogramaDaTurma from "../componentes/CronogramaDaTurma";
 
 const semestrePadrao = () => {
   const d = new Date();
@@ -323,6 +324,7 @@ function DetalheTurma({ sessao, papel, turmaId, ir, secao, discRota }) {
         {editavel && <ParametrosDaTurma key={turma.chave} turma={turma} aoSalvar={recarregarTurmas} />}
         {editavel && <ConfigLancamentosDaTurma key={`cfg-${turma.chave}`} turma={turma} aoSalvar={recarregarTurmas} />}
       </div>
+      <div id="sec-cronograma" className="ancora">{editavel && <CronogramaDaTurma key={`cr-${turma.chave}`} turma={turma} aoSalvar={recarregarTurmas} />}</div>
       <div id="sec-exercicios" className="ancora">{editavel && <ExerciciosDaTurma key={`ex-${turma.chave}-${versaoNotas}`} turma={turma} alunos={alunos || []} aoMudarNotas={() => setVersaoNotas((v) => v + 1)} />}</div>
       <div id="sec-notas" className="ancora">{editavel && alunos && <NotasDaTurma key={`nt-${turma.chave}-${versaoNotas}`} turma={turma} alunos={alunos} aoSalvarTurma={recarregarTurmas} />}</div>
       <div id="sec-empresas" className="ancora">{editavel && alunos && <EmpresasDaTurma key={`em-${turma.chave}`} turma={turma} alunos={alunos} ir={ir} />}</div>

@@ -8,7 +8,7 @@ import { traduzirErro } from "../lib/sessao";
 import { disciplinaPorId, programaDe } from "../dados/disciplinas";
 import { listasDaTurma } from "../lib/exercicios";
 import {
-  anualComoBase, excluirPlano, imprimirPlano, lerPlanos, noModeloAtual, nomeDoMes, planoAnualPadrao, planoMensalPadrao, planoSemestralPadrao, salvarPlano,
+  anualComoBase, excluirPlano, imprimirPlano, lerPlanos, noModeloAtual, nomeDoMes, planoAnualPadrao, planoMensalPadrao, planoSemestralPadrao, salvarPlano, comDatas, datasDaTurma, modulosDoMes,
 } from "../lib/planos";
 import { dataBR } from "../lib/contabil";
 import { Slides } from "./Slides";
@@ -194,7 +194,7 @@ const CAMPOS_SEQUENCIA = [
   ["referencias", "Referências bibliográficas", 6, "Uma referência por linha."],
 ];
 
-function FormPlano({ plano, semestral, aoSalvar, aoImprimir, aoCancelar, turma, msg }) {
+function FormPlano({ plano, semestral, aoSalvar, aoImprimir, aoCancelar, turma, listas, msg }) {
   const [p, setP] = useState(plano);
   const [salvando, setSalvando] = useState(false);
   const muda = (k) => (e) => setP({ ...p, [k]: e.target.value });
@@ -213,6 +213,7 @@ function FormPlano({ plano, semestral, aoSalvar, aoImprimir, aoCancelar, turma, 
   );
   const salvar = async () => { setSalvando(true); await aoSalvar(p); setSalvando(false); };
   const modulos = programaDe(disciplinaPorId(turma.disciplina));
+  const crono = turma.avaliacao?.cronograma;
 
   return (
     <section className="cartao">
@@ -260,6 +261,22 @@ function FormPlano({ plano, semestral, aoSalvar, aoImprimir, aoCancelar, turma, 
       {(semestral ? CAMPOS_SEMESTRAL : CAMPOS_SEQUENCIA).map(([k, r, n, a]) => (
         <div key={k}>
           {Texto(k, r, n, a)}
+          {crono && k === "datasAvaliacao" && (
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 4, alignItems: "center" }}>
+              <button type="button" className="botao secundario pequeno"
+                onClick={() => setP({ ...p, datasAvaliacao: comDatas(semestral ? datasDaTurma(turma, listas) : datasDaTurma(turma, listas, p.inicio, p.fim)) })}>
+                Usar as datas do cronograma da turma
+              </button>
+              <span className="pequeno suave">Substitui o texto acima pelas datas{semestral ? "" : " do período"} do cronograma e das listas com prazo.</span>
+            </div>
+          )}
+          {crono && !semestral && k === "objetivo" && (
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 4, alignItems: "center" }}>
+              <button type="button" className="botao secundario pequeno" onClick={() => setP({ ...p, objetivo: modulosDoMes(turma, p.inicio, p.fim) || p.objetivo })}>
+                Usar os módulos previstos no período
+              </button>
+            </div>
+          )}
           {((semestral && k === "bases") || (!semestral && k === "objetivo")) && modulos.length > 0 && (
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 4 }}>
               <span className="pequeno suave">Incluir módulo:</span>
