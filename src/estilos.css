@@ -466,3 +466,12 @@ tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
 .barra-freq { position: relative; height: 10px; border-radius: 5px; background: var(--superficie-2); border: 1px solid var(--linha); overflow: visible; }
 .barra-freq-cheia { height: 100%; border-radius: 5px; background: var(--verde); }
 .barra-freq-minimo { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ocre); }
+
+/* Cronograma da turma */
+.tabela-crono td { vertical-align: top; }
+.tabela-crono tr.crono-pausa td { background: var(--fundo-suave, rgba(127,127,127,.08)); color: var(--texto-suave, #777); }
+.tabela-crono tr.crono-fecha td { background: rgba(127,127,127,.05); }
+.tabela-crono tr.crono-agora td { box-shadow: inset 3px 0 0 var(--destaque); }
+td.crono-fora { color: #b3261e; font-weight: 600; }
+.crono-aluno { display: flex; flex-direction: column; gap: 6px; }
+.crono-aluno .linha { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }

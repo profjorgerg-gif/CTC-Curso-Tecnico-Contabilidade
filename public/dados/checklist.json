@@ -235,9 +235,9 @@
     {
       "id": "cronograma-turma",
       "fase": "Fase 2 — Contabilidade Básica",
-      "item": "Cronograma da turma: módulos e instrumentos distribuídos no semestre, impressão e datas no plano de ensino",
+      "item": "Cronograma da turma: módulos e instrumentos distribuídos nas semanas do semestre (pausas, semana de fechamento, conferência com o PPC), impressão com cabeçalho do CEDUP opcional, datas nos planos de ensino e cartão \"Esta semana\" para o aluno",
       "quem": "Claude",
-      "feito": false
+      "feito": true
     },
     {
       "id": "frequencia-automatica",

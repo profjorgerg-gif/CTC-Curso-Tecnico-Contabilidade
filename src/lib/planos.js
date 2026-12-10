@@ -13,6 +13,7 @@ import { EMENTAS } from "../dados/ementas";
 import { disciplinaPorId, programaDe } from "../dados/disciplinas";
 import { dataBR } from "./contabil";
 import { daDisciplina, idDaTurma, sufixo } from "./disciplinasDaTurma";
+import { datasDoCronograma, modulosNoPeriodo } from "./cronograma";
 
 // cabeçalho da escola (como nos modelos)
 export const ESCOLA = {
@@ -51,14 +52,18 @@ const fimDoMes = (aaaamm) => {
   return new Date(a, m, 0).toLocaleDateString("sv-SE");
 };
 
-// datas de avaliação que o CTC já conhece: listas avaliativas e de recuperação com prazo
+// datas de avaliação que o CTC já conhece: o cronograma da turma (desde 10/12/2026) e as listas
+// avaliativas e de recuperação com prazo
+const chaveData = (linha) => linha.slice(6, 10) + linha.slice(3, 5) + linha.slice(0, 2); // "dd/mm/aaaa — …"
+export const datasDaTurma = (turma, listas, de, ate) =>
+  [...datasDoCronograma(turma?.avaliacao?.cronograma, de, ate), ...datasDeAvaliacao(listas, de, ate)].sort((a, b) => chaveData(a).localeCompare(chaveData(b)));
 export function datasDeAvaliacao(listas, de, ate) {
   return (listas || [])
     .filter((l) => ["avaliativa", "recuperacao"].includes(l.finalidade) && l.prazo && (!de || l.prazo >= de) && (!ate || l.prazo <= ate))
     .sort((a, b) => a.prazo.localeCompare(b.prazo))
     .map((l) => `${dataBR(l.prazo)} — ${l.titulo} (${l.finalidade === "recuperacao" ? "recuperação paralela" : "avaliação"})`);
 }
-const comDatas = (datas) => [...datas, ...(datas.length ? [""] : []), TEXTOS.datas].join("\n");
+export const comDatas = (datas) => [...datas, ...(datas.length ? [""] : []), TEXTOS.datas].join("\n");
 
 const referencias = (e) => [...(e?.basica || []), ...(e?.complementar || [])].join("\n");
 const ano = (turma) => String(turma.semestre || "").slice(0, 4) || String(new Date().getFullYear());
@@ -75,7 +80,7 @@ export function planoSemestralPadrao(turma, professor, listas) {
     bases: programaDe(d).join("\n"),
     objetoConhecimento: d ? `Capacitar os alunos a compreenderem e aplicarem os fundamentos de ${d.nome}, integrando teoria e prática na escrituração da empresa simulada de cada aluno, com atitudes éticas e responsáveis.` : "",
     metodologia: TEXTOS.metodologia, recursos: TEXTOS.recursos, instrumentos: TEXTOS.instrumentos,
-    datasAvaliacao: comDatas(datasDeAvaliacao(listas)),
+    datasAvaliacao: comDatas(datasDaTurma(turma, listas)),
     recuperacao: TEXTOS.recuperacao, adaptacoes: TEXTOS.adaptacoes,
     referencias: referencias(e),
     local: ESCOLA.municipio, dataDocumento: new Date().toLocaleDateString("sv-SE"),
@@ -137,6 +142,10 @@ export function noModeloAtual(salvo, padrao) {
   return r;
 }
 
+// módulos previstos no mês pelo cronograma da turma (vazio se não houver cronograma)
+export const modulosDoMes = (turma, inicio, fim) =>
+  (turma?.avaliacao?.cronograma ? modulosNoPeriodo(turma.avaliacao.cronograma, turma.disciplina, inicio, fim).join("\n") : "");
+
 // a sequência didática (plano de aula) herda do Plano Semestral os campos comuns
 export function planoMensalPadrao(turma, professor, semestral, listas, mes) {
   const base = planoSemestralPadrao(turma, professor, listas);
@@ -148,9 +157,9 @@ export function planoMensalPadrao(turma, professor, semestral, listas, mes) {
     curso: s.curso, professor: s.professor, area: ESCOLA.area, turma: s.turma, aulasSemanais: s.aulasSemanais, componente: s.disciplina,
     objetos: s.objetoConhecimento, habilidades: s.habilidades,
     competenciaGeral: TEXTOS.competenciaGeral, observacaoMetodologica: TEXTOS.observacaoMetodologica,
-    objetivo: s.bases,
+    objetivo: modulosDoMes(turma, inicio, fim) || s.bases,
     metodologia: s.metodologia, recursos: s.recursos, instrumentos: s.instrumentos,
-    datasAvaliacao: comDatas(datasDeAvaliacao(listas, inicio, fim)),
+    datasAvaliacao: comDatas(datasDaTurma(turma, listas, inicio, fim)),
     recuperacao: s.recuperacao, adaptacoes: s.adaptacoes, referencias: s.referencias,
   };
 }
@@ -223,6 +232,8 @@ const cabecalho = (raiz, comGov) => `<div class="cab">
   <div>${ESCOLA.linhas.map((l) => `<p>${esc(l)}</p>`).join("")}<p class="menor">${esc(ESCOLA.endereco)}</p><p class="menor">Email: <a>${esc(ESCOLA.email)}</a>&nbsp; Fone: ${esc(ESCOLA.fone)}</p></div>
   <div><img class="cedup" src="${raiz}/img/cedup-hermann-hering.jpg" alt=""></div>
 </div>`;
+
+export const cabecalhoDaEscola = () => cabecalho(window.location.origin, false);
 
 function abrirImpressao(nomeArquivo, conteudo) {
   const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(nomeArquivo.replace(/\//g, "."))}</title>

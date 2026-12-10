@@ -9,6 +9,8 @@ import { AULAS } from "../dados/aulas";
 import { ComeceAqui } from "../componentes/Tutoriais";
 import { tutoriaisDaDisciplina } from "../dados/tutoriais";
 import { contarVideoaulas } from "../lib/videoaulas";
+import { situacaoDaSemana } from "../lib/cronograma";
+import { dataBR } from "../lib/contabil";
 
 const INTRO = {
   aluno: "Aqui ficam as suas disciplinas, as turmas em que você está matriculado e as consultas ao Banco de Dados do curso.",
@@ -32,6 +34,7 @@ export default function Inicio({ sessao, papel, ir }) {
       </div>
 
       <ComeceAqui papel={papel} />
+      {papel === "aluno" && turmas.filter((t) => t.avaliacao?.cronograma).map((t) => <SemanaDoAluno key={t.chave} turma={t} ir={ir} />)}
       {papel === "admin" && <AvisoBackup ir={ir} />}
       {papel !== "aluno" && <PendenciasProfessor sessao={sessao} ir={ir} />}
       {papel !== "aluno" && <PainelProfessor sessao={sessao} ir={ir} />}
@@ -63,6 +66,41 @@ export default function Inicio({ sessao, papel, ir }) {
         </div>
       </section>
     </>
+  );
+}
+
+// Aluno: o módulo previsto para esta semana e as próximas datas (cronograma da turma, 10/12/2026)
+function SemanaDoAluno({ turma, ir }) {
+  const d = DISCIPLINAS.find((x) => x.id === turma.disciplina);
+  const s = situacaoDaSemana(turma.avaliacao.cronograma, turma.disciplina);
+  if (!s || !d) return null;
+  const sem = s.semana;
+  return (
+    <section className="cartao crono-aluno" aria-labelledby={`sem-${turma.chave}`}>
+      <div className="cartao-topo" style={{ padding: 0, border: 0 }}>
+        <h2 id={`sem-${turma.chave}`}>Esta semana em {d.sigla}</h2>
+        {sem?.n && <span className="selo azul">semana {sem.n} de {s.total}</span>}
+      </div>
+      {s.antes && <p style={{ margin: 0 }}>O semestre começa em {dataBR(turma.avaliacao.cronograma.inicio)}. Já pode ir explorando o Módulo 1.</p>}
+      {s.depois && <p style={{ margin: 0 }}>O semestre terminou. Confira as suas notas em Notas.</p>}
+      {!s.antes && !s.depois && sem && (
+        !sem.util ? <p style={{ margin: 0 }}><i>{sem.pausa || "Semana sem atividade prevista."}</i></p>
+        : sem.fechamento ? <p style={{ margin: 0 }}>Semana de fechamento: recuperações finais. Confira se ficou algo pendente nos módulos.</p>
+        : sem.modulos.map((m) => (
+          <div key={m.n} className="linha">
+            <span>Estudar o <b>Módulo {m.n}</b> — {m.nome}</span>
+            <button className="botao secundario pequeno" onClick={() => ir("disciplinas", turma.disciplina)}>Abrir a disciplina</button>
+          </div>
+        ))
+      )}
+      {s.proximas.length > 0 && (
+        <div className="linha pequeno">
+          <span className="suave">Próximas datas:</span>
+          {s.proximas.map((e, k) => <span key={k}><span className={`selo ${e.tipo === "avaliacao" ? "azul" : "ocre"}`}>{dataBR(e.data).slice(0, 5)}</span> {e.texto}</span>)}
+        </div>
+      )}
+      <span className="pequeno suave">Você estuda no horário que preferir; o cronograma mostra o ritmo previsto pelo professor.</span>
+    </section>
   );
 }
 
