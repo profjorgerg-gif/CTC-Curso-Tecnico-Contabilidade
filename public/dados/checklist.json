@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-09",
+  "atualizadoEm": "2026-12-10",
   "itens": [
     {
       "id": "f2-empresa",
@@ -630,6 +630,13 @@
       "item": "Dashboard da turma: números, atenção, funil, notas, entregas, erros comuns, atividade, comparar turmas, imprimir e .csv",
       "quem": "Claude",
       "feito": true
+    },
+    {
+      "id": "nota-atividades-fim-semestre",
+      "fase": "Fechamento do semestre (10/12/2026)",
+      "item": "Antes de encerrar o semestre: na tela de Notas de cada turma, criar (se ainda não existir) a nota \"Atividades dos módulos\", clicar em \"Atualizar\" para recalcular pelos exercícios de fixação, conferir e publicar",
+      "quem": "Professor",
+      "feito": false
     },
     {
       "id": "dash-testar",
