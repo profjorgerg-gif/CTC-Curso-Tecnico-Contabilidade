@@ -29,6 +29,9 @@ import { db } from "./firebase";
 import { MSG_SOMENTE_LEITURA } from "./lib/firestoreProtegido";
 import { definirSessaoAuditoria, registrarAcesso } from "./lib/auditoria";
 import { confirmadoNesteNavegador, useSaidaPorInatividade } from "./lib/seguranca";
+import { definirDisciplinaEmUso, iniciarContagem, pararContagem } from "./lib/frequencia";
+import { turmasDoAluno } from "./lib/turmas";
+import { AvisoInatividade, IndicadorTempo } from "./componentes/AvisoInatividade";
 import { ConfirmarAluno, ConfirmarProfessor } from "./telas/Confirmacao";
 import Rodape from "./componentes/Rodape";
 import Dashboard from "./telas/Dashboard";
@@ -146,7 +149,21 @@ export default function App() {
   const [, atualizar0] = useState(0);
   const atualizar = (f) => { atualizar0(f); setVersaoConf((n) => n + 1); };
   const confirmado = !!sessao.usuario && confirmadoNesteNavegador(sessao.usuario.uid);
-  useSaidaPorInatividade(confirmado ? sessao.usuario.uid : null, sair);
+  // frequência pelo tempo de uso (Lote 3): antes de sair, manda os minutos que faltam
+  const sairComTempo = async () => { await pararContagem(true); sair(); };
+  const inatividade = useSaidaPorInatividade(confirmado ? sessao.usuario.uid : null, sairComTempo, sessao.papel);
+  const alunoReal = confirmado && sessao.papel === "aluno" && !!sessao.perfil?.matricula && !sessao.carregando;
+  useEffect(() => {
+    if (!alunoReal) return undefined;
+    let vivo = true;
+    turmasDoAluno(sessao.perfil.matricula)
+      .then((ts) => { if (vivo) iniciarContagem({ uid: sessao.usuario.uid, matricula: sessao.perfil.matricula, turmas: ts }); })
+      .catch(() => {});
+    return () => { vivo = false; pararContagem(true); };
+  }, [alunoReal, sessao.usuario?.uid, sessao.perfil?.matricula]);
+  // o tempo vai para a disciplina aberta (continua nela até o aluno abrir outra)
+  useEffect(() => { if (rota[0] === "disciplinas" && rota[1]) definirDisciplinaEmUso(rota[1]); }, [rota[0], rota[1]]);
+  const avisoInat = <AvisoInatividade restam={inatividade.restam} continuar={inatividade.continuar} limiteMin={inatividade.limiteMin} />;
 
   // auditoria: guarda quem está usando e registra a entrada (uma vez por sessão, depois de confirmar)
   useEffect(() => {
@@ -240,15 +257,16 @@ export default function App() {
       return rotulos[chave] || chave;
     };
     return (
-      <Mesa menu={menuMesa} mesa={{ ...mesa, abrir: (k, f) => mesa.abrir(k, f ?? []) }} renderTela={(k, f) => tela(k, f || [])} tituloDe={tituloDe}
+      <>{avisoInat}<Mesa menu={menuMesa} mesa={{ ...mesa, abrir: (k, f) => mesa.abrir(k, f ?? []) }} renderTela={(k, f) => tela(k, f || [])} tituloDe={tituloDe}
         turmaNome={`${sess.perfil?.nome || sessao.usuario.displayName} · ${NOME_PAPEL[papel]}`}
         resumo="cada janela mostra a mesma tela do menu lateral"
-        acoes={{ voltarClassico: () => setModoMesa(false), sair }} />
+        acoes={{ voltarClassico: () => setModoMesa(false), sair: sairComTempo }} /></>
     );
   }
 
   return comRodape(
     <>
+      {avisoInat}
       <header className="topo">
         <div className="marca">
           <Simbolo className="marca-simbolo" titulo="CTC" />
@@ -257,9 +275,10 @@ export default function App() {
         <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
           <span className="pequeno suave">{sess.perfil?.nome || sessao.usuario.displayName}</span>
           <span className={`selo ${ver ? "azul" : teste ? "ocre" : "verde"}`}>{ver ? "Visualizando" : teste ? "Conta de teste" : NOME_PAPEL[papel]}</span>
+          {!ver && !teste && papel === "aluno" && <IndicadorTempo />}
           <BotaoTutorial key={pagina} tutorial={tutorialDaTela(papel, pagina)} rotulo="▶ Tutorial desta tela" />
           {podeMesa && <button className="botao secundario pequeno botao-mesa" title="Abrir as telas em janelas flutuantes, lado a lado" onClick={() => { mesaIniciada.current = false; mesa.limpar(); setModoMesa(true); }}>🗔 Mesa</button>}
-          <button className="botao secundario pequeno" onClick={sair}>Sair</button>
+          <button className="botao secundario pequeno" onClick={sairComTempo}>Sair</button>
         </div>
       </header>
       {teste && (

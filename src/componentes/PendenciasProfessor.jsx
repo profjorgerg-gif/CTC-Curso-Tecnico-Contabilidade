@@ -10,13 +10,14 @@ import { finalidadeDe, listasDaTurma } from "../lib/exercicios";
 import { lerNotasDaTurma, minimoDeInstrumentos, notaFinal, MEDIA_MINIMA } from "../lib/notas";
 import { disciplinaPorId } from "../dados/disciplinas";
 import { dataBR } from "../lib/contabil";
+import { lerConferencia } from "../lib/frequencia";
 
 const hoje = () => new Date().toLocaleDateString("sv-SE");
 const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
 
 export async function pendenciasDaTurma(turma) {
-  const [alunos, listas, { avaliacoes, frequencias }] = await Promise.all([
-    alunosDaTurma(turma.id), listasDaTurma(turma, false).catch(() => []), lerNotasDaTurma(turma),
+  const [alunos, listas, { avaliacoes, frequencias, temFrequenciaLancada }, conf] = await Promise.all([
+    alunosDaTurma(turma.id), listasDaTurma(turma, false).catch(() => []), lerNotasDaTurma(turma), lerConferencia(turma).catch(() => null),
   ]);
   const itens = [];
   const cfg = turma.avaliacao || {};
@@ -51,7 +52,13 @@ export async function pendenciasDaTurma(turma) {
     if (minimo == null) itens.push({ tipo: "info", texto: "Informe as aulas semanais na tela de Notas para o CTC conferir o mínimo de instrumentos avaliativos do PPC.", ir: ir("notas"), botao: "Informar" });
     else if (avaliacoes.length < minimo) itens.push({ tipo: "info", texto: `Instrumentos avaliativos: ${avaliacoes.length} de no mínimo ${minimo} (PPC).`, ir: ir("notas"), botao: "Ver as notas" });
   }
-  // frequência não lançada (só quando já há notas)
+  // frequência automática (Lote 3): ao encerrar o semestre, falta confirmar a conferência
+  const manual = conf ? conf.modo === "manual" : temFrequenciaLancada;
+  if (!manual) {
+    if (encerrado && !conf?.confirmada) itens.push({ tipo: "atencao", texto: "Frequência automática não confirmada: confira o tempo de uso dos alunos e confirme.", ir: ir("notas"), botao: "Conferir a frequência" });
+    return itens;
+  }
+  // frequência digitada e não lançada (só quando já há notas)
   const semFreq = alunos.filter((a) => frequencias[a.matricula] == null || frequencias[a.matricula] === "").length;
   if (avaliacoes.length && semFreq) itens.push({ tipo: encerrado ? "atencao" : "info", texto: `Frequência não lançada para ${plural(semFreq, "aluno", "alunos")}.`, ir: ir("notas"), botao: "Lançar a frequência" });
   return itens;
