@@ -4,6 +4,8 @@ import { useTurmas } from "../lib/useTurmas";
 import { lerUltimoBackup } from "../lib/backup";
 import { UltimoBackup } from "./Backup";
 import PainelProfessor from "./PainelProfessor";
+import PendenciasProfessor from "../componentes/PendenciasProfessor";
+import { AULAS } from "../dados/aulas";
 import { ComeceAqui } from "../componentes/Tutoriais";
 import { tutoriaisDaDisciplina } from "../dados/tutoriais";
 import { contarVideoaulas } from "../lib/videoaulas";
@@ -20,7 +22,7 @@ export default function Inicio({ sessao, papel, ir }) {
   const primeiroNome = (sessao.perfil?.nome || sessao.usuario.displayName || "").split(" ")[0];
   const [aulas, setAulas] = useState({});
   useEffect(() => { contarVideoaulas().then(setAulas).catch(() => setAulas({})); }, []);
-  const nVid = (id) => tutoriaisDaDisciplina(id).length + (aulas[id] || 0);
+  const nVid = (id) => tutoriaisDaDisciplina(id).length + (aulas[id] || 0) + AULAS.filter((a) => a.disciplina === id).length;
 
   return (
     <>
@@ -31,6 +33,7 @@ export default function Inicio({ sessao, papel, ir }) {
 
       <ComeceAqui papel={papel} />
       {papel === "admin" && <AvisoBackup ir={ir} />}
+      {papel !== "aluno" && <PendenciasProfessor sessao={sessao} ir={ir} />}
       {papel !== "aluno" && <PainelProfessor sessao={sessao} ir={ir} />}
 
       <section style={{ display: "flex", flexDirection: "column", gap: 12 }}>

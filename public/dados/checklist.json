@@ -223,14 +223,14 @@
       "fase": "Fase 2 — Contabilidade Básica",
       "item": "Quadro \"Pendências do professor\" no Início (notas em branco, listas vencidas, recuperações, instrumentos, frequência, alunos parados)",
       "quem": "Claude",
-      "feito": false
+      "feito": true
     },
     {
       "id": "nota-atividades",
       "fase": "Fase 2 — Contabilidade Básica",
       "item": "Instrumento automático \"Atividades dos módulos\" na tela de Notas",
       "quem": "Claude",
-      "feito": false
+      "feito": true
     },
     {
       "id": "cronograma-turma",
