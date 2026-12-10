@@ -462,3 +462,7 @@ tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
 .cobertura-chips { display: flex; gap: 4px; flex-wrap: wrap; }
 .chip-cob { display: inline-block; min-width: 26px; text-align: center; font-size: 12px; padding: 2px 4px; border-radius: 5px; border: 1px dashed var(--borda-campo); color: var(--tinta-suave); font-family: var(--mono); }
 .chip-cob.sim { border: 1px solid var(--verde); background: var(--verde-claro); color: var(--verde-texto); font-weight: 600; }
+/* frequência pelo tempo de uso (Lote 3) */
+.barra-freq { position: relative; height: 10px; border-radius: 5px; background: var(--superficie-2); border: 1px solid var(--linha); overflow: visible; }
+.barra-freq-cheia { height: 100%; border-radius: 5px; background: var(--verde); }
+.barra-freq-minimo { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ocre); }

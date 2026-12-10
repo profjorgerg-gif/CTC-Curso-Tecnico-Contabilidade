@@ -86,8 +86,9 @@ export async function lerNotasDaTurma(turma) {
   const s = await getDocs(refAvaliacoes(idDaTurma(turma)));
   const todos = s.docs.map((d) => ({ id: d.id, ...d.data() }));
   const freq = todos.find((d) => d.id === idFrequencia(turma));
-  const avaliacoes = todos.filter((d) => d.tipo !== "frequencia" && daDisciplina(turma, d)).sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
-  return { avaliacoes, frequencias: freq?.valores || {} };
+  // "conferencia" = conferência da frequência automática (lib/frequencia.js), não é avaliação
+  const avaliacoes = todos.filter((d) => d.tipo !== "frequencia" && d.tipo !== "conferencia" && daDisciplina(turma, d)).sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
+  return { avaliacoes, frequencias: freq?.valores || {}, temFrequenciaLancada: !!freq && Object.keys(freq.valores || {}).length > 0 };
 }
 
 export async function salvarNotas(turma, avaliacoes, frequencias) {

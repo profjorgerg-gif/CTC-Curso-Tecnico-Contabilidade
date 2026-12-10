@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // ============================================================================
-// CTC — Regras de segurança do Firestore — versão de 09/12/2026 (progresso na nuvem)
+// CTC — Regras de segurança do Firestore — versão de 09/12/2026 (frequência pelo tempo de uso)
 // (Fase 1 + Backup + Suporte numerado + Auditoria + Empresas + Confirmação de acesso + Escrituração +
 //  Parametrização + Listas + Conta de teste + Lixeira + Devolução de tarefa + Turma com várias
 //  disciplinas e professor responsável por disciplina)
@@ -332,6 +332,38 @@ service cloud.firestore {
       allow create, update: if confirmado() && request.auth.uid == uid &&
         request.resource.data.keys().hasOnly(['dados', 'em', 'atualizadoEm']);
       allow delete: if souAdmin() || (confirmado() && request.auth.uid == uid);
+      allow write: if souAdmin(); // restaurar backup
+    }
+
+    // ---------- frequência pelo tempo de uso (Lote 3, 09/12/2026) ----------
+    // frequencia/{turma}_{matrícula}_{disciplina} = { turmaId, matricula, disciplina, minutos, dias, ultimo }
+    // O aluno só soma tempo ao próprio documento: no máximo 5 minutos por gravação e nunca mais
+    // minutos do que o tempo que passou desde a gravação anterior (com 30 s de folga de relógio).
+    // O professor da turma lê (Notas > Conferência da frequência); ninguém apaga, só o administrador.
+    match /frequencia/{id} {
+      function turmaDaFreq() { return id.split('_')[0]; }
+      function minhaFreq() {
+        return souAlunoDaTurma(turmaDaFreq()) && id.split('_')[1] == minhaMatricula() &&
+          request.resource.data.turmaId == turmaDaFreq() &&
+          request.resource.data.matricula == id.split('_')[1] &&
+          request.resource.data.disciplina == id.split('_')[2];
+      }
+      allow get: if souProfessorDaTurma(turmaDaFreq()) ||
+        (souAlunoDaTurma(turmaDaFreq()) && id.split('_')[1] == minhaMatricula());
+      allow list: if souAdmin();
+      allow create: if minhaFreq() &&
+        request.resource.data.keys().hasOnly(['turmaId', 'matricula', 'disciplina', 'minutos', 'dias', 'ultimo']) &&
+        request.resource.data.minutos is int &&
+        request.resource.data.minutos >= 0 && request.resource.data.minutos <= 5 &&
+        request.resource.data.ultimo == request.time;
+      allow update: if minhaFreq() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['minutos', 'dias', 'ultimo']) &&
+        request.resource.data.minutos is int &&
+        request.resource.data.ultimo == request.time &&
+        request.resource.data.minutos >= resource.data.minutos &&
+        request.resource.data.minutos - resource.data.minutos <= 5 &&
+        (request.resource.data.minutos - resource.data.minutos) * 60000 <=
+          request.time.toMillis() - resource.data.ultimo.toMillis() + 30000;
       allow write: if souAdmin(); // restaurar backup
     }
 

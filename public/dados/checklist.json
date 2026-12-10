@@ -242,9 +242,9 @@
     {
       "id": "frequencia-automatica",
       "fase": "Fase 2 — Contabilidade Básica",
-      "item": "Frequência automática pelo tempo de uso comparado à CH da disciplina (inatividade de 15 min para o aluno, aviso aos 13 min)",
+      "item": "Frequência automática pelo tempo de uso comparado à CH da disciplina (inatividade de 15 min para o aluno, aviso aos 13 min; conferência do professor com extrato, ajuste justificado e confirmação)",
       "quem": "Claude",
-      "feito": false
+      "feito": true
     },
     {
       "id": "f3-modulos",

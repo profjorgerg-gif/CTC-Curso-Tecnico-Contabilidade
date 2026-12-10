@@ -6,7 +6,7 @@ import { CHAVE_SAIU_INATIVO, INATIVIDADE_MIN } from "../lib/seguranca";
 
 // aviso quando a pessoa saiu sozinha por ficar parada
 function saiuPorInatividade() {
-  try { const v = sessionStorage.getItem(CHAVE_SAIU_INATIVO); sessionStorage.removeItem(CHAVE_SAIU_INATIVO); return !!v; } catch { return false; }
+  try { const v = sessionStorage.getItem(CHAVE_SAIU_INATIVO); sessionStorage.removeItem(CHAVE_SAIU_INATIVO); return v ? (Number(v) > 1 ? Number(v) : INATIVIDADE_MIN) : 0; } catch { return 0; }
 }
 
 // Tela de entrada (opção 7 — Monograma + Trilha, aprovado em 04/10/2026; desde 02/12/2026 com o escudo C·T·C no lugar do caduceu)
@@ -78,7 +78,7 @@ export default function Login() {
               <button key={id} type="button" role="radio" aria-checked={perfil === id} className={`login-perfil-opcao${perfil === id ? " ativo" : ""}`} onClick={() => escolher(id)}>{r}</button>
             ))}
           </div>
-          {inativo && <div className="aviso atencao" role="status">Você saiu automaticamente depois de {INATIVIDADE_MIN} minutos sem usar o CTC. Se havia algo digitado e não salvo, ele ficou guardado neste computador: ao entrar de novo, use "Restaurar".</div>}
+          {inativo && <div className="aviso atencao" role="status">Você saiu automaticamente depois de {inativo} minutos sem usar o CTC. Se havia algo digitado e não salvo, ele ficou guardado neste computador: ao entrar de novo, use "Restaurar".</div>}
           <button className="botao login-botao" onClick={entrar} disabled={aguarde}>
             <span className="login-g" aria-hidden="true">G</span>
             {aguarde ? "Abrindo o Google…" : "Continuar com o Google"}

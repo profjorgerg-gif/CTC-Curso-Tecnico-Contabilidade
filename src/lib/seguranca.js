@@ -2,18 +2,23 @@
 //  - Professor/administrador: senha do CTC (além da conta Google).
 //  - Aluno: confirma a matrícula.
 // A confirmação vale até fechar o navegador ou por no máximo 12 horas, e a pessoa
-// sai sozinha depois de 30 minutos sem usar o sistema.
+// sai sozinha depois de um tempo sem usar o sistema: aluno 15 minutos, professor 30 (Lote 3,
+// 09/12/2026, por causa da frequência pelo tempo de uso). Dois minutos antes aparece o aviso
+// "Você ainda está aí?".
 //
 // Segurança de verdade (não é só uma tela): as regras do Firestore exigem o
 // documento sessoes/{uid} válido para quase tudo. A senha fica guardada só como
 // hash (SHA-256 com sal) em segredos/{email}, que ninguém consegue ler.
 import { deleteDoc, doc, getDoc, serverTimestamp, setDoc, Timestamp, writeBatch } from "firebase/firestore";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { auth, db } from "../firebase";
 import { auditar } from "./auditoria";
 
 export const VALIDADE_HORAS = 12;
-export const INATIVIDADE_MIN = 30;
+export const INATIVIDADE_MIN = 30; // professor e administrador
+export const INATIVIDADE_ALUNO_MIN = 15;
+export const AVISO_ANTES_MIN = 2; // aviso aos 13 minutos (aluno) e aos 28 (professor)
+export const minutosDeInatividade = (papel) => (papel === "aluno" ? INATIVIDADE_ALUNO_MIN : INATIVIDADE_MIN);
 export const SENHA_MINIMA = 8;
 
 const chave = (uid) => `ctc-confirmado-${uid}`;
@@ -35,6 +40,8 @@ function apagarCookie(nome) {
   try { document.cookie = `${nome}=; path=/; max-age=0`; } catch { /* */ }
 }
 const marcarAtividade = () => gravarCookie(CHAVE_ATIVIDADE, String(Date.now()));
+// última atividade em qualquer aba do CTC (a frequência só conta minutos com uso)
+export const ultimaAtividade = () => Number(lerCookie(CHAVE_ATIVIDADE) || 0);
 
 export function confirmadoNesteNavegador(uid) {
   return Number(lerCookie(chave(uid)) || 0) > Date.now();
@@ -129,12 +136,15 @@ export async function encerrarConfirmacao() {
   await deleteDoc(doc(db, "sessoes", u.uid)).catch(() => {});
 }
 
-// sai sozinho depois de 30 minutos sem atividade (mouse, teclado, toque ou rolagem)
-// também sai quando a confirmação passa das 12 horas
-export function useSaidaPorInatividade(uid, aoSair) {
+// sai sozinho depois do tempo sem atividade (mouse, teclado, toque, rolagem ou vídeo tocando);
+// também sai quando a confirmação passa das 12 horas. Devolve os segundos que faltam quando está
+// no período de aviso ("Você ainda está aí?"), ou null.
+export function useSaidaPorInatividade(uid, aoSair, papel) {
+  const [restam, setRestam] = useState(null);
+  const limiteMin = minutosDeInatividade(papel);
   useEffect(() => {
-    if (!uid) return undefined;
-    const eventos = ["mousemove", "keydown", "click", "touchstart", "scroll"];
+    if (!uid) { setRestam(null); return undefined; }
+    const eventos = ["mousemove", "keydown", "click", "touchstart", "scroll", "ctc-atividade"];
     let ultimaMarca = 0;
     const aoMexer = () => { if (Date.now() - ultimaMarca > 15000) { ultimaMarca = Date.now(); marcarAtividade(); } };
     eventos.forEach((e) => window.addEventListener(e, aoMexer, { passive: true }));
@@ -142,11 +152,19 @@ export function useSaidaPorInatividade(uid, aoSair) {
     // a última atividade vale para todas as abas abertas do CTC
     const relogio = setInterval(() => {
       const ultima = Number(lerCookie(CHAVE_ATIVIDADE) || Date.now());
-      if (Date.now() - ultima > INATIVIDADE_MIN * 60000 || !confirmadoNesteNavegador(uid)) {
-        try { sessionStorage.setItem(CHAVE_SAIU_INATIVO, "1"); } catch { /* */ }
+      const parado = Date.now() - ultima;
+      if (parado > limiteMin * 60000 || !confirmadoNesteNavegador(uid)) {
+        try { sessionStorage.setItem(CHAVE_SAIU_INATIVO, String(limiteMin)); } catch { /* */ }
+        setRestam(null);
         aoSair();
+        return;
       }
-    }, 30000);
+      const falta = Math.ceil((limiteMin * 60000 - parado) / 1000);
+      setRestam(falta <= AVISO_ANTES_MIN * 60 ? falta : null);
+    }, 1000);
     return () => { eventos.forEach((e) => window.removeEventListener(e, aoMexer)); clearInterval(relogio); };
-  }, [uid]);
+  }, [uid, limiteMin]);
+  // "Continuar": conta como atividade e fecha o aviso
+  const continuar = () => { marcarAtividade(); setRestam(null); };
+  return { restam, continuar, limiteMin };
 }
