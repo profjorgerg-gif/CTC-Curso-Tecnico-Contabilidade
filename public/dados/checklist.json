@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-10",
+  "atualizadoEm": "2026-12-11",
   "itens": [
     {
       "id": "f2-empresa",
@@ -669,15 +669,43 @@
     {
       "id": "nd-cadastro",
       "fase": "Disciplinas dos novos cursos 2027 (02/12/2026)",
-      "item": "Logística, Administração, Gestão de Estoques, Armazenagem e Movimentação e Precificação na trilha (etapas 8 a 11)",
+      "item": "Enviar os PPCs dos novos cursos ✓ (Logística, RH e Qualidade em 11/12/2026: ementas de LOG, GEAM, ADM, MF, Contabilidade, RH e Custos gravadas)",
       "quem": "Claude",
       "feito": true
     },
     {
       "id": "nd-ppc",
       "fase": "Disciplinas dos novos cursos 2027 (02/12/2026)",
-      "item": "Enviar os PPCs dos novos cursos (ementas de LOG, ADM, GEAM e FGP) para montar ementas e módulos",
+      "item": "Enviar os PPCs dos novos cursos ✓ (Logística, RH e Qualidade em 11/12/2026: ementas de LOG, GEAM, ADM, MF, Contabilidade, RH e Custos gravadas)",
       "quem": "Professor",
+      "feito": true
+    },
+    {
+      "id": "ppc-marketing",
+      "fase": "Disciplinas dos novos cursos 2027 (02/12/2026)",
+      "item": "Enviar o PPC do Técnico em Marketing (ementa de Formação e Gestão de Preço — FGP)",
+      "quem": "Professor",
+      "feito": false
+    },
+    {
+      "id": "ppc-integrado-logistica",
+      "fase": "Disciplinas dos novos cursos 2027 (02/12/2026)",
+      "item": "Enviar o PPC do Técnico Integrado em Logística (1ª série) para conferir LOG, ADM e GEAM",
+      "quem": "Professor",
+      "feito": false
+    },
+    {
+      "id": "modulos-custos",
+      "fase": "Disciplinas dos novos cursos 2027 (02/12/2026)",
+      "item": "Lista de módulos da disciplina Gestão de Custos ✓ (13 módulos, aprovados em 11/12/2026)",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "conteudo-novos-cursos",
+      "fase": "Disciplinas dos novos cursos 2027 (02/12/2026)",
+      "item": "Conteúdo dos módulos (teoria, slides, questões) de LOG, GEAM, ADM, MF e Gestão de Custos",
+      "quem": "Claude",
       "feito": false
     },
     {

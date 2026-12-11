@@ -24,15 +24,36 @@ import { tutoriaisDaDisciplina, tutoriaisDoModulo } from "../dados/tutoriais";
 import { GERAL, chaveModulo, lerVideos } from "../lib/videoaulas";
 
 // Ementa oficial do componente curricular (texto literal do documento da SED/SC)
-function Ementa({ e }) {
+// Corpo de uma ementa (a principal ou a de outro curso, em "outras")
+function CorpoEmenta({ e }) {
   const titulo = { fontSize: 13, fontWeight: 600, color: "var(--destaque)", textTransform: "uppercase", letterSpacing: 0.4, margin: "0 0 6px" };
   const lista = { margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 4 };
+  const f = e.fonte || FONTE_EMENTAS;
   return (
-    <section className="cartao" aria-labelledby="titulo-ementa">
-      <h2 id="titulo-ementa">Ementa oficial</h2>
+    <>
+      {e.curso && <p className="pequeno suave" style={{ margin: 0 }}>{e.curso}{e.ch ? ` · ${e.ch} h` : ""}</p>}
+      {e.objetivo?.length > 0 && (
+        <div>
+          <h3 style={titulo}>Objetivo de aprendizagem</h3>
+          {e.objetivo.length === 1 ? <p>{e.objetivo[0]}</p> : <ul style={lista}>{e.objetivo.map((o) => <li key={o}>{o}</li>)}</ul>}
+        </div>
+      )}
       <div>
         <h3 style={titulo}>Objeto do Conhecimento</h3>
-        <p>{e.objeto}</p>
+        {e.topicos?.length
+          ? (
+            <ol style={{ ...lista, gap: 8 }}>
+              {e.topicos.map((t, i) => (
+                <li key={t.t}>
+                  <strong>{t.t}</strong>{t.nota && <span className="pequeno suave"> ({t.nota})</span>}
+                  <ol style={{ ...lista, listStyle: "none", paddingLeft: 4, marginTop: 4 }}>
+                    {t.itens.map((it, j) => <li key={it}><span className="mono pequeno suave">{i + 1}.{j + 1}</span> {it}</li>)}
+                  </ol>
+                </li>
+              ))}
+            </ol>
+          )
+          : <p>{e.objeto}</p>}
       </div>
       <div>
         <h3 style={titulo}>Habilidade</h3>
@@ -48,9 +69,24 @@ function Ementa({ e }) {
           ? <ul style={lista}>{e.complementar.map((r) => <li key={r}>{r}</li>)}</ul>
           : <p className="suave">Não consta no documento para este componente.</p>}
       </div>
-      <p className="pequeno suave" style={{ borderTop: "1px solid var(--linha-suave)", paddingTop: 10 }}>
-        Fonte: {FONTE_EMENTAS.autor} <strong>{FONTE_EMENTAS.titulo}</strong>{FONTE_EMENTAS.resto} {e.paginas}.
+      <p className="pequeno suave" style={{ borderTop: "1px solid var(--linha-suave)", paddingTop: 10, margin: 0 }}>
+        Fonte: {f.autor} <strong>{f.titulo}</strong>{f.resto} {e.paginas}.
       </p>
+    </>
+  );
+}
+
+function Ementa({ e }) {
+  return (
+    <section className="cartao" aria-labelledby="titulo-ementa">
+      <h2 id="titulo-ementa">Ementa oficial</h2>
+      <CorpoEmenta e={e} />
+      {(e.outras || []).map((o) => (
+        <details key={o.curso} className="ementa-outra">
+          <summary><strong>Ementa em outro curso:</strong> {o.curso}{o.ch ? ` · ${o.ch} h` : ""}</summary>
+          <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 12 }}><CorpoEmenta e={{ ...o, curso: "" }} /></div>
+        </details>
+      ))}
     </section>
   );
 }
@@ -132,7 +168,7 @@ export default function Disciplinas({ sessao, papel, ir, rota }) {
         <VideoAulas key={`${atual.id}-geral`} disciplina={atual} chave={GERAL} titulo="Vídeos gerais da disciplina" todos={videos} aoMudar={setVideos} admin={admin} />
         <section className="cartao sem-padding">
           <div className="cartao-topo"><h2>Módulos</h2></div>
-          {atual.modulos.length === 0 && <p className="suave" style={{ padding: 18 }}>Módulos ainda não definidos — aguardando a ementa.</p>}
+          {atual.modulos.length === 0 && <p className="suave" style={{ padding: 18 }}>{EMENTAS[atual.id] ? "Módulos ainda não definidos — aguardando a aprovação da lista de módulos." : "Módulos ainda não definidos — aguardando a ementa."}</p>}
           <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
             {atual.modulos.map((m, i) => {
               const tem = !!teoriaDo(atual.id, i + 1);
