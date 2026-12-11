@@ -475,3 +475,8 @@ tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
 td.crono-fora { color: #b3261e; font-weight: 600; }
 .crono-aluno { display: flex; flex-direction: column; gap: 6px; }
 .crono-aluno .linha { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+
+/* ementa da mesma disciplina em outro curso (11/12/2026) */
+.ementa-outra { border-top: 1px solid var(--linha-suave); padding-top: 12px; }
+.ementa-outra > summary { cursor: pointer; color: var(--tinta); font-size: 14px; }
+.ementa-outra > summary strong { color: var(--destaque); font-weight: 600; }
