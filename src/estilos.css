@@ -123,7 +123,7 @@ tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
 .abas button.ativo { background: var(--destaque); border-color: var(--destaque); color: var(--destaque-texto); font-weight: 600; }
 
 /* trilha do curso */
-.trilha { display: flex; flex-wrap: wrap; gap: 10px; }
+.trilha { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
 .etapa {
   flex: 1 1 140px; text-align: left; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px;
   background: var(--superficie); border: 1px solid var(--linha); color: var(--tinta); font: inherit; cursor: pointer;
