@@ -195,7 +195,7 @@ export const DISCIPLINAS = [
     ],
   },
   {
-    id: "custos", ch: 48, etapa: 13, sigla: "CUS", nome: "Gestão de Custos", extra: true,
+    id: "custos", ch: 48, etapa: 13, sigla: "GC", nome: "Gestão de Custos", extra: true,
     origem: "Novos cursos — Técnico em Logística: Gestão de Custos Logísticos (módulo 2, 48 h) e Técnico em Qualidade: Custos da Qualidade (módulo 2, 48 h) — incluída em 11/12/2026",
     usa: [],
     modulos: [ // aprovados em 11/12/2026
