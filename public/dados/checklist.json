@@ -704,7 +704,7 @@
     {
       "id": "conteudo-novos-cursos",
       "fase": "Disciplinas dos novos cursos 2027 (02/12/2026)",
-      "item": "Conteúdo dos módulos (teoria, slides, questões) de LOG, GEAM, ADM, MF e Gestão de Custos",
+      "item": "Conteúdo dos módulos (teoria, slides, questões) de LOG, GEAM, ADM, MF, GC, SC, EMP, ECO, PRA e GCS",
       "quem": "Claude",
       "feito": false
     },
@@ -873,6 +873,13 @@
       "id": "menu-rotina-semestre",
       "fase": "Ajustes de 12/12/2026",
       "item": "Menu do professor pela rotina do semestre (proposta A), tela de entrada sem rolagem e Trilha do curso em grade",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "ementas-contabeis-negocios",
+      "fase": "Ajustes de 12/12/2026",
+      "item": "Ementas e módulos aprovados: Contabilidade de Custos (na GC), Contabilidade Fiscal (na CT), Sistemas Contábeis, Empreendedorismo, Economia, Práticas em Rotinas Administrativas e Gestão de Compras e Cadeia de Suprimentos",
       "quem": "Claude",
       "feito": true
     }

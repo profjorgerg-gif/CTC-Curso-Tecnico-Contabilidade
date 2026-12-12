@@ -468,3 +468,276 @@ EMENTAS.custos = {
     },
   ],
 };
+
+// ---- ementas aprovadas em 12/12/2026: contábeis do próprio curso e negócios ----
+FONTES.administracao = { autor: AUTOR_SED, titulo: "Curso técnico em administração – EMIEP", resto: ". [Florianópolis]: SED, [202-]. Matriz 4675." };
+
+// Contabilidade Fiscal Informatizada (Técnico em Contabilidade) entra na CT, que usa o Simulador de NF-e
+EMENTAS.ct.outras = [
+  {
+    curso: "Técnico em Contabilidade — Contabilidade Fiscal Informatizada", ch: 64, paginas: "p. 25",
+    objeto: "Emissão de notas fiscais de compra e venda (mercadorias e imobilizados, devoluções, remessas, operações triangulares) com uso de sistemas informatizados; Lançamentos das operações de entrada e saída em sistema contábil fiscal; Controle de estoque e custo das mercadorias.",
+    habilidade: ["Realizar procedimentos práticos;", "Praticar rotinas de trabalho"],
+    basica: ["FUSTINONI, Diógenes. F. R. [et al]. Informática básica para o tecnico profissionalizante. Brasília: IFB, 2013."],
+    complementar: [
+      "FÁVERO, E. de B. Organização e arquitetura de computadores. Pato Branco: Universidade Tecnológica Federal do Paraná, 2011.",
+      "C3SL, Linux Educacional versão 5.0. Disponível em: http://linuxeducacional.c3sl.ufpr.br",
+      "TANENBAUM, A. Sistemas operacionais modernos. 3. ed. São Paulo: Pearson Prentice Hall, 2009.",
+    ],
+  },
+];
+
+// Contabilidade de Custos (Técnico em Contabilidade) entra na Gestão de Custos
+EMENTAS.custos.outras.unshift({
+  curso: "Técnico em Contabilidade — Contabilidade de Custos", ch: 64, paginas: "p. 26-27",
+  objeto: "Custos (indústria, comércio e serviços) conceitos e aplicação; Terminologias: gasto, desembolso, investimento, custo e despesa, perda e desperdício; Classificação dos Gastos; Elementos de Custos; Métodos de Custeio; Orçamento; Custos Industriais e Gastos Gerais de Fabricação; Cálculo do preço de venda; Pontos de equilíbrio e Análise de Investimento.",
+  habilidade: [
+    "Estudar a natureza dos custos.",
+    "Desenvolver raciocínio lógico.",
+    "Compreender as habilidades específicas da contabilidade como finanças e áreas afins, acerca dos negócios nas organizações;",
+    "Executar análise crítica;",
+    "Avaliar e fornecer dados com a implementação de sistema de informação contábil;",
+    "Calcular o custo e o preço de venda de um produto;",
+    "Reconhecer um balanço patrimonial.",
+  ],
+  basica: [
+    "ALVES, Revson Vasconcelos. Contabilidade gerencial. São Paulo: Atlas, 2013.",
+    "LUDICIBUS, S. D; MELLO, G. R. Análise de custos: uma abordagem quantitativa. São Paulo: Atlas, 2013.",
+  ],
+  complementar: [
+    "BORNIA, A. Cesar. Análise gerencial de custos: aplicação em empresas modernas. São Paulo: Atlas, 2010.",
+    "LEONE, Jorge Sebastião Guerra. Curso de contabilidade de custos. São Paulo: Atlas, 2000.",
+  ],
+});
+
+// Sistemas Contábeis Informatizados I (32 h) e II (80 h) — Técnico em Contabilidade
+EMENTAS.sc = {
+  curso: "Técnico em Contabilidade — Sistemas Contábeis Informatizados I", ch: 32, paginas: "p. 20-21",
+  objeto: "Aplicações e uso dos sistemas informatizados na contabilidade; Prática com uso de sistema informatizado Fiscal, Contábil e de Recursos Humanos na Empresa Modelo; Planificação Contábil.",
+  habilidade: ["Conhecer rotinas de trabalho do contador;", "Estabelecer relação entre sistema computacional e operacional;", "Aprender ferramentas básicas de trabalho."],
+  basica: [
+    "MONTE, Gerry Adriano; BARSANO, Paulo Roberto. Legislação Empresarial, Trabalhista e Tributária. São Paulo: Editora Érica, 2014.",
+    "MANZANO, J. G. Open Office. Org versão 1.1 em português guia de aplicação. São Paulo: Erica, 2003.",
+  ],
+  complementar: [
+    "MEYER, Mailyn; BARBER, Roberta; PFAFFENBERGER, Bryan. Nosso futuro e o computador. Porto Alegre: Bookmann, 2000.",
+    "FÁVERO, E. de B. Organização e arquitetura de computadores. Pato Branco: Universidade Tecnológica Federal do Paraná, 2011.",
+    "C3SL, Linux Educacional versão 5.0. Disponível em: http://linuxeducacional.c3sl.ufpr.br",
+    "TANENBAUM, A. Sistemas operacionais modernos. 3. ed. São Paulo: Pearson Prentice Hall, 2009.",
+  ],
+  outras: [
+    {
+      curso: "Técnico em Contabilidade — Sistemas Contábeis Informatizados II", ch: 80, paginas: "p. 30-31",
+      objeto: "Uso dos sistemas informatizados na contabilidade gerencial; Demonstrativos e relatórios; Sistema Público de Escrituração Digital - SPED.",
+      habilidade: [
+        "Conhecer a funcionalidade no uso dos sistemas informatizados para contabilidade;",
+        "Emitir notas fiscais de venda de mercadorias nos sistemas gerenciais;",
+        "Gerar eventos e lançamentos no sistema de cálculo de folha de pagamento, admissões e rescisões.",
+        "Lançar operações com notas fiscais de aquisição e venda de mercadorias em sistema para emissão de livros fiscais obrigatórios.",
+        "Demonstrar agilidade na resolução de problemas.",
+        "Processar textos e formatações.",
+      ],
+      basica: ["TANENBAUM, A. Sistemas operacionais modernos. 3. ed. São Paulo: Pearson Prentice Hall, 2009."],
+      complementar: [
+        "SAWAYA, Márcia Regina. Dicionário de informática e internet: Inglês/Português. 3. ed. São Paulo: Nobel, 2005.",
+        "SANTOS, A. de A. Informática na empresa. São Paulo: Atlas, 2003.",
+      ],
+    },
+  ],
+};
+
+// Empreendedorismo — Técnico em RH (principal) e Técnico em Administração EMIEP
+EMENTAS.emp = {
+  fonte: FONTES.rh, paginas: "pág. 18 do PDF", curso: "Técnico em Recursos Humanos — Empreendedorismo (Módulo 2)", ch: 48,
+  objetivo: [
+    "Comportamento empreendedor, que inclui: Capacidade de tomar decisões;",
+    "Capacidade de resolver problemas; Capacidade de trabalhar em equipe;",
+    "Capacidade de liderança;",
+    "Proatividade: iniciativa e agir de forma independente.",
+  ],
+  objeto: "Empreendedorismo e intraempreendedorismo. Características do empreendedor. Habilidades e competências. Natureza jurídica empresarial e societário. Estrutura organizacional: Estratégias, táticas e operacionais. Missão, visão e valores. Balanced Scorecard. Criatividade e Inovação, Plano de negócios com metodologias ágeis Matriz SWOT (FOFA). Incubadoras. Anjos investidores. Fontes de financiamentos.",
+  habilidade: [
+    "Identificar oportunidades de negócios.",
+    "Desenvolver planos de negócios que sejam viáveis e eficazes.",
+    "Identificar e acessar fontes de financiamento para novos negócios.",
+    "Lidar com desafios e adversidades.",
+    "Pensar em longo prazo e de imaginar novas possibilidades.",
+    "Liderança: inspirar e motivar outras pessoas.",
+  ],
+  basica: [
+    "LESSA, Leonardo. Empreendedorismo ágil: como aplicar metodologias ágeis ao mundo dos negócios. 2. ed. São Paulo: Atlas, 2023.",
+    "CAPPELLETTI, Adriano. Empreendedorismo ágil: práticas e ferramentas para desenvolver negócios inovadores. 2. ed. São Paulo: DVS Editora, 2023.",
+    "SANTOS, Felipe. Empreendedorismo ágil: como startups e empresas tradicionais estão usando metodologias ágeis para inovar. 2. ed. São Paulo: DVS Editora, 2023.",
+  ],
+  complementar: [
+    "CASOTTI, M. S.; SILVA, T. A. C.; FERREIRA, M. A. C. Empreendedorismo: conceitos, práticas e oportunidades. São Paulo: Pearson Prentice Hall, 2010.",
+    "KOTLER, Philip; KELLER, Kevin Lane. Marketing 4.0: do tradicional ao digital. São Paulo: Editora Pearson, 2017.",
+    "PORTER, Michael E. Estratégia competitiva: técnicas para análise de indústrias e da concorrência. 16. ed. Rio de Janeiro: Campus, 2011.",
+  ],
+  outras: [
+    {
+      curso: "Técnico em Administração EMIEP — Empreendedorismo (2ª série, 3 h/a semanais)", fonte: FONTES.administracao, paginas: "pág. 17 do PDF",
+      objetivo: ["Entender o significado e saber empregar ações voltadas ao empreendedorismo."],
+      objeto: "Conceitos, Evolução, processos, desafios e oportunidades do empreendedorismo e do intra empreendedorismo; Tipos e características dos empreendedores; Competências e habilidades dos empreendedores, elementos fundamentais da formação empreendedora; Diferença entre empreendedor e Administrador; Dimensões econômicas e comportamentais do empreendedorismo como inovação e diferencial competitivo; Identificação de oportunidades de negócios; Estratégias empreendedoras para organizações com e sem fins lucrativos; Práticas de networking empresarial; Etapas para a elaboração de um Plano.",
+      habilidade: [
+        "Apresentar comportamento empreendedor individual e ou coletivo;",
+        "Ser capaz de articulação empreendedora;",
+        "Apresentar consciência sobre a importância de realizar projetos a médio e longo prazos;",
+        "Fomentar a disputa entre concorrentes;",
+        "Fomentar o investimento em projetos comerciais;",
+        "Fomentar a análise crítica sobre o melhor investimento comercial, financeiro e econômico;",
+        "Estimular e articular o trabalho em equipe; ✎ (no PPC: \"ou trabalho\")",
+        "Estimular a visão, missão, objetivos e metas em um negócio.",
+      ],
+      basica: [
+        "DOLABELA, Fernando. Oficina do empreendedor. 1. ed. São Paulo: Cultura Editores Associados, 1999.",
+        "DOLABELA, F. Pedagogia empreendedora. São Paulo: Editores Associados, 2003.",
+        "DORNELAS, J. C. A. Empreendedorismo: transformando ideias em negócios. Rio de Janeiro: Campus, 2001.",
+        "DRUCKER, P. F. Inovação e espírito empreendedor: entrepreneurship: prática e princípios. 5. ed. São Paulo: Pioneira, 1998.",
+        "GIACAGLIA, M. C. Organização de eventos: teoria e prática. São Paulo: Pioneira Thomson Learning, 2004.",
+        "ROSA, C. A. Como elaborar um plano de negócio. Brasília: Sebrae, 2007.",
+        "Fazenda, I. (Org.) Didática e interdisciplinaridade. Campinas: Papirus, 1998.",
+        "TREGOE, B. B. et al. Visão empresarial na prática. Rio de Janeiro: Campus, 1993.",
+        "VALERIANO, D. L. Gerência em projetos – pesquisa, desenvolvimento e engenharia. São Paulo. Makron Books, 1998.",
+        "Normas ABNT.",
+      ],
+      complementar: [
+        "HAIR JR, J. F. Fundamentos de métodos de pesquisa em administração. et al.; trad Lene Belon Ribeiro. Porto Alegre: Bookman, 2005.",
+        "FERREIRA, M. E. de M. P. Ciência e interdisciplinaridade. In: Fazenda, I. (Org.) Práticas interdisciplinares na escola. São Paulo: Cortez, 2001.",
+        "NOGUEIRA, N. R. Uma prática para o desenvolvimento das múltiplas inteligências: aprendizagem com projetos. São Paulo: Érica, 1998.",
+      ],
+    },
+  ],
+};
+
+// Economia — Técnico em Logística: Economia e Mercado (principal) e Técnico em Administração EMIEP: Economia
+const TOPICOS_ECO = [
+  { t: "Introdução à Economia", itens: ["Definição e conceitos básicos da economia", "Tipos de sistemas econômicos", "Estruturas de Mercado", "Indicadores econômicos", "Aspectos da economia local, regional e nacional"] },
+  { t: "Globalização e Políticas Governamentais", itens: ["Globalização e blocos econômicos", "Organizações internacionais de comércio", "Políticas governamentais e regulação de mercado"] },
+];
+EMENTAS.eco = {
+  fonte: FONTES.logistica, paginas: "p. 36-37", curso: "Técnico em Logística — Economia e Mercado (Módulo 1)", ch: 32,
+  objetivo: ["Introduzir os conceitos fundamentais da economia e fornecer uma compreensão abrangente do funcionamento dos mercados."],
+  topicos: TOPICOS_ECO, objeto: corrido(TOPICOS_ECO),
+  habilidade: [
+    "Sensibilizar-se para a importância dos conhecimentos em Economia e Mercado no contexto profissional do técnico em Logística.",
+    "Entender conceitos fundamentais da área e sua aplicabilidade.",
+    "Compreender os diferentes tipos de sistemas econômicos e estruturas de mercado e como elas afetam o comportamento das empresas.",
+    "Desenvolver a capacidade de coletar, analisar e interpretar dados econômicos e de mercado para tomar decisões informadas.",
+    "Familiarizar-se com a comunicação oral e escrita de conceitos econômicos.",
+    "Desenvolver a capacidade de pensar estrategicamente sobre as decisões de negócios em um contexto econômico mais amplo.",
+    "Entender as implicações do comércio internacional, a globalização e as interações econômicas entre países.",
+    "Avaliar as políticas econômicas e as ações governamentais e identificar as implicações econômicas para o contexto organizacional em que estiver inserido.",
+    "Habilitar o acadêmico ao raciocínio lógico, a interpretação, ao senso crítico e a análise dos conteúdos trabalhados.",
+  ],
+  basica: [
+    "KRUGMAN, Paul; WELLS, Robin. Introdução à Economia. 6 ed. Brasil: GEN Atlas, 2023.",
+    "VASCONCELLOS, Marco Antonio Sandoval; GARCIA, Manuel Enriquez. Fundamentos de Economia. 5 ed. São Paulo: Saraiva, 2014.",
+  ],
+  complementar: [
+    "MILL, Alfred. Tudo o que você precisa saber sobre economia: Um curso intensivo sobre dinheiro e finanças. São Paulo: Editora Gente, 2017.",
+    "GREMAUD, Amaury Patrick; VASCONCELLOS, Marco Antonio Sandoval de; TONETO JÚNIOR, Rudinei. Economia Brasileira Contemporânea. 8 ed. Brasil: Atlas, 2016.",
+    "KRUGMAN, Paul R; OBSTFELD, Maurice; MELITZ, Marc J. Economia Internacional: Teoria e Política. Porto Alegre: Bookman, 2023.",
+    "TIROLE, Jean. Economia do bem comum. Brasil: Zahar, 2020.",
+    "Rosa, Carlos S. Mendes (tradutor); vários autores. O livro da economia. Brasil, Globo Livros, 2018.",
+  ],
+  outras: [
+    {
+      curso: "Técnico em Administração EMIEP — Economia (1ª série, 2 h/a semanais)", fonte: FONTES.administracao, paginas: "pág. 11 do PDF",
+      objetivo: ["Conhecer e saber aplicar princípios e operações da economia."],
+      objeto: "Conceitos, teorias e objetivos da economia; Microeconomia; Teoria do Consumidor; Teoria da Firma; Equilíbrio de mercado; Estruturas de Mercado; Macroeconomia; Mercado de Bens; Mercado Financeiro; Mercado de Trabalho; Economia Internacional; Economia Catarinense; Desenvolvimento Econômico regional.",
+      habilidade: [
+        "Compreender conceitos básicos das ciências econômicas, da evolução econômica e da economia brasileira;",
+        "Identificar os problemas econômicos fundamentais;",
+        "Interpretar e analisar dados econômicos;",
+        "Conhecer e identificar as estruturas e o funcionamento dos mercados;",
+        "Conhecer e identificar os grandes agregados econômicos.",
+      ],
+      basica: [
+        "GARCIA, M. E.; VASCONCELLOS, M. A. S. Fundamentos de economia. 4. ed. São Paulo: Saraiva, 2012.",
+        "GIAMBIAGI, F.; VILLELA, A.; CASTRO, L.; HERMANN, J. Economia brasileira contemporânea. 2. ed. Rio de Janeiro: Campus, 2011.",
+        "MANKIW, N. G. Introdução à economia. Tradução da 5. ed. norte-americana. São Paulo: Editora Cengage Learning, 2009.",
+        "NEVES, Paulo E. V. Viceconti Silvério das. Introdução à Economia. 11. ed. São Paulo: Editora Saraiva, 2012.",
+        "PINHO, D. B.; VASCONCELLOS, M. A. (org.). Manual de economia - equipe dos professores da USP. 6. ed. São Paulo: Saraiva, 2013.",
+      ],
+      complementar: [
+        "LOPES, L. M.; VASCONCELLOS, M. A. Manual de macroeconomia – básico e intermediário. 3. ed. São Paulo: Atlas, 2008.",
+        "ROSSETTI, J. P. Introdução à economia. 19. ed. São Paulo: Atlas, 2002.",
+        "VASCONCELLOS, Marco Antonio S. Economia - Micro e Macro. 5. ed. São Paulo: Editora Atlas, 2011.",
+      ],
+    },
+  ],
+};
+
+// Práticas em Rotinas Administrativas — Técnico em Administração EMIEP
+EMENTAS.pra = {
+  fonte: FONTES.administracao, paginas: "pág. 19 do PDF", curso: "Técnico em Administração EMIEP — Práticas em Rotinas Administrativas (3ª série, 2 h/a semanais)",
+  objetivo: ["Desenvolver nos alunos habilidades relacionadas à gestão de documentos, automação e otimização de tarefas administrativas, e uma visão integrada dos processos organizacionais para eficiência nas rotinas administrativas. Adicionalmente, almeja-se proporcionar capacitação em informática aplicada à administração, permitindo que os alunos operem softwares aplicativos, compreendam a importância da informática na sociedade moderna e saibam comunicar-se e obter informações por meio da internet."],
+  objeto: "Definição de gestão de documentos e seus objetivos. Classificação de documentos e métodos de organização. Características e classificação de correspondências. Conceitos fundamentais de arquivística. Sistemas e métodos de arquivamento. Conservação e preservação de documentos de arquivo. Gerenciamento eletrônico de documentos. Sistemas de Informações Gerenciais para manipulação de dados. Planilhas eletrônicas aplicadas à Administração: construção de gráficos, fórmulas, funções e formatação dinâmica. Técnicas gráficas para representação de sistemas administrativos: Organograma, Fluxograma e Formulários. Layout e Quadro de Distribuição do Trabalho. Administração de Recursos e Usuários em softwares. Aplicativos de Produtividade Pessoal: Editor de Texto, Planilha Eletrônica e Apresentações Gráficas. Ferramentas para Internet e sua aplicação em Administração.",
+  habilidade: [
+    "Operar e compreender sistemas de gestão de documentos e arquivamento.",
+    "Classificar e organizar documentos de acordo com métodos modernos.",
+    "Utilizar softwares de planilhas eletrônicas para análises e tomadas de decisões administrativas.",
+    "Automatizar procedimentos manuais visando otimizar o tempo na execução de tarefas.",
+    "Desenvolver lógica na resolução de problemas relacionados à administração.",
+    "Representar sistemas administrativos por meio de técnicas gráficas como Organogramas e Fluxogramas.",
+    "Operar softwares aplicativos e utilitários específicos para a área administrativa.",
+    "Navegar e comunicar-se efetivamente por meio da internet, utilizando ferramentas modernas.",
+    "Identificar e aplicar as melhores práticas em administração de recursos e usuários em sistemas informatizados.",
+    "Empregar aplicativos de produtividade pessoal para tarefas administrativas, como edição de texto, criação de apresentações e manipulação de planilhas eletrônicas.",
+  ],
+  basica: [
+    "CHIAVENATO, I. Administração: teoria, processo e prática. São Paulo: Makron Books, 2000.",
+    "MAXIMIANO, A. C. A. Teoria geral da administração: da revolução urbana à revolução digital. São Paulo: Atlas, 2012.",
+    "NOGUEIRA, Marco Aurélio. Um estado para a sociedade civil: temas éticos e políticos da gestão democrática. 2. ed. São Paulo: Cortez, 2005.",
+    "PEREIRA, Luiz Carlos Bresser; SPINK, Peter (Org.). Reforma do estado e da administração pública gerencial. Rio de Janeiro: Fundação Getúlio Vargas, 1998.",
+    "SLACK, N.; CHAMBERS, S.; JOHNSTON, R. Administração da produção. São Paulo: Atlas, 2018.",
+  ],
+  complementar: [
+    "BACELLAR FILHO, Romeu Felipe. Direito administrativo. São Paulo: Saraiva, 2009.",
+    "BARNARD, Chester I. As funções do executivo. São Paulo: Editora Atlas, 2019.",
+    "CARVALHO FILHO, José dos Santos. Manual de direito administrativo. São Paulo: Lumen Juris, 2021.",
+    "DI PIETRO, Maria Sylvia Zanella. Direito administrativo. São Paulo: Atlas, 2021.",
+    "DORNELAS, J. C. A. Empreendedorismo: transformando ideais em negócios. Rio de Janeiro: LTC, 2018.",
+    "MARCAL, Justen Filho. Curso de direito administrativo. São Paulo: Saraiva, 2021.",
+    "MAZZA, Alexandre. Manual de direito administrativo. São Paulo: Saraiva, 2021.",
+    "MEIRELLES, Hely Lopes. Direito administrativo brasileiro. São Paulo: Malheiros, 2020.",
+    "MELLO, Celso Antônio Bandeira de. Curso de direito administrativo. São Paulo: Malheiros, 2021.",
+  ],
+};
+
+// Gestão de Compras e Cadeia de Suprimentos — Técnico em Logística
+const TOPICOS_GCS = [
+  { t: "Introdução", itens: ["Conceito de gestão de compras", "Conceito de cadeia de suprimentos (Supply Chain)", "Função e importância das compras na logística"] },
+  { t: "Processo de Compras", itens: ["Identificação de necessidades de compras", "Modalidades de compras", "Avaliação de fornecedores", "Negociação e contratação", "Acompanhamento de pedidos e entregas"] },
+  { t: "Logística e Transporte na Cadeia de Suprimentos", itens: ["Planejamento da distribuição", "Roteirização e transporte", "Armazenagem e distribuição física", "Integração na cadeia de suprimentos"] },
+  { t: "Tendências e Desafios na Cadeia de Suprimentos", itens: ["Desafios logísticos contemporâneos", "Indicadores-chave de desempenho (KPIs) na gestão de compras e cadeia de suprimentos", "Tecnologias e sistemas emergentes na gestão de compras e cadeia de suprimentos"] },
+];
+EMENTAS.gcs = {
+  fonte: FONTES.logistica, paginas: "p. 45-46", curso: "Técnico em Logística — Gestão de Compras e Cadeia de Suprimentos (Módulo 2)", ch: 80,
+  objetivo: ["Conhecer e aplicar os conceitos fundamentais, práticas e estratégias envolvidas na gestão eficiente da cadeia de suprimentos e gestão de compras com um olhar atento ao contexto que está inserido e as tendências da área."],
+  topicos: TOPICOS_GCS, objeto: corrido(TOPICOS_GCS),
+  habilidade: [
+    "Sensibilizar-se para a importância de Gestão de Compras e Cadeia de Suprimentos no contexto profissional do técnico em Logística.",
+    "Adquirir uma compreensão sólida dos conceitos fundamentais relacionados à cadeia de suprimentos, incluindo sua importância estratégica, componentes e fluxos.",
+    "Analisar dados e informações relevantes para tomar decisões informadas sobre compras, estoques, transporte, demanda e outros aspectos da cadeia de suprimentos.",
+    "Compreender e conseguir operar todo o fluxo da gestão de compras tendo ciência do impacto direto de cada etapa na cadeia de suprimentos.",
+    "Estabelecer relacionamentos colaborativos com fornecedores, clientes e outros parceiros na cadeia de suprimentos.",
+    "Planejar e coordenar eficazmente as atividades logísticas, incluindo transporte, armazenagem e distribuição.",
+    "Contribuir para o desenvolvimento de estratégias de cadeia de suprimentos que estejam alinhadas com os objetivos da organização.",
+    "Estar atualizados com as tendências e inovações da área de cadeia de suprimentos e serem capazes de se adaptar a mudanças no ambiente de negócios.",
+    "Habilitar o acadêmico ao raciocínio lógico, a interpretação, ao senso crítico e a análise dos conteúdos trabalhados.",
+  ],
+  basica: [
+    "CHRISTOPHER, Martin. Logística e gerenciamento da cadeia de suprimentos. 5.ed. São Paulo, Cengage, 2018.",
+    "BIM, Cilene. Strategic Sourcing: Manual de Aplicação Da Metodologia de Compras Estratégicas. Brasil: CreateSpace Independent Publishing Platform, 2015.",
+  ],
+  complementar: [
+    "BERTAGLIA, Paulo Roberto. Logística e gerenciamento da cadeia de abastecimento. 4 ed. São Paulo: Saraiva Educação, 2020.",
+    "NOVAES, Antonio Galvão. Logística e Gerenciamento da Cadeia de Distribuição - Estratégia, Avaliação e Operação. 5 ed. Brasil: GEN Atlas, 2021.",
+    "MARTINS, Petrônio Garcia; ALT, Paulo Renato Campos. Administração de materiais e recursos patrimoniais. 3 ed. São Paulo: Saraiva: 2012.",
+    "CHIAVENATO, Idalberto. Gestão de Materiais - Uma Abordagem Introdutória. Brasil: Atlas, 2022.",
+    "BOWERSOX, Donald J. et al. Gestão Logística da Cadeia de Suprimentos. Brasil: AMGH Editora, 2013.",
+    "BALLOU, Ronald H. Gerenciamento da Cadeia de Suprimentos: Logística Empresarial. 5 ed. Brasil: Bookman, 2006.",
+  ],
+};
