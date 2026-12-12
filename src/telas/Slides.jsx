@@ -19,7 +19,7 @@ function slidesDe(ap, disciplina) {
   const seguir = e.tipo === "fim"
     ? "No curso completo, o Balanço final vira o saldo inicial da próxima disciplina."
     : `Próxima aula: ${prox}.`;
-  const notas = `${TIPOS[e.tipo]}. O aluno: ${e.aluno.join(" ")} O professor: ${e.professor.join(" ")} ${seguir} Questionários: Turmas e matrículas → turma → Exercícios da turma → Lista de questões teóricas.`;
+  const notas = `${TIPOS[e.tipo]}. O aluno: ${e.aluno.join(" ")} O professor: ${e.professor.join(" ")} ${seguir} Questionários: Turmas e alunos → turma → Exercícios da turma → Lista de questões teóricas.`;
   return [...ap.slides, { encaminhamento: true, titulo: "Próximo passo", tipo: e.tipo, aluno: e.aluno, professor: e.professor, seguir, n, notas }];
 }
 

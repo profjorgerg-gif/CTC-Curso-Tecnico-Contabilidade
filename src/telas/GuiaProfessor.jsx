@@ -17,7 +17,7 @@ const FASES = [
   {
     id: "preparar", n: 1, titulo: "Preparar a turma", quando: "uma vez, no início do semestre", marcavel: true,
     itens: [
-      { destino: "turmas", nome: "Turmas e matrículas", texto: "Criar a turma e colar a lista \"Nome, matrícula\" dos alunos." },
+      { destino: "turmas", nome: "Turmas e alunos", texto: "Criar a turma e colar a lista \"Nome, matrícula\" dos alunos." },
       { destino: "sec:parametros", nome: "Parâmetros da turma", texto: "Fixar o que vale para todos (ex.: PEPS), o nível de ajuda e os tributos nas operações." },
       { destino: "banco/questoes", nome: "Banco de questões", texto: "Conferir se os bancos dos módulos estão importados (o administrador importa)." },
       { destino: "guia/semestral", nome: "Planos da SED/SC", texto: "Plano Semestral, Plano Anual e Sequência Didática, já preenchidos com a ementa." },
@@ -93,7 +93,7 @@ export default function GuiaProfessor({ sessao, ir }) {
   return (
     <>
       <p className="suave" style={{ maxWidth: 800, margin: 0 }}>O mapa do CTC para o dia a dia: o que fazer, em que ordem e onde. Clique em "Abrir" para ir direto à tela.</p>
-      {!carregando && turmas.length === 0 && <div className="aviso atencao">Você ainda não tem turmas: comece por "Turmas e matrículas".</div>}
+      {!carregando && turmas.length === 0 && <div className="aviso atencao">Você ainda não tem turmas: comece por "Turmas e alunos".</div>}
       {turmas.length > 1 && (
         <div className="campo" style={{ maxWidth: 520, flex: "none" }}>
           <label htmlFor="gp-turma">Turma (os botões "Abrir" vão para ela)</label>

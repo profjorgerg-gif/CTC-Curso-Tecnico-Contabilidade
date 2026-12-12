@@ -78,7 +78,7 @@ export default function Login() {
               <button key={id} type="button" role="radio" aria-checked={perfil === id} className={`login-perfil-opcao${perfil === id ? " ativo" : ""}`} onClick={() => escolher(id)}>{r}</button>
             ))}
           </div>
-          {inativo && <div className="aviso atencao" role="status">Você saiu automaticamente depois de {inativo} minutos sem usar o CTC. Se havia algo digitado e não salvo, ele ficou guardado neste computador: ao entrar de novo, use "Restaurar".</div>}
+          {inativo > 0 && <div className="aviso atencao" role="status">Você saiu automaticamente depois de {inativo} minutos sem usar o CTC. Se havia algo digitado e não salvo, ele ficou guardado neste computador: ao entrar de novo, use "Restaurar".</div>}
           <button className="botao login-botao" onClick={entrar} disabled={aguarde}>
             <span className="login-g" aria-hidden="true">G</span>
             {aguarde ? "Abrindo o Google…" : "Continuar com o Google"}

@@ -63,7 +63,7 @@ export default function ModoTeste({ sessao, papel, ir }) {
       {!carregando && turmas.length === 0 && (
         <div className="aviso atencao">
           {papel === "admin" ? "Ainda não há turmas no CTC." : "Você ainda não tem turmas."} A conta de teste e a visualização usam uma turma sua: crie-a em
-          <button className="botao secundario pequeno" style={{ marginLeft: 8 }} onClick={() => ir("turmas")}>Turmas e matrículas</button>
+          <button className="botao secundario pequeno" style={{ marginLeft: 8 }} onClick={() => ir("turmas")}>Turmas e alunos</button>
         </div>
       )}
       {turmas.length > 0 && (

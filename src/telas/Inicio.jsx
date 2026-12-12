@@ -14,8 +14,8 @@ import { dataBR } from "../lib/contabil";
 
 const INTRO = {
   aluno: "Aqui ficam as suas disciplinas, as turmas em que você está matriculado e as consultas ao Banco de Dados do curso.",
-  professor: "Crie turmas com a lista de alunos, acompanhe as disciplinas e mantenha o Banco de Dados comum do curso.",
-  admin: "Você autoriza professores e administradores, mantém o Banco de Dados e enxerga todas as turmas.",
+  professor: "Crie turmas com a lista de alunos, acompanhe as disciplinas e mantenha as tabelas e questões comuns do curso.",
+  admin: "Você autoriza professores e administradores, mantém as tabelas e questões do curso e enxerga todas as turmas.",
 };
 
 export default function Inicio({ sessao, papel, ir }) {

@@ -7,14 +7,17 @@ import { aguardandoMim, listarChamados } from "../lib/suporte";
 
 export const GRUPOS = [
   { itens: ["inicio"] },
-  { rotulo: "hoje", itens: ["turmas", "dashboard", "certificacao", "suporte"] },
-  { rotulo: "preparar e consultar", itens: ["disciplinas", "guia", "banco"] },
-  { id: "ferramentas", rotulo: "ferramentas", recolhivel: true, itens: ["backup", "teste"] },
+  { rotulo: "preparar", itens: ["disciplinas", "guia", "banco"] },
+  { rotulo: "turmas", itens: ["turmas", "dashboard", "certificacao"] },
+  { rotulo: "atendimento", itens: ["suporte"] },
+  { id: "ferramentas", rotulo: "ferramentas", recolhivel: true, itens: ["teste", "backup"] },
   { id: "administracao", rotulo: "administração", recolhivel: true, itens: ["auditoria", "autorizados", "checklist"] },
 ];
 const AVISOS = {};
-const CHAVE = "ctc-menu-recolhido";
-const lerRecolhidos = () => { try { return JSON.parse(localStorage.getItem(CHAVE) || "{}") || {}; } catch { return {}; } };
+// menu aprovado em 12/12/2026 (proposta A, pela rotina do semestre): Ferramentas e Administração começam fechados
+const CHAVE = "ctc-menu-recolhido-v2";
+const PADRAO = { ferramentas: true, administracao: true };
+const lerRecolhidos = () => { try { const v = localStorage.getItem(CHAVE); return v ? (JSON.parse(v) || PADRAO) : PADRAO; } catch { return PADRAO; } };
 
 export default function MenuLateral({ menu, pagina, ir, sessao, papel }) {
   const [badge, setBadge] = useState(0);

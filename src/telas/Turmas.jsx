@@ -94,7 +94,7 @@ function TurmasDoProfessor({ sessao, papel, ir }) {
   return (
     <>
       <div>
-        <h1>Turmas e matrículas</h1>
+        <h1>Turmas e alunos</h1>
         <p className="suave">Só entra quem está na lista da turma. Não há aprovação manual: o aluno informa a matrícula no primeiro acesso.</p>
       </div>
 

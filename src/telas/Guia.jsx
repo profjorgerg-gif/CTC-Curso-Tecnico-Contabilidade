@@ -51,7 +51,7 @@ function Planos({ sessao, tipo }) {
   return (
     <>
       {erro && <div className="aviso erro">{erro}</div>}
-      {!carregando && turmas.length === 0 && <div className="aviso atencao">Crie uma turma em "Turmas e matrículas" para fazer os planos.</div>}
+      {!carregando && turmas.length === 0 && <div className="aviso atencao">Crie uma turma em "Turmas e alunos" para fazer os planos.</div>}
       {turmas.length > 0 && (
         <div className="campo" style={{ maxWidth: 520, flex: "none" }}>
           <label htmlFor="pl-turma">Turma</label>
