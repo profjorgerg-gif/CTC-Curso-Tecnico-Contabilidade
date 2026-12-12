@@ -421,7 +421,7 @@ function EditorQuestoes({ turma, inicial, aoFechar }) {
 
       {!somenteLeitura && (
         <>
-          {banco && banco.length === 0 && <div className="aviso atencao">O banco de questões desta disciplina ainda não foi importado (Banco de Dados → Banco de questões).</div>}
+          {banco && banco.length === 0 && <div className="aviso atencao">O banco de questões desta disciplina ainda não foi importado (Tabelas e questões → Banco de questões).</div>}
           {banco && banco.length > 0 && (
             <>
               <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexWrap: "wrap", gap: "6px 18px" }}>

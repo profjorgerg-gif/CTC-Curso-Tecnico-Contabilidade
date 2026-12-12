@@ -269,7 +269,7 @@ function ProximoPasso({ disciplina, n, papel, ir, empresaId }) {
       <section className="cartao" style={{ gap: 10 }}>
         <h2>Próximo passo do aluno</h2>
         {passo && <p style={{ margin: 0 }}>{passo.texto}</p>}
-        <p className="pequeno suave" style={{ margin: 0 }}>Questionários deste módulo: Turmas e matrículas → turma → Exercícios da turma → Lista de questões teóricas. Nas listas de escrituração, escolha o nível de ajuda de cada lista.</p>
+        <p className="pequeno suave" style={{ margin: 0 }}>Questionários deste módulo: Turmas e alunos → turma → Exercícios da turma → Lista de questões teóricas. Nas listas de escrituração, escolha o nível de ajuda de cada lista.</p>
         {irProximo && <div>{irProximo}</div>}
       </section>
     );

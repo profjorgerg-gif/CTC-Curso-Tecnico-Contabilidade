@@ -898,7 +898,7 @@ export const SLIDES = {
             "Exercício da folha de pagamento no Módulo 07",
             "Lista-modelo \"Regime de competência\" enviada pelo professor",
           ],
-          notas: "Para enviar a lista-modelo: Turmas e matrículas → turma → Exercícios da turma → Lista-modelo: regime de competência.",
+          notas: "Para enviar a lista-modelo: Turmas e alunos → turma → Exercícios da turma → Lista-modelo: regime de competência.",
         },
         {
           titulo: "Para fixar",
@@ -1478,7 +1478,7 @@ export const ENCAMINHAMENTO = {
       professor: ["Envie o questionário do módulo 11."] },
     12: { tipo: "fim",
       aluno: ["Módulo 12: monte o Balanço do exercício.", "Escrituração → Balanço: monte o Balanço Patrimonial da sua empresa."],
-      professor: ["Envie o questionário do módulo 12.", "Feche as notas (Notas da turma) e emita os certificados (Certificação)."] },
+      professor: ["Envie o questionário do módulo 12.", "Feche as notas (Notas da turma) e emita os certificados (menu Certificados)."] },
   },
 };
 export const encaminhamentoDe = (disciplina, numero) => ENCAMINHAMENTO[disciplina]?.[numero] || null;

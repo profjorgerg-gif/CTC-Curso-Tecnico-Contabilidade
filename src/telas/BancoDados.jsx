@@ -46,7 +46,7 @@ export default function BancoDados({ sessao, papel, rota = [] }) {
     <>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "flex-end" }}>
         <div>
-          <h1>{papel === "aluno" ? "Consultas" : "Banco de Dados"}</h1>
+          <h1>{papel === "aluno" ? "Consultas" : "Tabelas e questões"}</h1>
           <p className="suave">
             {papel === "aluno"
               ? "Você consulta as tabelas usadas pelas suas disciplinas."

@@ -123,7 +123,7 @@ tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
 .abas button.ativo { background: var(--destaque); border-color: var(--destaque); color: var(--destaque-texto); font-weight: 600; }
 
 /* trilha do curso */
-.trilha { display: flex; flex-wrap: wrap; gap: 10px; }
+.trilha { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
 .etapa {
   flex: 1 1 140px; text-align: left; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px;
   background: var(--superficie); border: 1px solid var(--linha); color: var(--tinta); font: inherit; cursor: pointer;
@@ -162,16 +162,16 @@ tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
 /* na tela de entrada, as medidas acompanham a altura da janela para tudo caber sem rolar */
 .login-apresentacao {
   flex: 0 1 54%; background: var(--lateral); border-right: 1px solid var(--linha-suave);
-  padding: clamp(18px, 4.5vh, 48px) clamp(24px, 5vw, 72px); display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 3vh, 28px);
+  padding: clamp(14px, 3vh, 40px) clamp(24px, 5vw, 72px); display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 2.2vh, 24px);
 }
 .login-marca { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 32px); }
-.login-simbolo { height: clamp(110px, 22vh, 190px); width: auto; flex: none; }
+.login-simbolo { height: clamp(80px, 16vh, 170px); width: auto; flex: none; }
 .login-titulo { display: flex; flex-direction: column; gap: 4px; }
 .login-titulo h1 { font-size: clamp(22px, min(2.6vw, 4vh), 34px); margin: 0; }
 .login-titulo p { color: var(--tinta-media); font-size: clamp(14px, 2vh, 16px); margin-top: 4px; }
 .login-titulo p.login-slogan { color: var(--destaque); font-style: italic; letter-spacing: .04em; margin-top: 0; }
 .login-pilares { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.login-pilares li { display: flex; gap: 10px; align-items: flex-start; background: var(--superficie); border: 1px solid var(--linha-suave); border-radius: 10px; padding: clamp(6px, 1.2vh, 12px) 12px; font-size: clamp(12px, 1.7vh, 13.5px); line-height: 1.35; color: var(--tinta-media); }
+.login-pilares li { display: flex; gap: 10px; align-items: flex-start; background: var(--superficie); border: 1px solid var(--linha-suave); border-radius: 10px; padding: clamp(5px, 1vh, 10px) 12px; font-size: clamp(11.5px, 1.55vh, 13px); line-height: 1.3; color: var(--tinta-media); }
 .login-pilares strong { color: var(--tinta); } .login-pilares em { color: var(--destaque); font-style: italic; }
 .login-pilares span:not(.login-pilar-letra) { display: block; margin-top: 2px; }
 .login-pilar-letra { font-family: var(--mono); font-weight: 700; font-size: clamp(18px, 2.6vh, 24px); color: var(--destaque); line-height: 1; }
@@ -179,13 +179,13 @@ tbody tr:hover td { background: rgba(255, 255, 255, 0.02); }
 .login-trilha { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; }
 .login-trilha li { line-height: 1.25; }
 @media (max-width: 900px) { .login-trilha { grid-template-columns: 1fr; } }
-.login-trilha li { display: flex; align-items: center; gap: 16px; padding: clamp(2px, 0.7vh, 7px) 0; font-size: clamp(14px, 2.1vh, 16px); }
+.login-trilha li { display: flex; align-items: center; gap: 12px; padding: clamp(1px, 0.45vh, 5px) 0; font-size: clamp(12.5px, 1.75vh, 15px); line-height: 1.2; }
 .login-numero {
-  width: clamp(26px, 4vh, 34px); height: clamp(26px, 4vh, 34px); flex: none; border-radius: 50%; border: 2px solid var(--destaque);
+  width: clamp(22px, 3.3vh, 30px); height: clamp(22px, 3.3vh, 30px); flex: none; border-radius: 50%; border: 2px solid var(--destaque);
   background: var(--papel); color: var(--destaque); font-family: var(--mono); font-size: clamp(11px, 1.6vh, 13px); font-weight: 600;
   display: flex; align-items: center; justify-content: center;
 }
-.login-sigla { font-family: var(--mono); width: 46px; flex: none; font-weight: 600; color: var(--destaque-forte); }
+.login-sigla { font-family: var(--mono); width: 44px; flex: none; font-weight: 600; color: var(--destaque-forte); }
 .login-lado { flex: 1 1 46%; display: flex; align-items: center; justify-content: center; padding: clamp(16px, 4vh, 40px) 20px; }
 .login-cartao {
   width: 100%; max-width: 440px; background: var(--superficie); border: 1px solid var(--linha); border-radius: 14px;

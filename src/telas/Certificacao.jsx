@@ -21,14 +21,14 @@ export default function Certificacao({ sessao }) {
   return (
     <>
       <div>
-        <h1>Certificação</h1>
+        <h1>Certificados</h1>
         <p className="suave" style={{ maxWidth: 800 }}>
           Certificado de conclusão de estudos, frente e verso (A4 paisagem), emitido pela plataforma CTC — Conhecimento, Técnica e Competência.
           Entram só as disciplinas em que o aluno foi aprovado (média ≥ 6,0 e frequência ≥ 75%), com carga horária, nota e conteúdo programático no verso.
         </p>
       </div>
       {erro && <div className="aviso erro">{erro}</div>}
-      {!carregando && minhasReais.length === 0 && <div className="aviso atencao">Nenhuma turma ainda. Crie uma em "Turmas e matrículas".</div>}
+      {!carregando && minhasReais.length === 0 && <div className="aviso atencao">Nenhuma turma ainda. Crie uma em "Turmas e alunos".</div>}
       {minhasReais.length > 0 && (
         <div className="campo" style={{ maxWidth: 520, flex: "none" }}>
           <label htmlFor="ce-turma">Turma</label>

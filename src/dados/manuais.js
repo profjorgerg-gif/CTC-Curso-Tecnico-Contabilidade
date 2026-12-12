@@ -14,8 +14,8 @@ export const MANUAL_PROFESSOR = [
     "No primeiro acesso, crie a sua senha do CTC. Nas próximas entradas, digite essa senha depois de escolher a conta Google.",
     "Depois de 30 minutos sem uso, o CTC sai sozinho. Esqueceu a senha? Peça ao administrador para redefinir.",
   ] },
-  { id: "turmas", titulo: "Turmas e matrículas", passos: [
-    "Menu \"Turmas e matrículas\" → informe nome e semestre, escolha como a turma vai usar o CTC e cole a lista de alunos (uma linha por aluno: Nome completo, matrícula).",
+  { id: "turmas", titulo: "Turmas e alunos", passos: [
+    "Menu \"Turmas e alunos\" → informe nome e semestre, escolha como a turma vai usar o CTC e cole a lista de alunos (uma linha por aluno: Nome completo, matrícula).",
     "Curso completo: as 7 disciplinas do Curso Técnico em Contabilidade (Logística, Administração, Gestão de Estoques, Armazenagem e Movimentação, Formação e Gestão de Preço, Matemática Financeira e Gestão de Custos, dos novos cursos, se marcam à parte), e cada aluno tem uma empresa do início ao fim (o Balanço final de uma disciplina vira o saldo inicial da seguinte). Disciplinas avulsas: uma ou mais disciplinas, e em cada uma o aluno abre uma empresa nova.",
     "Marque as disciplinas e escolha o professor responsável por cada uma (ele precisa estar em Professores e administradores). Cada professor lança listas, notas e parâmetros só das disciplinas dele; as outras ele só vê. As disciplinas podem acontecer no mesmo semestre.",
     "Na página da turma, a barra \"Disciplina em foco\" troca a disciplina das seções (acompanhamento, parâmetros, exercícios, notas e empresas). Quem criou a turma altera as disciplinas e os professores em \"Disciplinas e professores da turma\"; a primeira disciplina (a principal) não sai.",
@@ -41,7 +41,7 @@ export const MANUAL_PROFESSOR = [
   ] },
   { id: "questoes", titulo: "Teoria e questões teóricas", passos: [
     "Teoria: em Disciplinas, cada módulo com conteúdo tem o botão \"Estudar\". O aluno lê a mesma teoria em \"Minhas disciplinas\".",
-    "Banco de questões: em Banco de Dados → Banco de questões você vê as questões de cada módulo, com gabarito e explicação. Só professores veem o banco; o administrador importa o arquivo do banco.",
+    "Banco de questões: em Tabelas e questões → Banco de questões você vê as questões de cada módulo, com gabarito e explicação. Só professores veem o banco; o administrador importa o arquivo do banco.",
     "Na página da turma, \"Lista de questões teóricas\": escolha a finalidade (sala ou avaliativo), os módulos, a quantidade e os tipos (múltipla escolha, verdadeiro ou falso, afirmações I, II, III) e sorteie. Use \"Trocar\" ou \"Remover\" antes de enviar.",
     "De sala: o aluno vê a correção e a explicação na hora. Avaliativo: o gabarito fica só com você; \"Fechar e lançar notas\" e \"Liberar resultado\" funcionam como nas listas de escrituração. A recuperação sorteia questões diferentes das da lista original.",
   ] },
@@ -64,12 +64,12 @@ export const MANUAL_PROFESSOR = [
     "Cada janela mostra a mesma tela do menu lateral; nada muda nos dados. \"☰ Menu lateral\" volta ao formato de sempre (a escolha fica neste navegador). Imprimir na Mesa imprime a janela da frente.",
     "A Mesa fica desligada na conta de teste e na visualização de um aluno. Se algo travar, abra o endereço com ?mesa=0 para voltar ao menu lateral.",
   ] },
-  { id: "dashboard", titulo: "Dashboard da turma", passos: [
-    "Menu \"Dashboard da turma\" (grupo Hoje): a turma inteira numa disciplina, num olhar só. Escolha a turma no topo; \"Atualizar\" relê os livros, as listas e as notas.",
+  { id: "dashboard", titulo: "Desempenho da turma", passos: [
+    "Menu \"Desempenho da turma\" (grupo Turmas): a turma inteira numa disciplina, num olhar só. Escolha a turma no topo; \"Atualizar\" relê os livros, as listas e as notas.",
     "Números do topo: alunos ativos nos últimos 7 dias, média e frequência da turma, entregas no prazo, alunos em risco e o que aguarda você.",
     "\"Precisa de atenção agora\": os alunos do mais urgente ao menos, com os motivos (média abaixo de 6,0, frequência abaixo de 75%, avaliativa vencida, parado, nunca começou, itens para corrigir).",
     "Funil da trilha, notas (distribuição, média por avaliação e recuperação), entregas por lista (com \"quem falta\"), erros mais comuns da turma (para a aula de revisão) e atividade das últimas 8 semanas.",
-    "\"Imprimir\" sai em papel branco com o cabeçalho da escola; \"Exportar .csv\" gera a planilha com uma linha por aluno. \"Comparar turmas\" põe as suas turmas lado a lado. O dashboard só lê: nada é gravado.",
+    "\"Imprimir\" sai em papel branco com o cabeçalho da escola; \"Exportar .csv\" gera a planilha com uma linha por aluno. \"Comparar turmas\" põe as suas turmas lado a lado. Esta tela só lê: nada é gravado.",
   ] },
   { id: "tutoriais", titulo: "Tutoriais em vídeo", passos: [
     "\"▶ Tutorial desta tela\" (no topo) abre o vídeo da tela em que você está. A lista completa fica em Guia Pedagógico → Tutoriais, na ordem das fases do Guia (preparar, acompanhar, corrigir e orientar, fechar).",
@@ -83,18 +83,18 @@ export const MANUAL_PROFESSOR = [
     "Os vídeos são da disciplina: aparecem para todas as turmas que a estudam. Dá para editar, mudar a ordem (↑ ↓) e excluir — excluir tira só do CTC; o vídeo continua no YouTube/Drive.",
     "Módulo sem texto ainda (\"Em preparação\") mas com vídeo aparece com o botão \"▶ Assistir\" para o aluno. Na lista de módulos, o selo \"▶ Vídeo-aulas (n)\" mostra quantos vídeos há.",
   ] },
-  { id: "certificacao", titulo: "Certificação", passos: [
-    "Menu \"Certificação\" (grupo Hoje): escolha a turma e o curso do certificado (Contabilidade, Administração, Logística, Qualidade, Recursos Humanos, Marketing ou outro).",
+  { id: "certificacao", titulo: "Certificados", passos: [
+    "Menu \"Certificados\" (grupo Turmas): escolha a turma e o curso do certificado (Contabilidade, Administração, Logística, Qualidade, Recursos Humanos, Marketing ou outro).",
     "Confira o período, o nome de quem assina, o local, a data e a carga horária de cada disciplina (vem da matriz; ajuste se precisar).",
     "Na lista, cada disciplina mostra a média e a frequência do aluno: verde = aprovado (média ≥ 6,0 e frequência ≥ 75%). Só as disciplinas aprovadas entram no certificado; quem não tem nenhuma não pode ser marcado.",
     "Emissão automática: o botão \"Emitir para os aprovados\" gera de uma vez os certificados de todos os alunos aprovados em todas as disciplinas da turma. Quem ficou reprovado em alguma fica de fora (use a seleção manual, se quiser certificar só as disciplinas aprovadas).",
     "Marque os alunos e clique em \"Emitir certificados\": sai um certificado por aluno, frente (texto) e verso (disciplinas, CH, nota, frequência e conteúdo programático). Imprima em \"Frente e verso\" ou salve em PDF.",
     "O certificado é da plataforma CTC — Conhecimento, Técnica e Competência, sem vínculo com escola ou órgão público. Nada é gravado: o número do certificado é sempre o mesmo para o mesmo aluno na turma.",
   ] },
-  { id: "painel", titulo: "Início e painel da turma", passos: [
+  { id: "painel", titulo: "Início: painel da turma", passos: [
     "No Início, o Painel da turma mostra os números do dia (alunos, o que aguarda você, parados há mais de 7 dias, quem encerrou o exercício) e o andamento de cada aluno por etapa: ① abertura, ② módulos estudados, ③ fatos orientados, ④ listas, ⑤ questionários, ⑥ encerramento, ⑦ DRE, DLPA e Balanço montados.",
     "O painel lê os livros uma vez por visita; use \"Atualizar\" para ler de novo. Clique no aluno ou em \"Abrir a turma\" para ir ao Acompanhamento e ao Relatório de orientação.",
-    "O menu fica agrupado por tarefa: Hoje (Turmas, Suporte com o número de chamados que aguardam você), Preparar e consultar, Ferramentas e (administrador) Administração. Os grupos de ferramentas e de administração podem ser recolhidos.",
+    "O menu segue a rotina do semestre: Preparar (Disciplinas, Guia Pedagógico, Tabelas e questões), Turmas (Turmas e alunos, Desempenho da turma, Certificados), Atendimento (Suporte, com o número de chamados que aguardam você), Ferramentas (Ver como aluno, Backup) e, para o administrador, Administração. Ferramentas e Administração começam fechados: clique no nome do grupo para abrir.",
   ] },
   { id: "relatorio", titulo: "Relatório de orientação", passos: [
     "No Acompanhamento da turma, aba \"Relatório de orientação\": o Resumo da turma mostra, por aluno, os itens em dia e quantas pendências estão com o aluno e com você (a sua fila de trabalho).",
@@ -115,7 +115,7 @@ export const MANUAL_PROFESSOR = [
     "Plano Anual: para disciplinas anuais, no formato do \"Planejamento Anual\" do CEDUP (identificação, competências da BNCC e da área, tabela de conceitos estruturantes, habilidades e objeto de conhecimento com o trimestre de cada bloco, articulação, metodologia, avaliação e referências). Os blocos vêm dos módulos da disciplina; marque o trimestre de cada um. Semestral e Anual ficam disponíveis — use o que valer para a disciplina.",
     "Sequência Didática (plano de aula): escolha o mês e clique em \"Nova sequência didática\". Ela herda os campos do Plano Semestral (ou do Plano Anual, se a turma não tiver Semestral) e já traz as avaliações do período.",
   ], dica: "Para gerar o PDF, escolha \"Salvar como PDF\" na janela de impressão. Se nada abrir, permita pop-ups para o CTC." },
-  { id: "banco", titulo: "Banco de Dados", passos: [
+  { id: "banco", titulo: "Tabelas e questões (Banco de Dados)", passos: [
     "Aba Folha de Pagamento: fórmulas de HTi, horas extras, adicionais, DSR, faltas, bases do INSS e do FGTS, INSS, IRRF, férias, 13º e rescisão, cada uma com um exemplo resolvido (fórmula, substituição e resultado) e quadros das verbas por tipo de rescisão e das incidências.",
     "Abas INSS e IRRF: tabelas de 2026 (INSS progressivo por faixa; IRRF com dependente, desconto simplificado e a redução da Lei 15.270/2025) e um simulador em cada uma. O administrador atualiza os valores no início de cada ano pelo botão Editar; a alteração fica no histórico.",
     "Consulta do Plano de Contas, CFOP, NCM (por capítulo) e cronograma IBS/CBS.",

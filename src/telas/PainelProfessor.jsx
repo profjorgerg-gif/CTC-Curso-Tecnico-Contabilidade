@@ -40,7 +40,7 @@ export default function PainelProfessor({ sessao, ir }) {
   useEffect(() => { setPainel(null); carregar(); }, [turma?.chave, !!plano]);
 
   if (carregando) return null;
-  if (!turmas.length) return <div className="aviso atencao">Você ainda não tem turmas. Comece em "Turmas e matrículas" e veja o roteiro no Guia Pedagógico → Guia do professor.</div>;
+  if (!turmas.length) return <div className="aviso atencao">Você ainda não tem turmas. Comece em "Turmas e alunos" e veja o roteiro no Guia Pedagógico → Guia do professor.</div>;
 
   const linhas = painel?.linhas || [];
   const parados = linhas.filter(({ x }) => x.semEmpresa || !x.ultima || (Date.now() - x.ultima) / 86400000 > DIAS_SEM_ATIVIDADE).length;
@@ -67,7 +67,7 @@ export default function PainelProfessor({ sessao, ir }) {
             </div>
           )}
           <button type="button" className="botao secundario pequeno" disabled={lendo || !plano} onClick={() => carregar(true)}>{lendo ? "Lendo…" : "Atualizar"}</button>
-          <button type="button" className="botao secundario pequeno" onClick={() => ir("dashboard")}>Dashboard</button>
+          <button type="button" className="botao secundario pequeno" onClick={() => ir("dashboard")}>Desempenho</button>
           <button type="button" className="botao secundario pequeno" onClick={() => ir("turmas", turma.id, "acompanhamento", turma.disciplina)}>Abrir a turma</button>
         </div>
       </div>

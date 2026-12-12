@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-11",
+  "atualizadoEm": "2026-12-12",
   "itens": [
     {
       "id": "f2-empresa",
@@ -866,6 +866,13 @@
       "id": "tutoriais-aluno-12",
       "fase": "Tutoriais",
       "item": "Os 12 tutoriais do aluno prontos; botões de tutorial só aparecem quando há vídeo pronto",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "menu-rotina-semestre",
+      "fase": "Ajustes de 12/12/2026",
+      "item": "Menu do professor pela rotina do semestre (proposta A), tela de entrada sem rolagem e Trilha do curso em grade",
       "quem": "Claude",
       "feito": true
     }

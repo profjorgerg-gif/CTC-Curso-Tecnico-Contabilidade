@@ -43,7 +43,7 @@ export default function Dashboard({ sessao, papel, ir }) {
   useEffect(() => { setD(null); setAberto({}); carregar(); }, [turma?.chave, !!plano]);
 
   if (carregando) return null;
-  if (!turmas.length) return <div className="aviso atencao">Você ainda não tem turmas. Comece em "Turmas e matrículas".</div>;
+  if (!turmas.length) return <div className="aviso atencao">Você ainda não tem turmas. Comece em "Turmas e alunos".</div>;
 
   const alternar = (k) => setAberto((a) => ({ ...a, [k]: !a[k] }));
   const relatorio = () => ir("turmas", turma.id, "acompanhamento", turma.disciplina);
@@ -67,7 +67,7 @@ export default function Dashboard({ sessao, papel, ir }) {
       <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "flex-end" }}>
         <div>
           <span className="pequeno suave">acompanhamento</span>
-          <h1>Dashboard da turma</h1>
+          <h1>Desempenho da turma</h1>
           <p className="suave" style={{ margin: 0 }}>
             {turma.nome} · {disciplinaPorId(turma.disciplina)?.nome} · {turma.semestre}
             {d ? ` · lido às ${hora(d.lidoEm)}` : ""}
