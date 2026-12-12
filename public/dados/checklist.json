@@ -882,6 +882,13 @@
       "item": "Ementas e módulos aprovados: Contabilidade de Custos (na GC), Contabilidade Fiscal (na CT), Sistemas Contábeis, Empreendedorismo, Economia, Práticas em Rotinas Administrativas e Gestão de Compras e Cadeia de Suprimentos",
       "quem": "Claude",
       "feito": true
+    },
+    {
+      "id": "menu-aluno",
+      "fase": "Ajustes de 12/12/2026",
+      "item": "Menu do aluno agrupado (Estudar, Praticar, Avaliação, Ajuda); Consultas → Tabelas para consulta; Ajuda → Como usar o CTC",
+      "quem": "Claude",
+      "feito": true
     }
   ]
 }

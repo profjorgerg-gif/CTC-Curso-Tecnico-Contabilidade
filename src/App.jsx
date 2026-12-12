@@ -49,7 +49,7 @@ limparRascunhosVencidos(); // rascunhos locais com mais de 14 dias
 
 // Itens do menu por perfil
 const MENUS = {
-  aluno: [["inicio", "Início"], ["disciplinas", "Minhas disciplinas"], ["empresa", "Minha empresa"], ["parametrizacao", "Parametrização"], ["escrituracao", "Escrituração"], ["questionarios", "Questionários"], ["notas", "Minhas notas"], ["turmas", "Minhas turmas"], ["banco", "Consultas"], ["ajuda", "Ajuda"], ["suporte", "Suporte"]],
+  aluno: [["inicio", "Início"], ["disciplinas", "Minhas disciplinas"], ["empresa", "Minha empresa"], ["parametrizacao", "Parametrização"], ["escrituracao", "Escrituração"], ["questionarios", "Questionários"], ["notas", "Minhas notas"], ["turmas", "Minhas turmas"], ["banco", "Tabelas para consulta"], ["ajuda", "Como usar o CTC"], ["suporte", "Suporte"]],
   professor: [["inicio", "Início"], ["disciplinas", "Disciplinas"], ["turmas", "Turmas e alunos"], ["dashboard", "Desempenho da turma"], ["certificacao", "Certificados"], ["guia", "Guia Pedagógico"], ["banco", "Tabelas e questões"], ["backup", "Backup"], ["teste", "Ver como aluno"], ["suporte", "Suporte"]],
   admin: [["inicio", "Início"], ["disciplinas", "Disciplinas"], ["turmas", "Turmas e alunos"], ["dashboard", "Desempenho da turma"], ["certificacao", "Certificados"], ["guia", "Guia Pedagógico"], ["banco", "Tabelas e questões"], ["backup", "Backup"], ["teste", "Ver como aluno"], ["suporte", "Suporte"], ["auditoria", "Auditoria"], ["autorizados", "Professores e administradores"], ["checklist", "Checklist de pendências"]],
 };

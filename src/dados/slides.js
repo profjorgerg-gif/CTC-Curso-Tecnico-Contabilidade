@@ -1447,7 +1447,7 @@ export const ENCAMINHAMENTO = {
       aluno: ["Minhas disciplinas → CB → módulo 01: faça o exercício de balanços sucessivos da Cia. Vamos.", "Quem terminar: Alfa Comercial e Beta Comercial.", "Marque o módulo como estudado."],
       professor: ["Envie o questionário do módulo 01.", "Acompanhe no Painel da turma quem já estudou."] },
     2: { tipo: "rapida",
-      aluno: ["Módulo 02: faça o exercício \"Classifique as contas\" — grupo, natureza e se recebe lançamento.", "Se precisar, consulte Consultas → Plano de Contas.", "Marque o módulo como estudado."],
+      aluno: ["Módulo 02: faça o exercício \"Classifique as contas\" — grupo, natureza e se recebe lançamento.", "Se precisar, consulte Tabelas para consulta → Plano de Contas.", "Marque o módulo como estudado."],
       professor: ["Corrija com a turma as questões do Para fixar.", "Envie o questionário do módulo 02."] },
     3: { tipo: "pratica",
       aluno: ["Módulo 03: faça o exercício de razonetes — lance os 9 fatos e apure o saldo de cada razonete.", "Marque o módulo como estudado."],
