@@ -443,7 +443,7 @@ const CLASSIFICAR_CONTAS = {
   id: "cb-classificar-contas",
   tipo: "classificar-contas",
   titulo: "Classifique as contas — Plano de Contas do CTC",
-  instrucao: "Para cada conta, escolha o grupo, a natureza do saldo e se ela recebe lançamento. Se precisar, consulte o plano em Consultas → Plano de Contas.",
+  instrucao: "Para cada conta, escolha o grupo, a natureza do saldo e se ela recebe lançamento. Se precisar, consulte o plano em Tabelas para consulta → Plano de Contas.",
   contas: ["1.1.1.01", "1.1.1.02", "1.1", "2.1.1.01", "2.1.7.01", "3.1.01", "3.1.02", "4.1.1.01", "4.2.06", "5.1.04", "6.2.01", "1.2.3.52"],
 };
 

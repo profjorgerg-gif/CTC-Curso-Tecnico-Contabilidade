@@ -40,7 +40,7 @@ export default function Ajuda() {
   return (
     <>
       <div>
-        <h1>Ajuda</h1>
+        <h1>Como usar o CTC</h1>
         <p className="suave">Como usar o CTC: em vídeo ou passo a passo. Ainda com dúvida? Abra um chamado em "Suporte".</p>
       </div>
       <div className="abas" role="tablist">

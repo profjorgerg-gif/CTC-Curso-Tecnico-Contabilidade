@@ -13,7 +13,7 @@ import { situacaoDaSemana } from "../lib/cronograma";
 import { dataBR } from "../lib/contabil";
 
 const INTRO = {
-  aluno: "Aqui ficam as suas disciplinas, as turmas em que você está matriculado e as consultas ao Banco de Dados do curso.",
+  aluno: "Aqui ficam as suas disciplinas, as turmas em que você está matriculado e as tabelas para consulta do curso.",
   professor: "Crie turmas com a lista de alunos, acompanhe as disciplinas e mantenha as tabelas e questões comuns do curso.",
   admin: "Você autoriza professores e administradores, mantém as tabelas e questões do curso e enxerga todas as turmas.",
 };

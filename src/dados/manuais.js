@@ -155,7 +155,7 @@ export const MANUAL_ALUNO = [
     "Competência é o saber agir: juntar o conhecimento e a técnica para resolver uma situação real, com autonomia e responsabilidade.",
   ] },
   { id: "tutoriais", titulo: "Tutoriais em vídeo", passos: [
-    "No Início, \"Comece aqui\": assista antes da primeira aula. Em Ajuda → Tutoriais em vídeo estão todos, na ordem do menu.",
+    "No Início, \"Comece aqui\": assista antes da primeira aula. Em Como usar o CTC → Tutoriais em vídeo estão todos, na ordem do menu.",
     "\"▶ Tutorial desta tela\" (no topo) e \"▶ Ver em vídeo\" (no quadro \"Como funciona esta etapa\") abrem o vídeo da tela em que você está.",
   ] },
   { id: "videos", titulo: "Vídeo-aulas", passos: [
@@ -214,7 +214,7 @@ export const MANUAL_ALUNO = [
     "Mostra a sua matrícula e cada turma em que você está, com a disciplina, o semestre e o professor responsável. Uma turma com várias disciplinas aparece numa linha por disciplina.",
     "Se faltar alguma turma ou disciplina, fale com o professor: é ele quem faz a matrícula. Se precisar, abra um chamado no Suporte.",
   ] },
-  { id: "consultas", titulo: "Consultas", passos: [
+  { id: "consultas", titulo: "Tabelas para consulta", passos: [
     "Aparecem só as tabelas usadas pelas disciplinas em que você está matriculado, sempre como consulta: Plano de Contas (com busca por código ou nome), CFOP, NCM, IBS/CBS, INSS, IRRF e Folha de Pagamento.",
     "INSS e IRRF trazem as tabelas do ano e um simulador; Folha de Pagamento traz as fórmulas com exemplo resolvido (fórmula, substituição e resultado).",
   ] },

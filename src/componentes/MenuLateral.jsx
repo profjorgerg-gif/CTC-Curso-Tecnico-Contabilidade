@@ -13,6 +13,14 @@ export const GRUPOS = [
   { id: "ferramentas", rotulo: "ferramentas", recolhivel: true, itens: ["teste", "backup"] },
   { id: "administracao", rotulo: "administração", recolhivel: true, itens: ["auditoria", "autorizados", "checklist"] },
 ];
+// menu do aluno (proposta A, aprovada em 12/12/2026): agrupado pelo que o aluno faz
+export const GRUPOS_ALUNO = [
+  { itens: ["inicio"] },
+  { rotulo: "estudar", itens: ["disciplinas"] },
+  { rotulo: "praticar", itens: ["empresa", "parametrizacao", "escrituracao"] },
+  { rotulo: "avaliação", itens: ["questionarios", "notas"] },
+  { rotulo: "ajuda", itens: ["banco", "ajuda", "suporte", "turmas"] },
+];
 const AVISOS = {};
 // menu aprovado em 12/12/2026 (proposta A, pela rotina do semestre): Ferramentas e Administração começam fechados
 const CHAVE = "ctc-menu-recolhido-v2";
@@ -37,15 +45,13 @@ export default function MenuLateral({ menu, pagina, ir, sessao, papel }) {
       {AVISOS[id] && <span className="menu-aviso">{AVISOS[id]}</span>}
     </button>
   );
-  if (!porTarefa) {
-    return <nav className="menu" aria-label="Menu principal">{menu.map(([id]) => <Botao key={id} id={id} />)}</nav>;
-  }
   const alternar = (g) => {
     const n = { ...recolhidos, [g]: !recolhidos[g] };
     setRecolhidos(n); try { localStorage.setItem(CHAVE, JSON.stringify(n)); } catch { /* sem armazenamento */ }
   };
-  const usados = new Set(GRUPOS.flatMap((g) => g.itens));
-  const grupos = [...GRUPOS, { rotulo: "outros", itens: menu.map(([id]) => id).filter((id) => !usados.has(id)) }]
+  const base = porTarefa ? GRUPOS : GRUPOS_ALUNO;
+  const usados = new Set(base.flatMap((g) => g.itens));
+  const grupos = [...base, { rotulo: "outros", itens: menu.map(([id]) => id).filter((id) => !usados.has(id)) }]
     .map((g) => ({ ...g, itens: g.itens.filter((id) => rotulos[id]) })).filter((g) => g.itens.length);
   return (
     <nav className="menu" aria-label="Menu principal">
