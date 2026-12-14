@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-12",
+  "atualizadoEm": "2026-12-14",
   "itens": [
     {
       "id": "f2-empresa",
@@ -887,6 +887,13 @@
       "id": "menu-aluno",
       "fase": "Ajustes de 12/12/2026",
       "item": "Menu do aluno agrupado (Estudar, Praticar, Avaliação, Ajuda); Consultas → Tabelas para consulta; Ajuda → Como usar o CTC",
+      "quem": "Claude",
+      "feito": true
+    },
+    {
+      "id": "caderno-estudos",
+      "fase": "Ajustes de 14/12/2026",
+      "item": "Caderno de estudos por disciplina (imprimir / salvar em PDF): capa, ementa, teoria, exercícios com espaço para resolver, No CTC, anotações e referências; respostas comentadas só na versão do professor. Pronto na CB; as outras disciplinas ganham o caderno quando a teoria estiver pronta",
       "quem": "Claude",
       "feito": true
     }
