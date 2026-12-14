@@ -22,6 +22,8 @@ import { SlidesDoModulo } from "./Slides";
 import ClassificarContas from "../componentes/ClassificarContas";
 import { tutoriaisDaDisciplina, tutoriaisDoModulo } from "../dados/tutoriais";
 import { GERAL, chaveModulo, lerVideos } from "../lib/videoaulas";
+import { imprimirCaderno } from "../lib/caderno";
+import { cabecalhoDaEscola } from "../lib/planos";
 
 // Ementa oficial do componente curricular (texto literal do documento da SED/SC)
 // Corpo de uma ementa (a principal ou a de outro curso, em "outras")
@@ -87,6 +89,35 @@ function Ementa({ e }) {
           <div style={{ display: "flex", flexDirection: "column", gap: 14, marginTop: 12 }}><CorpoEmenta e={{ ...o, curso: "" }} /></div>
         </details>
       ))}
+    </section>
+  );
+}
+
+// Caderno de estudos da disciplina (apostila para imprimir ou salvar em PDF; proposta de 14/12/2026)
+function CadernoDeEstudos({ disciplina, papel }) {
+  const professor = papel !== "aluno";
+  const [respostas, setRespostas] = useState(false);
+  const [escola, setEscola] = useState(false);
+  const [erro, setErro] = useState("");
+  const prontos = disciplina.modulos.filter((_, i) => teoriaDo(disciplina.id, i + 1)).length;
+  if (!prontos) return null;
+  const abrir = () => { setErro(""); imprimirCaderno(disciplina.id, { respostas: professor && respostas, cabecalhoEscola: professor && escola, cabecalhoHtml: escola ? cabecalhoDaEscola() : "" }).catch((e) => setErro(e.message)); };
+  return (
+    <section className="cartao" aria-labelledby="titulo-caderno" style={{ gap: 10 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+        <div style={{ flex: 1, minWidth: 240 }}>
+          <h2 id="titulo-caderno" style={{ margin: 0 }}>Caderno de estudos</h2>
+          <p className="pequeno suave" style={{ margin: "4px 0 0" }}>A apostila da disciplina para imprimir ou salvar em PDF: teoria dos {prontos} módulo(s), exercícios com espaço para resolver, o passo no CTC e as referências.</p>
+        </div>
+        <button className="botao primario" onClick={abrir}>Imprimir / salvar em PDF</button>
+      </div>
+      {professor && (
+        <div style={{ display: "flex", gap: 18, flexWrap: "wrap" }} className="pequeno">
+          <label><input type="checkbox" checked={respostas} onChange={(e) => setRespostas(e.target.checked)} /> incluir as respostas comentadas (versão do professor)</label>
+          <label><input type="checkbox" checked={escola} onChange={(e) => setEscola(e.target.checked)} /> com o cabeçalho do CEDUP na capa</label>
+        </div>
+      )}
+      {erro && <div className="aviso erro">{erro}</div>}
     </section>
   );
 }
@@ -165,6 +196,7 @@ export default function Disciplinas({ sessao, papel, ir, rota }) {
         </div>
         <ResumoVideos disc={atual} videos={videos} ir={ir} />
         {EMENTAS[atual.id] && <Ementa e={EMENTAS[atual.id]} />}
+        <CadernoDeEstudos key={`cad-${atual.id}`} disciplina={atual} papel={papel} />
         <VideoAulas key={`${atual.id}-geral`} disciplina={atual} chave={GERAL} titulo="Vídeos gerais da disciplina" todos={videos} aoMudar={setVideos} admin={admin} />
         <section className="cartao sem-padding">
           <div className="cartao-topo"><h2>Módulos</h2></div>
